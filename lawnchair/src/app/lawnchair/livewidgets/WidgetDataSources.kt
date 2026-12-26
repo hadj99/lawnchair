@@ -458,7 +458,7 @@ fun loadNetworkInfo(context: Context): NetworkInfo {
         "MOBILE" -> {
             @Suppress("DEPRECATION")
             val kbps = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                capabilities?.downstreamBandwidthKbps ?: 0
+                capabilities?.linkDownstreamBandwidthKbps ?: 0
             } else {
                 0
             }

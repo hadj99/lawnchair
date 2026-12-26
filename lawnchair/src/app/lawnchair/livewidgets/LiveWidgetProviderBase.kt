@@ -183,7 +183,7 @@ abstract class LiveWidgetProviderBase : AppWidgetProvider() {
                 views.setTextViewText(R.id.clock_greeting, clock.greetingText)
                 views.setOnClickPendingIntent(
                     R.id.widget_root,
-                    activityPendingIntent(context, Intent(AlarmClock.INTENT_ACTION_SHOW_ALARMS), appWidgetId, 4),
+                    activityPendingIntent(context, Intent(AlarmClock.ACTION_SHOW_ALARMS), appWidgetId, 4),
                 )
             }
 
