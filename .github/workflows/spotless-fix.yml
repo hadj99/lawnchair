@@ -28,6 +28,11 @@ jobs:
         run: |
           ./gradlew spotlessCheck > spotless-report.txt 2>&1 || true
           tail -50 spotless-report.txt
+      - name: Capture release build errors
+        run: |
+          ./gradlew assembleLawnWithQuickstepGithubRelease > build-log.txt 2>&1 || true
+          { grep -E "^e:|error:|FAILED|What went wrong|AAPT|Execution failed|Could not" -A4 build-log.txt | head -250; echo "=== TAIL ==="; tail -60 build-log.txt; } > build-report.txt || true
+          head -80 build-report.txt
       - name: Commit formatting fixes and report to the PR branch
         run: |
           git config user.name "github-actions[bot]"
