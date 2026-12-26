@@ -1,0 +1,82 @@
+e: file:///home/runner/work/lawnchair/lawnchair/lawnchair/src/app/lawnchair/livewidgets/LiveWidgetProviderBase.kt:186:70 Unresolved reference 'INTENT_ACTION_SHOW_ALARMS'.
+e: file:///home/runner/work/lawnchair/lawnchair/lawnchair/src/app/lawnchair/livewidgets/WidgetDataSources.kt:461:31 Unresolved reference 'downstreamBandwidthKbps' on receiver of type 'NetworkCapabilities'.
+
+> Task :compileLawnWithQuickstepGithubReleaseKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798325590751.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/lawnchair/lawnchair/build/reports/problems/problems-report.html
+
+--
+* What went wrong:
+Execution failed for task ':compileLawnWithQuickstepGithubReleaseKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'INTENT_ACTION_SHOW_ALARMS'.
+--
+BUILD FAILED in 3m 10s
+714 actionable tasks: 553 executed, 161 from cache
+
+Publishing Build Scan to Develocity...
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-scans/__run_3-1798325590751.json
+=== TAIL ===
+
+> Task :shared:compressReleaseJavaRes
+
+> Task :shared:compileReleaseJavaWithJavac
+/home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/navigationbar/RegionSamplingHelper.java:98: warning: [dep-ann] deprecated item is not annotated with @Deprecated
+    public RegionSamplingHelper(View sampledView, SamplingCallback samplingCallback,
+           ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/plugins/PluginInstance.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+1 warning
+
+> Task :shared:mergeReleaseGeneratedProguardFiles
+> Task :shared:exportReleaseConsumerProguardFiles
+> Task :shared:bundleLibRuntimeToJarRelease
+> Task :shared:bundleLibCompileToJarRelease
+> Task :shared:createFullJarRelease
+> Task :extractIncludeLawnWithQuickstepGithubReleaseProto
+> Task :generateLawnWithQuickstepGithubReleaseProto
+> Task :kspLawnWithQuickstepGithubReleaseKotlin
+
+> Task :compileLawnWithQuickstepGithubReleaseKotlin
+e: file:///home/runner/work/lawnchair/lawnchair/lawnchair/src/app/lawnchair/livewidgets/LiveWidgetProviderBase.kt:186:70 Unresolved reference 'INTENT_ACTION_SHOW_ALARMS'.
+e: file:///home/runner/work/lawnchair/lawnchair/lawnchair/src/app/lawnchair/livewidgets/WidgetDataSources.kt:461:31 Unresolved reference 'downstreamBandwidthKbps' on receiver of type 'NetworkCapabilities'.
+
+> Task :compileLawnWithQuickstepGithubReleaseKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798325590751.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/lawnchair/lawnchair/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileLawnWithQuickstepGithubReleaseKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'INTENT_ACTION_SHOW_ALARMS'.
+         Location: /home/runner/work/lawnchair/lawnchair/lawnchair/src/app/lawnchair/livewidgets/LiveWidgetProviderBase.kt:186
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 3m 10s
+714 actionable tasks: 553 executed, 161 from cache
+
+Publishing Build Scan to Develocity...
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-scans/__run_3-1798325590751.json
+https://gradle.com/s/sak3qh4jtul6u
+
+Configuration cache entry stored.

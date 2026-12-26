@@ -1,0 +1,1251 @@
+Parallel Configuration Cache is an incubating feature.
+Calculating task graph as no cached configuration is available for tasks: assembleLawnWithQuickstepGithubRelease
+Type-safe project accessors is an incubating feature.
+> Task :animation:preBuild UP-TO-DATE
+> Task :animationlib:preBuild UP-TO-DATE
+> Task :animation:preReleaseBuild UP-TO-DATE
+> Task :animationlib:preReleaseBuild UP-TO-DATE
+> Task :preBuild UP-TO-DATE
+> Task :preLawnWithQuickstepGithubReleaseBuild UP-TO-DATE
+> Task :compatLib:preBuild UP-TO-DATE
+> Task :compatLib:preReleaseBuild UP-TO-DATE
+> Task :animationlib:mergeReleaseJniLibFolders
+> Task :mergeLawnWithQuickstepGithubReleaseJniLibFolders
+> Task :compatLib:mergeReleaseJniLibFolders
+> Task :animation:mergeReleaseJniLibFolders
+> Task :concurrent:preBuild UP-TO-DATE
+> Task :concurrent:preReleaseBuild UP-TO-DATE
+> Task :animation:mergeReleaseNativeLibs NO-SOURCE
+> Task :compatLib:mergeReleaseNativeLibs NO-SOURCE
+> Task :animationlib:mergeReleaseNativeLibs NO-SOURCE
+> Task :concurrent:mergeReleaseJniLibFolders
+> Task :concurrent:mergeReleaseNativeLibs NO-SOURCE
+> Task :concurrent:copyReleaseJniLibsProjectOnly
+> Task :contextualeducationlib:preBuild UP-TO-DATE
+> Task :contextualeducationlib:preReleaseBuild UP-TO-DATE
+> Task :animation:copyReleaseJniLibsProjectOnly
+> Task :compatLib:copyReleaseJniLibsProjectOnly
+> Task :dagger:preBuild UP-TO-DATE
+> Task :dagger:preReleaseBuild UP-TO-DATE
+> Task :displaylib:preBuild UP-TO-DATE
+> Task :displaylib:preReleaseBuild UP-TO-DATE
+> Task :animationlib:copyReleaseJniLibsProjectOnly
+> Task :flags:preBuild UP-TO-DATE
+> Task :flags:preReleaseBuild UP-TO-DATE
+> Task :dagger:mergeReleaseJniLibFolders
+> Task :contextualeducationlib:mergeReleaseJniLibFolders
+> Task :displaylib:mergeReleaseJniLibFolders
+> Task :flags:mergeReleaseJniLibFolders
+> Task :dagger:mergeReleaseNativeLibs NO-SOURCE
+> Task :contextualeducationlib:mergeReleaseNativeLibs NO-SOURCE
+> Task :flags:mergeReleaseNativeLibs NO-SOURCE
+> Task :displaylib:mergeReleaseNativeLibs NO-SOURCE
+> Task :contextualeducationlib:copyReleaseJniLibsProjectOnly
+> Task :flags:copyReleaseJniLibsProjectOnly
+> Task :dagger:copyReleaseJniLibsProjectOnly
+> Task :log:preBuild UP-TO-DATE
+> Task :log:preReleaseBuild UP-TO-DATE
+> Task :iconloaderlib:preBuild UP-TO-DATE
+> Task :mechanics:preBuild UP-TO-DATE
+> Task :mechanics:preReleaseBuild UP-TO-DATE
+> Task :iconloaderlib:preReleaseBuild UP-TO-DATE
+> Task :displaylib:copyReleaseJniLibsProjectOnly
+> Task :mechanics:mergeReleaseJniLibFolders
+> Task :msdllib:preBuild UP-TO-DATE
+> Task :msdllib:preReleaseBuild UP-TO-DATE
+> Task :mechanics:mergeReleaseNativeLibs NO-SOURCE
+> Task :mechanics:copyReleaseJniLibsProjectOnly
+> Task :plugincore:preBuild UP-TO-DATE
+> Task :plugincore:preReleaseBuild UP-TO-DATE
+> Task :log:mergeReleaseJniLibFolders
+> Task :iconloaderlib:mergeReleaseJniLibFolders
+> Task :msdllib:mergeReleaseJniLibFolders
+> Task :plugincore:mergeReleaseJniLibFolders
+> Task :plugincore:mergeReleaseNativeLibs NO-SOURCE
+> Task :iconloaderlib:mergeReleaseNativeLibs NO-SOURCE
+> Task :log:mergeReleaseNativeLibs NO-SOURCE
+> Task :msdllib:mergeReleaseNativeLibs NO-SOURCE
+> Task :plugincore:copyReleaseJniLibsProjectOnly
+> Task :searchuilib:preBuild UP-TO-DATE
+> Task :searchuilib:preReleaseBuild UP-TO-DATE
+> Task :msdllib:copyReleaseJniLibsProjectOnly
+> Task :shared:preBuild UP-TO-DATE
+> Task :shared:preReleaseBuild UP-TO-DATE
+> Task :log:copyReleaseJniLibsProjectOnly
+> Task :iconloaderlib:copyReleaseJniLibsProjectOnly
+> Task :unfold:preBuild UP-TO-DATE
+> Task :unfold:preReleaseBuild UP-TO-DATE
+> Task :viewcapturelib:preBuild UP-TO-DATE
+> Task :viewcapturelib:preReleaseBuild UP-TO-DATE
+> Task :shared:mergeReleaseJniLibFolders
+> Task :searchuilib:mergeReleaseJniLibFolders
+> Task :searchuilib:mergeReleaseNativeLibs NO-SOURCE
+> Task :unfold:mergeReleaseJniLibFolders
+> Task :shared:mergeReleaseNativeLibs NO-SOURCE
+> Task :viewcapturelib:mergeReleaseJniLibFolders
+> Task :unfold:mergeReleaseNativeLibs NO-SOURCE
+> Task :viewcapturelib:mergeReleaseNativeLibs NO-SOURCE
+> Task :searchuilib:copyReleaseJniLibsProjectOnly
+> Task :wmshell:preBuild UP-TO-DATE
+> Task :wmshell:preReleaseBuild UP-TO-DATE
+> Task :shared:copyReleaseJniLibsProjectOnly
+> Task :viewcapturelib:copyReleaseJniLibsProjectOnly
+> Task :compatLib:compatLibVBaklava:preBuild UP-TO-DATE
+> Task :compatLib:compatLibVBaklava:preReleaseBuild UP-TO-DATE
+> Task :unfold:copyReleaseJniLibsProjectOnly
+> Task :compatLib:compatLibVQ:preBuild UP-TO-DATE
+> Task :compatLib:compatLibVQ:preReleaseBuild UP-TO-DATE
+> Task :compatLib:compatLibVR:preBuild UP-TO-DATE
+> Task :compatLib:compatLibVR:preReleaseBuild UP-TO-DATE
+> Task :wmshell:mergeReleaseJniLibFolders
+> Task :compatLib:compatLibVQ:mergeReleaseJniLibFolders
+> Task :wmshell:mergeReleaseNativeLibs NO-SOURCE
+> Task :compatLib:compatLibVR:mergeReleaseJniLibFolders
+> Task :compatLib:compatLibVQ:mergeReleaseNativeLibs NO-SOURCE
+> Task :wmshell:copyReleaseJniLibsProjectOnly
+> Task :compatLib:compatLibVS:preBuild UP-TO-DATE
+> Task :compatLib:compatLibVS:preReleaseBuild UP-TO-DATE
+> Task :compatLib:compatLibVR:mergeReleaseNativeLibs NO-SOURCE
+> Task :compatLib:compatLibVBaklava:mergeReleaseJniLibFolders
+> Task :compatLib:compatLibVQ:copyReleaseJniLibsProjectOnly
+> Task :compatLib:compatLibVT:preBuild UP-TO-DATE
+> Task :compatLib:compatLibVT:preReleaseBuild UP-TO-DATE
+> Task :compatLib:compatLibVS:mergeReleaseJniLibFolders
+> Task :compatLib:compatLibVBaklava:mergeReleaseNativeLibs NO-SOURCE
+> Task :compatLib:compatLibVR:copyReleaseJniLibsProjectOnly
+> Task :compatLib:compatLibVU:preBuild UP-TO-DATE
+> Task :compatLib:compatLibVU:preReleaseBuild UP-TO-DATE
+> Task :compatLib:compatLibVS:mergeReleaseNativeLibs NO-SOURCE
+> Task :compatLib:compatLibVBaklava:copyReleaseJniLibsProjectOnly
+> Task :compatLib:compatLibVT:mergeReleaseJniLibFolders
+> Task :compatLib:compatLibVV:preBuild UP-TO-DATE
+> Task :compatLib:compatLibVV:preReleaseBuild UP-TO-DATE
+> Task :compatLib:compatLibVS:copyReleaseJniLibsProjectOnly
+> Task :modules:widgetpicker:preBuild UP-TO-DATE
+> Task :modules:widgetpicker:preReleaseBuild UP-TO-DATE
+> Task :compatLib:compatLibVU:mergeReleaseJniLibFolders
+> Task :compatLib:compatLibVU:mergeReleaseNativeLibs NO-SOURCE
+> Task :compatLib:compatLibVT:mergeReleaseNativeLibs NO-SOURCE
+> Task :compatLib:compatLibVV:mergeReleaseJniLibFolders
+> Task :modules:widgetpicker:mergeReleaseJniLibFolders
+> Task :compatLib:compatLibVU:copyReleaseJniLibsProjectOnly
+> Task :compatLib:compatLibVT:copyReleaseJniLibsProjectOnly
+> Task :modules:widgetpicker:mergeReleaseNativeLibs NO-SOURCE
+> Task :compatLib:compatLibVV:mergeReleaseNativeLibs NO-SOURCE
+> Task :animation:prepareReleaseArtProfile
+> Task :animationlib:prepareReleaseArtProfile
+> Task :compatLib:prepareReleaseArtProfile
+> Task :concurrent:prepareReleaseArtProfile
+> Task :modules:widgetpicker:copyReleaseJniLibsProjectOnly
+> Task :compatLib:compatLibVV:copyReleaseJniLibsProjectOnly
+> Task :contextualeducationlib:prepareReleaseArtProfile
+> Task :displaylib:prepareReleaseArtProfile
+> Task :dagger:prepareReleaseArtProfile
+> Task :iconloaderlib:prepareReleaseArtProfile
+> Task :flags:prepareReleaseArtProfile
+> Task :log:prepareReleaseArtProfile
+> Task :msdllib:prepareReleaseArtProfile
+> Task :searchuilib:prepareReleaseArtProfile
+> Task :plugincore:prepareReleaseArtProfile
+> Task :mechanics:prepareReleaseArtProfile
+> Task :shared:prepareReleaseArtProfile
+> Task :unfold:prepareReleaseArtProfile
+> Task :wmshell:prepareReleaseArtProfile
+> Task :viewcapturelib:prepareReleaseArtProfile
+> Task :compatLib:compatLibVQ:prepareReleaseArtProfile
+> Task :compatLib:compatLibVBaklava:prepareReleaseArtProfile
+> Task :compatLib:compatLibVR:prepareReleaseArtProfile
+> Task :compatLib:compatLibVS:prepareReleaseArtProfile
+> Task :compatLib:compatLibVU:prepareReleaseArtProfile
+> Task :compatLib:compatLibVT:prepareReleaseArtProfile
+> Task :compatLib:compatLibVV:prepareReleaseArtProfile
+> Task :modules:widgetpicker:prepareReleaseArtProfile
+> Task :compatLib:generateReleaseResources
+> Task :compatLib:packageReleaseResources
+> Task :compatLib:processReleaseNavigationResources
+> Task :compatLib:parseReleaseLocalResources
+> Task :compatLib:generateReleaseRFile
+> Task :compatLib:javaPreCompileRelease
+> Task :flags:generateReleaseResources FROM-CACHE
+> Task :flags:packageReleaseResources
+> Task :flags:processReleaseNavigationResources FROM-CACHE
+> Task :flags:parseReleaseLocalResources FROM-CACHE
+> Task :compatLib:compileReleaseAidl
+> Task :compatLib:compileReleaseKotlin NO-SOURCE
+> Task :flags:generateReleaseRFile
+> Task :compatLib:compatLibVBaklava:generateReleaseResources FROM-CACHE
+> Task :mergeLawnWithQuickstepGithubReleaseNativeLibs
+> Task :compatLib:compatLibVBaklava:packageReleaseResources
+> Task :compatLib:compatLibVBaklava:processReleaseNavigationResources FROM-CACHE
+> Task :mergeLawnWithQuickstepGithubReleaseArtProfile
+> Task :compatLib:compatLibVBaklava:parseReleaseLocalResources FROM-CACHE
+
+> Task :stripLawnWithQuickstepGithubReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libgraphics-core.so, libnrb.so. Run with --info option to learn more.
+
+> Task :extractLawnWithQuickstepGithubReleaseNativeSymbolTables
+> Task :compatLib:compatLibVBaklava:generateReleaseRFile
+> Task :mergeLawnWithQuickstepGithubReleaseNativeDebugMetadata NO-SOURCE
+> Task :compatLib:compatLibVQ:processReleaseNavigationResources FROM-CACHE
+> Task :compatLib:compatLibVQ:generateReleaseResources FROM-CACHE
+> Task :compatLib:compatLibVQ:javaPreCompileRelease FROM-CACHE
+> Task :compatLib:compatLibVR:generateReleaseResources FROM-CACHE
+> Task :compatLib:compatLibVQ:packageReleaseResources
+> Task :compatLib:compatLibVQ:parseReleaseLocalResources FROM-CACHE
+> Task :compatLib:compatLibVR:packageReleaseResources
+> Task :compatLib:compatLibVR:processReleaseNavigationResources FROM-CACHE
+> Task :compatLib:compatLibVR:parseReleaseLocalResources FROM-CACHE
+> Task :compatLib:compatLibVQ:generateReleaseRFile
+> Task :compatLib:compatLibVR:javaPreCompileRelease FROM-CACHE
+> Task :compatLib:compatLibVS:generateReleaseResources FROM-CACHE
+> Task :compatLib:compatLibVR:generateReleaseRFile
+> Task :compatLib:compatLibVS:packageReleaseResources
+> Task :compatLib:compatLibVS:processReleaseNavigationResources FROM-CACHE
+> Task :compatLib:compatLibVS:javaPreCompileRelease FROM-CACHE
+> Task :compatLib:compatLibVT:generateReleaseResources FROM-CACHE
+> Task :compatLib:compatLibVS:parseReleaseLocalResources FROM-CACHE
+> Task :compatLib:compatLibVT:packageReleaseResources
+> Task :compatLib:compatLibVT:processReleaseNavigationResources FROM-CACHE
+> Task :compatLib:compatLibVT:parseReleaseLocalResources FROM-CACHE
+> Task :compatLib:compatLibVS:generateReleaseRFile
+> Task :compatLib:compatLibVT:generateReleaseRFile
+> Task :compatLib:compatLibVT:javaPreCompileRelease FROM-CACHE
+> Task :compatLib:compatLibVU:processReleaseNavigationResources FROM-CACHE
+> Task :compatLib:compatLibVU:generateReleaseResources FROM-CACHE
+> Task :compatLib:compatLibVU:javaPreCompileRelease FROM-CACHE
+> Task :compatLib:compatLibVV:generateReleaseResources FROM-CACHE
+> Task :compatLib:compatLibVU:packageReleaseResources
+> Task :compatLib:compatLibVU:parseReleaseLocalResources FROM-CACHE
+> Task :compatLib:compatLibVU:generateReleaseRFile
+> Task :compatLib:compatLibVV:packageReleaseResources
+> Task :compatLib:compatLibVV:processReleaseNavigationResources FROM-CACHE
+> Task :compatLib:compatLibVV:javaPreCompileRelease FROM-CACHE
+> Task :compatLib:compatLibVV:parseReleaseLocalResources FROM-CACHE
+> Task :compatLib:compatLibVBaklava:javaPreCompileRelease FROM-CACHE
+> Task :flags:javaPreCompileRelease FROM-CACHE
+> Task :compatLib:compatLibVV:generateReleaseRFile
+> Task :iconloaderlib:processReleaseNavigationResources
+> Task :iconloaderlib:generateReleaseResources
+> Task :iconloaderlib:javaPreCompileRelease FROM-CACHE
+> Task :searchuilib:generateReleaseResources FROM-CACHE
+> Task :searchuilib:packageReleaseResources
+> Task :searchuilib:processReleaseNavigationResources FROM-CACHE
+> Task :searchuilib:parseReleaseLocalResources FROM-CACHE
+> Task :searchuilib:generateReleaseRFile
+> Task :searchuilib:compileReleaseKotlin NO-SOURCE
+> Task :searchuilib:javaPreCompileRelease FROM-CACHE
+> Task :iconloaderlib:packageReleaseResources
+> Task :iconloaderlib:parseReleaseLocalResources
+> Task :iconloaderlib:generateReleaseRFile
+> Task :animationlib:generateReleaseResources
+> Task :animationlib:packageReleaseResources
+> Task :animationlib:processReleaseNavigationResources
+> Task :animationlib:parseReleaseLocalResources
+> Task :animationlib:generateReleaseRFile
+
+> Task :compatLib:compileReleaseJavaWithJavac
+Note: /home/runner/work/lawnchair/lawnchair/compatLib/src/main/java/app/lawnchair/compatlib/utils/BitmapUtil.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :searchuilib:compileReleaseJavaWithJavac
+> Task :searchuilib:mergeReleaseGeneratedProguardFiles
+> Task :searchuilib:exportReleaseConsumerProguardFiles
+> Task :animationlib:javaPreCompileRelease FROM-CACHE
+> Task :msdllib:generateReleaseResources FROM-CACHE
+> Task :msdllib:packageReleaseResources
+> Task :msdllib:processReleaseNavigationResources FROM-CACHE
+> Task :msdllib:parseReleaseLocalResources FROM-CACHE
+> Task :msdllib:generateReleaseRFile
+> Task :expandLawnWithQuickstepGithubReleaseL8ArtProfileWildcards
+> Task :msdllib:javaPreCompileRelease FROM-CACHE
+> Task :contextualeducationlib:generateReleaseResources FROM-CACHE
+> Task :contextualeducationlib:packageReleaseResources
+> Task :contextualeducationlib:processReleaseNavigationResources FROM-CACHE
+> Task :contextualeducationlib:parseReleaseLocalResources FROM-CACHE
+> Task :contextualeducationlib:generateReleaseRFile
+> Task :compatLib:bundleLibCompileToJarRelease
+> Task :compatLib:compatLibVQ:compileReleaseKotlin NO-SOURCE
+
+> Task :compatLib:compatLibVQ:compileReleaseJavaWithJavac
+Note: /home/runner/work/lawnchair/lawnchair/compatLib/compatLibVQ/src/main/java/app/lawnchair/compatlib/ten/ActivityManagerCompatVQ.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :compatLib:compatLibVQ:bundleLibCompileToJarRelease
+> Task :compatLib:compatLibVR:compileReleaseKotlin NO-SOURCE
+> Task :animationlib:compileReleaseKotlin
+> Task :contextualeducationlib:compileReleaseKotlin
+> Task :contextualeducationlib:javaPreCompileRelease FROM-CACHE
+> Task :contextualeducationlib:compileReleaseJavaWithJavac NO-SOURCE
+> Task :contextualeducationlib:mergeReleaseGeneratedProguardFiles
+> Task :contextualeducationlib:exportReleaseConsumerProguardFiles
+> Task :compatLib:bundleLibRuntimeToJarRelease
+> Task :compatLib:compressReleaseJavaRes NO-SOURCE
+> Task :compatLib:createFullJarRelease
+> Task :viewcapturelib:protobufDummy UP-TO-DATE
+> Task :compatLib:compatLibVQ:bundleLibRuntimeToJarRelease
+> Task :compatLib:compatLibVQ:compressReleaseJavaRes NO-SOURCE
+> Task :compatLib:compatLibVQ:createFullJarRelease
+> Task :compatLib:compatLibVR:compressReleaseJavaRes NO-SOURCE
+> Task :viewcapturelib:extractReleaseProto
+> Task :viewcapturelib:generateReleaseResources FROM-CACHE
+> Task :viewcapturelib:packageReleaseResources
+> Task :viewcapturelib:processReleaseNavigationResources FROM-CACHE
+> Task :viewcapturelib:parseReleaseLocalResources FROM-CACHE
+> Task :viewcapturelib:generateReleaseRFile
+> Task :viewcapturelib:javaPreCompileRelease FROM-CACHE
+> Task :displaylib:generateReleaseResources FROM-CACHE
+> Task :displaylib:packageReleaseResources
+> Task :displaylib:processReleaseNavigationResources FROM-CACHE
+> Task :displaylib:parseReleaseLocalResources FROM-CACHE
+> Task :displaylib:generateReleaseRFile
+> Task :animationlib:compileReleaseJavaWithJavac
+> Task :animationlib:mergeReleaseGeneratedProguardFiles
+> Task :animationlib:exportReleaseConsumerProguardFiles
+> Task :displaylib:javaPreCompileRelease
+> Task :mechanics:generateReleaseResources FROM-CACHE
+> Task :mechanics:packageReleaseResources
+> Task :mechanics:processReleaseNavigationResources FROM-CACHE
+> Task :mechanics:parseReleaseLocalResources FROM-CACHE
+> Task :mechanics:generateReleaseRFile
+> Task :msdllib:compileReleaseKotlin
+> Task :msdllib:compileReleaseJavaWithJavac NO-SOURCE
+> Task :msdllib:mergeReleaseGeneratedProguardFiles
+> Task :msdllib:exportReleaseConsumerProguardFiles
+> Task :mechanics:javaPreCompileRelease FROM-CACHE
+> Task :animationlib:bundleLibCompileToJarRelease
+> Task :hidden-api:preBuild UP-TO-DATE
+> Task :hidden-api:preReleaseBuild UP-TO-DATE
+> Task :hidden-api:compileReleaseAidl NO-SOURCE
+> Task :hidden-api:generateReleaseResources FROM-CACHE
+> Task :hidden-api:packageReleaseResources
+> Task :hidden-api:processReleaseNavigationResources FROM-CACHE
+> Task :hidden-api:parseReleaseLocalResources FROM-CACHE
+> Task :hidden-api:generateReleaseRFile
+> Task :hidden-api:compileReleaseKotlin NO-SOURCE
+> Task :hidden-api:javaPreCompileRelease
+
+> Task :hidden-api:compileReleaseJavaWithJavac
+warning: Supported source version 'RELEASE_11' from annotation processor 'org.gradle.api.internal.tasks.compile.processing.TimeTrackingProcessor' less than -source '21'
+1 warning
+
+> Task :hidden-api:bundleLibCompileToJarRelease
+> Task :common:preBuild UP-TO-DATE
+> Task :common:preReleaseBuild UP-TO-DATE
+> Task :common:generateReleaseResources FROM-CACHE
+> Task :common:packageReleaseResources
+> Task :common:processReleaseNavigationResources FROM-CACHE
+> Task :common:parseReleaseLocalResources FROM-CACHE
+> Task :common:generateReleaseRFile
+> Task :utils:preBuild UP-TO-DATE
+> Task :utils:preReleaseBuild UP-TO-DATE
+> Task :utils:generateReleaseResources FROM-CACHE
+> Task :utils:packageReleaseResources
+> Task :utils:processReleaseNavigationResources FROM-CACHE
+> Task :utils:parseReleaseLocalResources FROM-CACHE
+> Task :utils:generateReleaseRFile
+> Task :utils:javaPreCompileRelease FROM-CACHE
+> Task :common:javaPreCompileRelease FROM-CACHE
+> Task :log:compileReleaseAidl NO-SOURCE
+> Task :log:generateReleaseResources FROM-CACHE
+> Task :log:packageReleaseResources
+> Task :log:processReleaseNavigationResources FROM-CACHE
+> Task :log:parseReleaseLocalResources FROM-CACHE
+> Task :log:generateReleaseRFile
+> Task :log:javaPreCompileRelease FROM-CACHE
+> Task :compatLib:compatLibVR:compileReleaseJavaWithJavac
+> Task :compatLib:compatLibVR:bundleLibCompileToJarRelease
+> Task :compatLib:compatLibVS:compileReleaseKotlin NO-SOURCE
+> Task :wmshell:compileReleaseAidl
+> Task :compatLib:compatLibVR:bundleLibRuntimeToJarRelease
+> Task :compatLib:compatLibVR:createFullJarRelease
+> Task :compatLib:compatLibVS:compressReleaseJavaRes NO-SOURCE
+> Task :animation:compileReleaseAidl NO-SOURCE
+> Task :animation:generateReleaseResources
+> Task :animation:packageReleaseResources
+> Task :animation:processReleaseNavigationResources
+> Task :animation:parseReleaseLocalResources
+> Task :animation:generateReleaseRFile
+> Task :msdllib:bundleLibCompileToJarRelease
+
+> Task :wmshell:generateReleaseResources
+Nested resources detected.
++ shared
+-- shared/res
+
+Nested resources means you have layout like this:
+res.srcDirs = [
+    'src/main/res/',
+    'src/main/res/category1'
+]
+However, you should use following structure instead:
+res.srcDirs = [
+    'src/main/res/common',
+    'src/main/res/category1',
+    'src/main/res/category2'
+]
+This Warning will be transformed into Error in version VERSION_9_0
+
+> Task :wmshell:packageReleaseResources
+> Task :wmshell:processReleaseNavigationResources
+> Task :wmshell:parseReleaseLocalResources
+> Task :wmshell:generateReleaseRFile
+> Task :wmshell:javaPreCompileRelease
+> Task :animation:javaPreCompileRelease FROM-CACHE
+> Task :plugin:preBuild UP-TO-DATE
+> Task :plugin:preReleaseBuild UP-TO-DATE
+> Task :plugincore:compileReleaseAidl NO-SOURCE
+> Task :plugin:compileReleaseAidl NO-SOURCE
+> Task :plugin:generateReleaseResources FROM-CACHE
+> Task :plugin:packageReleaseResources
+> Task :plugin:processReleaseNavigationResources FROM-CACHE
+> Task :plugin:parseReleaseLocalResources FROM-CACHE
+> Task :plugin:generateReleaseRFile
+> Task :plugincore:generateReleaseResources FROM-CACHE
+> Task :plugincore:packageReleaseResources
+> Task :plugincore:processReleaseNavigationResources FROM-CACHE
+> Task :plugincore:parseReleaseLocalResources FROM-CACHE
+> Task :plugincore:generateReleaseRFile
+> Task :plugincore:javaPreCompileRelease FROM-CACHE
+> Task :plugin:javaPreCompileRelease FROM-CACHE
+> Task :unfold:compileReleaseAidl
+> Task :shared:compileReleaseAidl
+> Task :shared:generateReleaseResources
+> Task :shared:packageReleaseResources
+> Task :shared:processReleaseNavigationResources
+> Task :shared:parseReleaseLocalResources
+> Task :shared:generateReleaseRFile
+> Task :androidx-lib:preBuild UP-TO-DATE
+> Task :androidx-lib:preReleaseBuild UP-TO-DATE
+> Task :androidx-lib:generateReleaseResources FROM-CACHE
+> Task :androidx-lib:packageReleaseResources
+> Task :androidx-lib:processReleaseNavigationResources FROM-CACHE
+> Task :androidx-lib:parseReleaseLocalResources FROM-CACHE
+> Task :androidx-lib:generateReleaseRFile
+> Task :androidx-lib:javaPreCompileRelease FROM-CACHE
+> Task :unfold:generateReleaseResources FROM-CACHE
+> Task :unfold:packageReleaseResources
+> Task :unfold:processReleaseNavigationResources FROM-CACHE
+> Task :unfold:parseReleaseLocalResources FROM-CACHE
+> Task :unfold:generateReleaseRFile
+> Task :unfold:javaPreCompileRelease FROM-CACHE
+> Task :shared:javaPreCompileRelease FROM-CACHE
+> Task :compatLib:compatLibVR:mergeReleaseGeneratedProguardFiles
+> Task :compatLib:compatLibVR:exportReleaseConsumerProguardFiles
+> Task :compatLib:compatLibVQ:mergeReleaseGeneratedProguardFiles
+> Task :compatLib:compatLibVQ:exportReleaseConsumerProguardFiles
+> Task :compatLib:mergeReleaseGeneratedProguardFiles
+> Task :compatLib:exportReleaseConsumerProguardFiles
+> Task :concurrent:generateReleaseResources FROM-CACHE
+> Task :concurrent:packageReleaseResources
+> Task :concurrent:processReleaseNavigationResources FROM-CACHE
+> Task :concurrent:parseReleaseLocalResources FROM-CACHE
+> Task :concurrent:generateReleaseRFile
+> Task :compatLib:compatLibVS:compileReleaseJavaWithJavac
+> Task :compatLib:compatLibVS:bundleLibCompileToJarRelease
+> Task :compatLib:compatLibVT:compileReleaseKotlin NO-SOURCE
+> Task :concurrent:kspReleaseKotlin
+> Task :compatLib:compatLibVS:bundleLibRuntimeToJarRelease
+> Task :compatLib:compatLibVS:createFullJarRelease
+> Task :compatLib:compatLibVT:compressReleaseJavaRes NO-SOURCE
+> Task :compatLib:compatLibVS:mergeReleaseGeneratedProguardFiles
+> Task :compatLib:compatLibVS:exportReleaseConsumerProguardFiles
+> Task :displaylib:kspReleaseKotlin
+> Task :concurrent:compileReleaseKotlin
+> Task :concurrent:javaPreCompileRelease FROM-CACHE
+> Task :concurrent:compileReleaseJavaWithJavac
+> Task :concurrent:bundleLibCompileToJarRelease
+> Task :dagger:generateReleaseResources FROM-CACHE
+> Task :dagger:packageReleaseResources
+> Task :dagger:processReleaseNavigationResources FROM-CACHE
+> Task :dagger:parseReleaseLocalResources FROM-CACHE
+> Task :dagger:generateReleaseRFile
+> Task :dagger:compileReleaseKotlin NO-SOURCE
+> Task :dagger:javaPreCompileRelease FROM-CACHE
+> Task :dagger:compileReleaseJavaWithJavac
+> Task :dagger:bundleLibCompileToJarRelease
+> Task :modules:widgetpicker:generateReleaseResources
+> Task :modules:widgetpicker:packageReleaseResources
+> Task :modules:widgetpicker:processReleaseNavigationResources
+> Task :modules:widgetpicker:parseReleaseLocalResources
+> Task :modules:widgetpicker:generateReleaseRFile
+
+> Task :mechanics:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/mechanics/src/com/android/mechanics/debug/DebugInspector.kt:60:1 Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.
+
+The generated 'copy()' will change its visibility in future releases.
+
+To suppress the warning do one of the following:
+- Annotate the data class with the '@ConsistentCopyVisibility' annotation.
+- Use the '-Xconsistent-data-class-copy-visibility' compiler flag.
+- Annotate the data class with the '@ExposedCopyVisibility' annotation 
+  (Discouraged, but can be used to keep binary compatibility).
+
+To learn more, see the documentation of the '@ConsistentCopyVisibility' and '@ExposedCopyVisibility' annotations.
+
+This will become an error in language version 2.5. See https://youtrack.jetbrains.com/issue/KT-11914.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/mechanics/src/com/android/mechanics/spec/Breakpoint.kt:28:73 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/mechanics/src/com/android/mechanics/spec/SemanticValue.kt:25:86 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/mechanics/src/com/android/mechanics/spec/SemanticValue.kt:47:21 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+
+> Task :displaylib:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/displaylib/src/com/android/app/displaylib/DisplayRepository.kt:240:14 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+
+> Task :compatLib:compatLibVT:compileReleaseJavaWithJavac
+> Task :compatLib:compatLibVT:bundleLibCompileToJarRelease
+> Task :compatLib:compatLibVU:compileReleaseKotlin NO-SOURCE
+> Task :compatLib:compatLibVT:bundleLibRuntimeToJarRelease
+> Task :compatLib:compatLibVT:createFullJarRelease
+> Task :compatLib:compatLibVU:compressReleaseJavaRes NO-SOURCE
+> Task :mechanics:compileReleaseJavaWithJavac NO-SOURCE
+> Task :mechanics:mergeReleaseGeneratedProguardFiles
+> Task :mechanics:exportReleaseConsumerProguardFiles
+> Task :compatLib:compatLibVT:mergeReleaseGeneratedProguardFiles
+> Task :compatLib:compatLibVT:exportReleaseConsumerProguardFiles
+> Task :modules:widgetpicker:javaPreCompileRelease
+> Task :dagger:mergeReleaseGeneratedProguardFiles
+> Task :dagger:exportReleaseConsumerProguardFiles
+> Task :concurrent:mergeReleaseGeneratedProguardFiles
+> Task :concurrent:exportReleaseConsumerProguardFiles
+> Task :displaylib:compileReleaseJavaWithJavac
+> Task :displaylib:mergeReleaseGeneratedProguardFiles
+> Task :displaylib:exportReleaseConsumerProguardFiles
+> Task :searchuilib:bundleLibRuntimeToJarRelease
+> Task :animationlib:bundleLibRuntimeToJarRelease
+> Task :msdllib:bundleLibRuntimeToJarRelease
+> Task :displaylib:bundleLibRuntimeToJarRelease
+> Task :contextualeducationlib:bundleLibRuntimeToJarRelease
+> Task :mechanics:bundleLibRuntimeToJarRelease
+> Task :concurrent:bundleLibRuntimeToJarRelease
+> Task :dagger:bundleLibRuntimeToJarRelease
+> Task :checkLawnWithQuickstepGithubReleaseDuplicateClasses
+> Task :generateLawnWithQuickstepGithubReleaseBuildConfig
+> Task :protobufDummy UP-TO-DATE
+> Task :extractGithubProto
+> Task :animationlib:compressReleaseJavaRes
+> Task :animationlib:createFullJarRelease
+> Task :concurrent:compressReleaseJavaRes
+> Task :concurrent:createFullJarRelease
+> Task :contextualeducationlib:compressReleaseJavaRes
+> Task :contextualeducationlib:createFullJarRelease
+> Task :dagger:compressReleaseJavaRes NO-SOURCE
+> Task :dagger:createFullJarRelease
+> Task :displaylib:compressReleaseJavaRes
+> Task :displaylib:createFullJarRelease
+> Task :hidden-api:bundleLibRuntimeToJarRelease
+> Task :hidden-api:compressReleaseJavaRes
+> Task :hidden-api:createFullJarRelease
+> Task :mechanics:compressReleaseJavaRes
+> Task :mechanics:createFullJarRelease
+> Task :msdllib:compressReleaseJavaRes
+> Task :msdllib:createFullJarRelease
+> Task :searchuilib:compressReleaseJavaRes NO-SOURCE
+> Task :searchuilib:createFullJarRelease
+> Task :viewcapturelib:processReleaseProtoResources
+> Task :extractLawnWithQuickstepGithubReleaseProto
+> Task :extractReleaseProto
+> Task :extractWithQuickstepProto
+> Task :compileLawnWithQuickstepGithubReleaseAidl
+> Task :generateLawnWithQuickstepGithubReleaseResValues
+> Task :animation:extractReleaseSupportedLocales
+> Task :mapLawnWithQuickstepGithubReleaseSourceSetPaths
+> Task :animationlib:extractReleaseSupportedLocales
+> Task :compatLib:extractReleaseSupportedLocales
+> Task :concurrent:extractReleaseSupportedLocales FROM-CACHE
+> Task :extractLawnWithQuickstepGithubReleaseSupportedLocales
+> Task :contextualeducationlib:extractReleaseSupportedLocales FROM-CACHE
+> Task :dagger:extractReleaseSupportedLocales FROM-CACHE
+> Task :displaylib:extractReleaseSupportedLocales FROM-CACHE
+> Task :flags:extractReleaseSupportedLocales FROM-CACHE
+> Task :iconloaderlib:extractReleaseSupportedLocales
+> Task :log:extractReleaseSupportedLocales FROM-CACHE
+> Task :msdllib:extractReleaseSupportedLocales FROM-CACHE
+> Task :mechanics:extractReleaseSupportedLocales FROM-CACHE
+> Task :plugincore:extractReleaseSupportedLocales FROM-CACHE
+> Task :searchuilib:extractReleaseSupportedLocales FROM-CACHE
+> Task :shared:extractReleaseSupportedLocales
+> Task :viewcapturelib:extractReleaseSupportedLocales FROM-CACHE
+> Task :unfold:extractReleaseSupportedLocales FROM-CACHE
+> Task :wmshell:extractReleaseSupportedLocales
+> Task :compatLib:compatLibVQ:extractReleaseSupportedLocales FROM-CACHE
+> Task :compatLib:compatLibVBaklava:extractReleaseSupportedLocales FROM-CACHE
+> Task :compatLib:compatLibVR:extractReleaseSupportedLocales FROM-CACHE
+> Task :compatLib:compatLibVS:extractReleaseSupportedLocales FROM-CACHE
+> Task :compatLib:compatLibVU:extractReleaseSupportedLocales FROM-CACHE
+> Task :compatLib:compatLibVT:extractReleaseSupportedLocales FROM-CACHE
+> Task :compatLib:compatLibVV:extractReleaseSupportedLocales FROM-CACHE
+> Task :modules:widgetpicker:extractReleaseSupportedLocales
+> Task :generateLawnWithQuickstepGithubReleaseResources
+> Task :modules:widgetpicker:kspReleaseKotlin
+> Task :processLawnWithQuickstepGithubReleaseNavigationResources
+> Task :compatLib:compatLibVU:compileReleaseJavaWithJavac
+> Task :contextualeducationlib:bundleLibCompileToJarRelease
+> Task :generateLawnWithQuickstepGithubReleaseLocaleConfig
+> Task :compatLib:compatLibVU:mergeReleaseGeneratedProguardFiles
+> Task :compatLib:compatLibVU:bundleLibRuntimeToJarRelease
+> Task :compatLib:compatLibVU:exportReleaseConsumerProguardFiles
+> Task :compatLib:compatLibVU:bundleLibCompileToJarRelease
+> Task :compatLib:compatLibVV:compileReleaseKotlin NO-SOURCE
+> Task :compatLib:compatLibVU:createFullJarRelease
+> Task :compatLib:compatLibVV:compressReleaseJavaRes NO-SOURCE
+> Task :displaylib:bundleLibCompileToJarRelease
+> Task :mechanics:bundleLibCompileToJarRelease
+> Task :searchuilib:bundleLibCompileToJarRelease
+> Task :javaPreCompileLawnWithQuickstepGithubRelease
+> Task :animation:writeReleaseAarMetadata
+> Task :animationlib:writeReleaseAarMetadata
+> Task :compatLib:writeReleaseAarMetadata
+> Task :concurrent:writeReleaseAarMetadata
+> Task :contextualeducationlib:writeReleaseAarMetadata
+> Task :dagger:writeReleaseAarMetadata
+> Task :displaylib:writeReleaseAarMetadata
+> Task :flags:writeReleaseAarMetadata
+> Task :iconloaderlib:writeReleaseAarMetadata
+> Task :log:writeReleaseAarMetadata
+> Task :mechanics:writeReleaseAarMetadata
+> Task :msdllib:writeReleaseAarMetadata
+> Task :plugincore:writeReleaseAarMetadata
+> Task :searchuilib:writeReleaseAarMetadata
+> Task :shared:writeReleaseAarMetadata
+> Task :unfold:writeReleaseAarMetadata
+> Task :viewcapturelib:writeReleaseAarMetadata
+> Task :wmshell:writeReleaseAarMetadata
+> Task :compatLib:compatLibVBaklava:writeReleaseAarMetadata
+> Task :compatLib:compatLibVQ:writeReleaseAarMetadata
+> Task :compatLib:compatLibVR:writeReleaseAarMetadata
+> Task :compatLib:compatLibVS:writeReleaseAarMetadata
+> Task :compatLib:compatLibVT:writeReleaseAarMetadata
+> Task :compatLib:compatLibVU:writeReleaseAarMetadata
+> Task :compatLib:compatLibVV:writeReleaseAarMetadata
+> Task :modules:widgetpicker:writeReleaseAarMetadata
+> Task :checkLawnWithQuickstepGithubReleaseAarMetadata
+> Task :compileLawnWithQuickstepGithubReleaseNavigationResources
+> Task :packageLawnWithQuickstepGithubReleaseResources
+> Task :compatLib:compatLibVV:compileReleaseJavaWithJavac
+> Task :compatLib:compatLibVV:bundleLibCompileToJarRelease
+> Task :compatLib:compatLibVBaklava:compileReleaseKotlin NO-SOURCE
+> Task :parseLawnWithQuickstepGithubReleaseLocalResources
+> Task :compatLib:compatLibVBaklava:compressReleaseJavaRes NO-SOURCE
+> Task :compatLib:compatLibVV:bundleLibRuntimeToJarRelease
+> Task :compatLib:compatLibVV:createFullJarRelease
+> Task :compatLib:compatLibVV:mergeReleaseGeneratedProguardFiles
+> Task :compatLib:compatLibVV:exportReleaseConsumerProguardFiles
+> Task :generateLawnWithQuickstepGithubReleaseRFile
+> Task :compatLib:compatLibVBaklava:compileReleaseJavaWithJavac
+> Task :compatLib:compatLibVBaklava:bundleLibCompileToJarRelease
+> Task :compatLib:compatLibVBaklava:bundleLibRuntimeToJarRelease
+> Task :compatLib:compatLibVBaklava:createFullJarRelease
+> Task :viewcapturelib:extractIncludeReleaseProto
+> Task :viewcapturelib:generateReleaseProto
+
+> Task :mergeLawnWithQuickstepGithubReleaseResources
+/home/runner/work/lawnchair/lawnchair/lawnchair/res/values-fr-rFR/strings.xml:577:4: Multiple substitutions specified in non-positional format of string resource string/battery_charging_percentage_charging_time. Did you mean to add the formatted="false" attribute?
+/home/runner/work/lawnchair/lawnchair/lawnchair/res/values-pl-rPL/strings.xml:866:4: Multiple substitutions specified in non-positional format of string resource string/permission_desc_wallpaper_base. Did you mean to add the formatted="false" attribute?
+
+> Task :flags:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/flags/src/com/android/quickstep/util/DeviceConfigHelper.kt:60:68 Unchecked cast of 'Int' to 'T (of fun <T : Any> get)'.
+w: file:///home/runner/work/lawnchair/lawnchair/flags/src/com/android/quickstep/util/DeviceConfigHelper.kt:63:72 Unchecked cast of 'Boolean' to 'T (of fun <T : Any> get)'.
+w: file:///home/runner/work/lawnchair/lawnchair/flags/src/com/android/quickstep/util/DeviceConfigHelper.kt:87:87 Unchecked cast of 'Int' to 'T (of fun <T : Any> get)'.
+w: file:///home/runner/work/lawnchair/lawnchair/flags/src/com/android/quickstep/util/DeviceConfigHelper.kt:89:74 Unchecked cast of 'Boolean' to 'T (of fun <T : Any> get)'.
+w: file:///home/runner/work/lawnchair/lawnchair/flags/src/com/android/quickstep/util/DeviceConfigHelper.kt:121:49 Unchecked cast of 'Int' to 'T (of fun <T : Any> get)'.
+w: file:///home/runner/work/lawnchair/lawnchair/flags/src/com/android/quickstep/util/DeviceConfigHelper.kt:124:53 Unchecked cast of 'Boolean' to 'T (of fun <T : Any> get)'.
+
+> Task :modules:widgetpicker:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/modules/widgetpicker/src/com/android/launcher3/widgetpicker/ui/components/TitledBottomSheet.kt:83:9 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+
+> Task :androidx-lib:compileReleaseKotlin NO-SOURCE
+> Task :viewcapturelib:compileReleaseKotlin
+
+> Task :flags:compileReleaseJavaWithJavac
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :flags:bundleLibCompileToJarRelease
+> Task :androidx-lib:compileReleaseJavaWithJavac
+> Task :androidx-lib:bundleLibCompileToJarRelease
+
+> Task :viewcapturelib:compileReleaseJavaWithJavac
+Note: /home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/viewcapturelib/src/com/android/app/viewcapture/ViewCapture.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :viewcapturelib:mergeReleaseGeneratedProguardFiles
+> Task :viewcapturelib:exportReleaseConsumerProguardFiles
+> Task :viewcapturelib:bundleLibCompileToJarRelease
+
+> Task :utils:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/utils/src/com/android/systemui/utils/coroutines/flow/FlowConflated.kt:98:6 'annotation class BuilderInference : Annotation' is deprecated. BuilderInference annotation must not be used anymore. Builder inference is enabled automatically for builder calls if needed.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/utils/src/com/android/systemui/utils/coroutines/flow/FlowConflated.kt:148:6 'annotation class BuilderInference : Annotation' is deprecated. BuilderInference annotation must not be used anymore. Builder inference is enabled automatically for builder calls if needed.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/utils/src/com/android/systemui/utils/coroutines/flow/LatestConflated.kt:56:40 'annotation class BuilderInference : Annotation' is deprecated. BuilderInference annotation must not be used anymore. Builder inference is enabled automatically for builder calls if needed.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/utils/src/com/android/systemui/utils/coroutines/flow/LatestConflated.kt:57:5 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/utils/src/com/android/systemui/utils/coroutines/flow/LatestConflated.kt:88:6 'annotation class BuilderInference : Annotation' is deprecated. BuilderInference annotation must not be used anymore. Builder inference is enabled automatically for builder calls if needed.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/utils/src/com/android/systemui/utils/coroutines/flow/LatestConflated.kt:89:14 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/utils/src/com/android/systemui/utils/coroutines/flow/LatestConflated.kt:118:6 'annotation class BuilderInference : Annotation' is deprecated. BuilderInference annotation must not be used anymore. Builder inference is enabled automatically for builder calls if needed.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/utils/src/com/android/systemui/utils/coroutines/flow/LatestConflated.kt:119:14 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+
+> Task :utils:compileReleaseJavaWithJavac NO-SOURCE
+> Task :utils:bundleLibCompileToJarRelease
+> Task :compatLib:compatLibVBaklava:mergeReleaseGeneratedProguardFiles
+
+> Task :common:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/common/src/com/android/systemui/common/coroutine/ConflatedCallbackFlow.kt:44:10 'annotation class BuilderInference : Annotation' is deprecated. BuilderInference annotation must not be used anymore. Builder inference is enabled automatically for builder calls if needed.
+
+> Task :common:compileReleaseJavaWithJavac NO-SOURCE
+> Task :compatLib:compatLibVBaklava:exportReleaseConsumerProguardFiles
+> Task :flags:mergeReleaseGeneratedProguardFiles
+> Task :flags:exportReleaseConsumerProguardFiles
+> Task :common:bundleLibCompileToJarRelease
+
+> Task :iconloaderlib:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/AppInfoCachingLogic.kt:37:31 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/AppInfoCachingLogic.kt:40:26 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/AppInfoCachingLogic.kt:42:27 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/AppInfoCachingLogic.kt:44:37 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/AppInfoCachingLogic.kt:49:9 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/BaseIconCache.kt:403:42 Condition is always 'true'.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/CacheLookupFlag.kt:23:28 Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.
+
+The generated 'copy()' will change its visibility in future releases.
+
+To suppress the warning do one of the following:
+- Annotate the data class with the '@ConsistentCopyVisibility' annotation.
+- Use the '-Xconsistent-data-class-copy-visibility' compiler flag.
+- Annotate the data class with the '@ExposedCopyVisibility' annotation 
+  (Discouraged, but can be used to keep binary compatibility).
+
+To learn more, see the documentation of the '@ConsistentCopyVisibility' and '@ExposedCopyVisibility' annotations.
+
+This will become an error in language version 2.5. See https://youtrack.jetbrains.com/issue/KT-11914.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/CachedObjectCachingLogic.kt:29:31 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/CachedObjectCachingLogic.kt:31:26 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/CachedObjectCachingLogic.kt:33:27 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/CachedObjectCachingLogic.kt:35:67 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/CachedObjectCachingLogic.kt:45:37 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/CachedObjectCachingLogic.kt:47:61 The corresponding parameter in the supertype 'CachingLogic' is named 'iconProvider'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/LauncherActivityCachingLogic.kt:37:31 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/LauncherActivityCachingLogic.kt:39:26 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/LauncherActivityCachingLogic.kt:41:27 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/LauncherActivityCachingLogic.kt:43:37 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/LauncherActivityCachingLogic.kt:48:9 The corresponding parameter in the supertype 'CachingLogic' is named 'item'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/cache/LauncherActivityCachingLogic.kt:82:9 The corresponding parameter in the supertype 'CachingLogic' is named 'iconProvider'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/mono/MonoIconThemeController.kt:176:29 'constructor(bitmap: Bitmap!): BitmapDrawable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/mono/ThemedIconDrawable.kt:107:21 'fun getColor(id: Int): Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/mono/ThemedIconDrawable.kt:108:21 'fun getColor(id: Int): Int' is deprecated. Deprecated in Java.
+
+> Task :log:compileReleaseKotlin
+> Task :log:compileReleaseJavaWithJavac
+
+> Task :iconloaderlib:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :iconloaderlib:mergeReleaseGeneratedProguardFiles
+> Task :iconloaderlib:exportReleaseConsumerProguardFiles
+> Task :log:bundleLibCompileToJarRelease
+> Task :iconloaderlib:bundleLibCompileToJarRelease
+> Task :plugincore:compileReleaseKotlin
+> Task :unfold:kspReleaseKotlin
+
+> Task :plugincore:compileReleaseJavaWithJavac
+Note: /home/runner/work/lawnchair/lawnchair/systemUI/plugin_core/src/com/android/systemui/plugins/PluginFragment.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :plugincore:bundleLibCompileToJarRelease
+> Task :log:mergeReleaseGeneratedProguardFiles
+> Task :log:exportReleaseConsumerProguardFiles
+> Task :plugincore:mergeReleaseGeneratedProguardFiles
+> Task :plugincore:exportReleaseConsumerProguardFiles
+> Task :iconloaderlib:bundleLibRuntimeToJarRelease
+> Task :viewcapturelib:bundleLibRuntimeToJarRelease
+> Task :log:bundleLibRuntimeToJarRelease
+> Task :plugincore:bundleLibRuntimeToJarRelease
+> Task :flags:bundleLibRuntimeToJarRelease
+> Task :common:bundleLibRuntimeToJarRelease
+> Task :common:compressReleaseJavaRes
+> Task :common:createFullJarRelease
+> Task :flags:compressReleaseJavaRes
+> Task :modules:widgetpicker:compileReleaseJavaWithJavac
+> Task :modules:widgetpicker:mergeReleaseGeneratedProguardFiles
+> Task :flags:createFullJarRelease
+> Task :modules:widgetpicker:exportReleaseConsumerProguardFiles
+> Task :iconloaderlib:compressReleaseJavaRes
+> Task :iconloaderlib:createFullJarRelease
+> Task :modules:widgetpicker:bundleLibRuntimeToJarRelease
+> Task :log:compressReleaseJavaRes
+> Task :log:createFullJarRelease
+> Task :plugincore:compressReleaseJavaRes
+> Task :plugincore:createFullJarRelease
+> Task :utils:bundleLibRuntimeToJarRelease
+> Task :utils:compressReleaseJavaRes
+> Task :utils:createFullJarRelease
+> Task :viewcapturelib:compressReleaseJavaRes
+> Task :viewcapturelib:createFullJarRelease
+> Task :modules:widgetpicker:compressReleaseJavaRes
+> Task :modules:widgetpicker:createFullJarRelease
+> Task :modules:widgetpicker:bundleLibCompileToJarRelease
+> Task :createLawnWithQuickstepGithubReleaseCompatibleScreenManifests
+> Task :extractDeepLinksLawnWithQuickstepGithubRelease
+> Task :animation:extractDeepLinksRelease
+
+> Task :animation:processReleaseManifest
+package="com.android.systemui.animation" found in source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/systemUI/animation/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.android.systemui.animation" from the source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/systemUI/animation/AndroidManifest.xml.
+
+> Task :animationlib:extractDeepLinksRelease FROM-CACHE
+
+> Task :animationlib:processReleaseManifest
+package="com.android.app.animation" found in source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/animationlib/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.android.app.animation" from the source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/animationlib/AndroidManifest.xml.
+
+> Task :compatLib:extractDeepLinksRelease FROM-CACHE
+> Task :compatLib:processReleaseManifest
+> Task :concurrent:extractDeepLinksRelease FROM-CACHE
+> Task :concurrent:processReleaseManifest
+> Task :contextualeducationlib:extractDeepLinksRelease FROM-CACHE
+
+> Task :contextualeducationlib:processReleaseManifest
+package="com.android.systemui.contextualeducation" found in source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/contextualeducationlib/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.android.systemui.contextualeducation" from the source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/contextualeducationlib/AndroidManifest.xml.
+
+> Task :dagger:extractDeepLinksRelease FROM-CACHE
+> Task :dagger:processReleaseManifest
+> Task :displaylib:extractDeepLinksRelease FROM-CACHE
+> Task :displaylib:processReleaseManifest
+> Task :flags:extractDeepLinksRelease FROM-CACHE
+> Task :flags:processReleaseManifest
+> Task :iconloaderlib:extractDeepLinksRelease FROM-CACHE
+> Task :iconloaderlib:processReleaseManifest
+> Task :log:extractDeepLinksRelease FROM-CACHE
+
+> Task :log:processReleaseManifest
+package="com.android.systemui.log" found in source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/systemUI/log/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.android.systemui.log" from the source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/systemUI/log/AndroidManifest.xml.
+
+> Task :mechanics:extractDeepLinksRelease FROM-CACHE
+
+> Task :mechanics:processReleaseManifest
+package="com.android.mechanics" found in source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/mechanics/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.android.mechanics" from the source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/mechanics/AndroidManifest.xml.
+
+> Task :msdllib:extractDeepLinksRelease FROM-CACHE
+
+> Task :msdllib:processReleaseManifest
+package="com.google.android.msdl" found in source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/msdllib/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.msdl" from the source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/msdllib/AndroidManifest.xml.
+
+> Task :plugincore:extractDeepLinksRelease FROM-CACHE
+
+> Task :plugincore:processReleaseManifest
+package="com.android.systemui.plugin_core" found in source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/systemUI/plugin_core/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.android.systemui.plugin_core" from the source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/systemUI/plugin_core/AndroidManifest.xml.
+/home/runner/work/lawnchair/lawnchair/systemUI/plugin_core/AndroidManifest.xml:21:5-22:38 Warning:
+	uses-sdk:minSdkVersion value (28) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
+
+> Task :searchuilib:extractDeepLinksRelease FROM-CACHE
+> Task :searchuilib:processReleaseManifest
+> Task :shared:extractDeepLinksRelease FROM-CACHE
+
+> Task :shared:processReleaseManifest
+package="com.android.systemui.shared" found in source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/systemUI/shared/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.android.systemui.shared" from the source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/systemUI/shared/AndroidManifest.xml.
+
+> Task :unfold:extractDeepLinksRelease FROM-CACHE
+> Task :unfold:processReleaseManifest
+> Task :viewcapturelib:extractDeepLinksRelease FROM-CACHE
+
+> Task :viewcapturelib:processReleaseManifest
+package="com.android.app.viewcapture" found in source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/viewcapturelib/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.android.app.viewcapture" from the source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/platform_frameworks_libs_systemui/viewcapturelib/AndroidManifest.xml.
+
+> Task :wmshell:extractDeepLinksRelease FROM-CACHE
+
+> Task :wmshell:processReleaseManifest
+package="com.android.wm.shell" found in source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/wmshell/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.android.wm.shell" from the source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/wmshell/AndroidManifest.xml.
+
+> Task :compatLib:compatLibVBaklava:extractDeepLinksRelease FROM-CACHE
+> Task :compatLib:compatLibVBaklava:processReleaseManifest
+> Task :compatLib:compatLibVQ:extractDeepLinksRelease FROM-CACHE
+> Task :compatLib:compatLibVQ:processReleaseManifest
+> Task :compatLib:compatLibVR:extractDeepLinksRelease FROM-CACHE
+> Task :compatLib:compatLibVR:processReleaseManifest
+> Task :compatLib:compatLibVS:extractDeepLinksRelease FROM-CACHE
+> Task :compatLib:compatLibVS:processReleaseManifest
+> Task :compatLib:compatLibVT:extractDeepLinksRelease FROM-CACHE
+> Task :compatLib:compatLibVT:processReleaseManifest
+> Task :compatLib:compatLibVU:extractDeepLinksRelease FROM-CACHE
+> Task :compatLib:compatLibVU:processReleaseManifest
+> Task :compatLib:compatLibVV:extractDeepLinksRelease FROM-CACHE
+> Task :compatLib:compatLibVV:processReleaseManifest
+> Task :modules:widgetpicker:extractDeepLinksRelease FROM-CACHE
+
+> Task :modules:widgetpicker:processReleaseManifest
+package="com.android.launcher3.widgetpicker" found in source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/modules/widgetpicker/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.android.launcher3.widgetpicker" from the source AndroidManifest.xml: /home/runner/work/lawnchair/lawnchair/modules/widgetpicker/AndroidManifest.xml.
+
+> Task :unfold:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/unfold/src/com/android/systemui/unfold/progress/PhysicsBasedUnfoldTransitionProgressProvider.kt:307:69 'val id: Long' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/unfold/src/com/android/systemui/unfold/progress/PhysicsBasedUnfoldTransitionProgressProvider.kt:308:69 'val id: Long' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/unfold/src/com/android/systemui/unfold/updates/DeviceFoldStateProvider.kt:324:29 The corresponding parameter in the supertype 'Consumer' is named 'value'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/unfold/src/com/android/systemui/unfold/updates/DeviceFoldStateProvider.kt:335:69 'val id: Long' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/unfold/src/com/android/systemui/unfold/updates/DeviceFoldStateProvider.kt:336:69 'val id: Long' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/unfold/src/com/android/systemui/unfold/updates/RotationChangeProvider.kt:102:47 Elvis operator (?:) always returns the left operand of non-nullable type 'Display'.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/unfold/src/com/android/systemui/unfold/util/ScopedUnfoldTransitionProgressProvider.kt:45:24 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+
+> Task :animation:mapReleaseSourceSetPaths
+> Task :animation:compileReleaseLibraryResources
+> Task :animationlib:mapReleaseSourceSetPaths
+> Task :animationlib:compileReleaseLibraryResources
+> Task :compatLib:mapReleaseSourceSetPaths
+> Task :compatLib:compileReleaseLibraryResources
+> Task :concurrent:mapReleaseSourceSetPaths
+> Task :concurrent:compileReleaseLibraryResources FROM-CACHE
+> Task :contextualeducationlib:mapReleaseSourceSetPaths
+> Task :contextualeducationlib:compileReleaseLibraryResources FROM-CACHE
+> Task :dagger:mapReleaseSourceSetPaths
+> Task :dagger:compileReleaseLibraryResources FROM-CACHE
+> Task :displaylib:mapReleaseSourceSetPaths
+> Task :displaylib:compileReleaseLibraryResources FROM-CACHE
+> Task :flags:mapReleaseSourceSetPaths
+> Task :flags:compileReleaseLibraryResources FROM-CACHE
+> Task :iconloaderlib:mapReleaseSourceSetPaths
+> Task :wmshell:kspReleaseKotlin
+> Task :iconloaderlib:compileReleaseLibraryResources
+> Task :log:mapReleaseSourceSetPaths
+> Task :log:compileReleaseLibraryResources FROM-CACHE
+> Task :unfold:compressReleaseJavaRes
+> Task :mechanics:mapReleaseSourceSetPaths
+> Task :mechanics:compileReleaseLibraryResources FROM-CACHE
+> Task :msdllib:mapReleaseSourceSetPaths
+> Task :msdllib:compileReleaseLibraryResources FROM-CACHE
+
+> Task :processLawnWithQuickstepGithubReleaseMainManifest
+/home/runner/work/lawnchair/lawnchair/quickstep/AndroidManifest-launcher.xml Warning:
+	permission#app.lawnchair.permission.HOTSEAT_EDU was tagged at AndroidManifest-launcher.xml:0 to remove other declarations but no other declaration present
+/home/runner/work/lawnchair/lawnchair/quickstep/AndroidManifest-launcher.xml:34:5-79:19 Warning:
+	application@android:label was tagged at AndroidManifest-launcher.xml:34 to replace other declarations but no other declaration present
+
+> Task :plugincore:mapReleaseSourceSetPaths
+> Task :plugincore:compileReleaseLibraryResources FROM-CACHE
+> Task :searchuilib:mapReleaseSourceSetPaths
+> Task :searchuilib:compileReleaseLibraryResources FROM-CACHE
+> Task :shared:mapReleaseSourceSetPaths
+> Task :shared:compileReleaseLibraryResources
+> Task :unfold:mapReleaseSourceSetPaths
+> Task :unfold:compileReleaseLibraryResources FROM-CACHE
+> Task :viewcapturelib:mapReleaseSourceSetPaths
+> Task :viewcapturelib:compileReleaseLibraryResources FROM-CACHE
+> Task :wmshell:mapReleaseSourceSetPaths
+> Task :wmshell:compileReleaseLibraryResources
+> Task :compatLib:compatLibVBaklava:mapReleaseSourceSetPaths
+> Task :compatLib:compatLibVBaklava:compileReleaseLibraryResources FROM-CACHE
+> Task :compatLib:compatLibVQ:mapReleaseSourceSetPaths
+> Task :compatLib:compatLibVQ:compileReleaseLibraryResources FROM-CACHE
+> Task :compatLib:compatLibVR:mapReleaseSourceSetPaths
+> Task :compatLib:compatLibVR:compileReleaseLibraryResources FROM-CACHE
+> Task :compatLib:compatLibVS:mapReleaseSourceSetPaths
+> Task :compatLib:compatLibVS:compileReleaseLibraryResources FROM-CACHE
+> Task :compatLib:compatLibVT:mapReleaseSourceSetPaths
+> Task :compatLib:compatLibVT:compileReleaseLibraryResources FROM-CACHE
+> Task :compatLib:compatLibVU:mapReleaseSourceSetPaths
+> Task :compatLib:compatLibVU:compileReleaseLibraryResources FROM-CACHE
+> Task :compatLib:compatLibVV:mapReleaseSourceSetPaths
+> Task :compatLib:compatLibVV:compileReleaseLibraryResources FROM-CACHE
+> Task :modules:widgetpicker:mapReleaseSourceSetPaths
+> Task :processLawnWithQuickstepGithubReleaseManifest
+> Task :modules:widgetpicker:compileReleaseLibraryResources
+> Task :extractProguardFiles
+> Task :mergeLawnWithQuickstepGithubReleaseStartupProfile
+> Task :processLawnWithQuickstepGithubReleaseManifestForPackage
+> Task :licenseeAndroidLawnWithQuickstepGithubRelease
+> Task :copyLawnWithQuickstepGithubReleaseLicenseeReportToAssets
+> Task :generateLawnWithQuickstepGithubReleaseAssets UP-TO-DATE
+> Task :animation:generateReleaseAssets UP-TO-DATE
+> Task :unfold:compileReleaseJavaWithJavac
+> Task :animation:mergeReleaseAssets
+> Task :unfold:mergeReleaseGeneratedProguardFiles
+> Task :unfold:bundleLibCompileToJarRelease
+> Task :unfold:exportReleaseConsumerProguardFiles
+> Task :animationlib:generateReleaseAssets UP-TO-DATE
+> Task :unfold:bundleLibRuntimeToJarRelease
+> Task :animationlib:mergeReleaseAssets
+> Task :unfold:createFullJarRelease
+> Task :compatLib:generateReleaseAssets UP-TO-DATE
+> Task :compatLib:mergeReleaseAssets
+> Task :concurrent:generateReleaseAssets UP-TO-DATE
+> Task :concurrent:mergeReleaseAssets
+> Task :contextualeducationlib:generateReleaseAssets UP-TO-DATE
+> Task :contextualeducationlib:mergeReleaseAssets
+> Task :dagger:generateReleaseAssets UP-TO-DATE
+> Task :dagger:mergeReleaseAssets
+> Task :displaylib:generateReleaseAssets UP-TO-DATE
+> Task :displaylib:mergeReleaseAssets
+> Task :flags:generateReleaseAssets UP-TO-DATE
+> Task :flags:mergeReleaseAssets
+> Task :iconloaderlib:generateReleaseAssets UP-TO-DATE
+> Task :iconloaderlib:mergeReleaseAssets
+> Task :log:generateReleaseAssets UP-TO-DATE
+> Task :log:mergeReleaseAssets
+> Task :mechanics:generateReleaseAssets UP-TO-DATE
+> Task :mechanics:mergeReleaseAssets
+> Task :msdllib:generateReleaseAssets UP-TO-DATE
+> Task :msdllib:mergeReleaseAssets
+> Task :plugincore:generateReleaseAssets UP-TO-DATE
+> Task :plugincore:mergeReleaseAssets
+> Task :searchuilib:generateReleaseAssets UP-TO-DATE
+> Task :searchuilib:mergeReleaseAssets
+> Task :shared:generateReleaseAssets UP-TO-DATE
+> Task :shared:mergeReleaseAssets
+> Task :unfold:generateReleaseAssets UP-TO-DATE
+> Task :viewcapturelib:generateReleaseAssets UP-TO-DATE
+> Task :viewcapturelib:mergeReleaseAssets
+> Task :wmshell:generateReleaseAssets UP-TO-DATE
+> Task :unfold:mergeReleaseAssets
+> Task :compatLib:compatLibVBaklava:generateReleaseAssets UP-TO-DATE
+> Task :compatLib:compatLibVBaklava:mergeReleaseAssets
+> Task :compatLib:compatLibVQ:generateReleaseAssets UP-TO-DATE
+> Task :wmshell:mergeReleaseAssets
+> Task :compatLib:compatLibVR:generateReleaseAssets UP-TO-DATE
+> Task :compatLib:compatLibVQ:mergeReleaseAssets
+> Task :compatLib:compatLibVS:generateReleaseAssets UP-TO-DATE
+> Task :compatLib:compatLibVS:mergeReleaseAssets
+> Task :compatLib:compatLibVT:generateReleaseAssets UP-TO-DATE
+> Task :compatLib:compatLibVR:mergeReleaseAssets
+> Task :compatLib:compatLibVU:generateReleaseAssets UP-TO-DATE
+> Task :compatLib:compatLibVT:mergeReleaseAssets
+> Task :compatLib:compatLibVV:generateReleaseAssets UP-TO-DATE
+> Task :compatLib:compatLibVV:mergeReleaseAssets
+> Task :modules:widgetpicker:generateReleaseAssets UP-TO-DATE
+> Task :modules:widgetpicker:mergeReleaseAssets
+> Task :compatLib:compatLibVU:mergeReleaseAssets
+> Task :extractLawnWithQuickstepGithubReleaseVersionControlInfo
+> Task :mergeLawnWithQuickstepGithubReleaseAssets
+> Task :compressLawnWithQuickstepGithubReleaseAssets
+> Task :writeLawnWithQuickstepGithubReleaseAppMetadata
+> Task :writeLawnWithQuickstepGithubReleaseSigningConfigVersions
+> Task :validateSigningLawnWithQuickstepGithubRelease
+warn: removing resource app.lawnchair:string/apply_grid without required default value.
+warn: removing resource app.lawnchair:string/auto_adaptive_icons_description without required default value.
+warn: removing resource app.lawnchair:string/back_gesture_spoken_intro_subtitle without required default value.
+warn: removing resource app.lawnchair:string/create without required default value.
+warn: removing resource app.lawnchair:string/create_backup_action without required default value.
+warn: removing resource app.lawnchair:string/customize_button_text without required default value.
+warn: removing resource app.lawnchair:string/default_device_name without required default value.
+warn: removing resource app.lawnchair:string/delete without required default value.
+warn: removing resource app.lawnchair:string/disable_cover_mode without required default value.
+warn: removing resource app.lawnchair:string/dt2s_a11y_hint without required default value.
+warn: removing resource app.lawnchair:string/dt2s_a11y_hint_title without required default value.
+warn: removing resource app.lawnchair:string/dt2s_recents_warning_open_settings without required default value.
+warn: removing resource app.lawnchair:string/dt2s_warning_open_settings without required default value.
+warn: removing resource app.lawnchair:string/gesture_tutorial_action_button_label_cancel without required default value.
+warn: removing resource app.lawnchair:string/gesture_tutorial_action_button_label_skip without required default value.
+warn: removing resource app.lawnchair:string/hide_hidden_apps_search without required default value.
+warn: removing resource app.lawnchair:string/home_gesture_spoken_intro_subtitle without required default value.
+warn: removing resource app.lawnchair:string/home_screen_edit_toggle_from_home_popup without required default value.
+warn: removing resource app.lawnchair:string/home_screen_lock_toggle_from_home_popup without required default value.
+warn: removing resource app.lawnchair:string/icon_shape_bottom_left without required default value.
+warn: removing resource app.lawnchair:string/icon_shape_bottom_right without required default value.
+warn: removing resource app.lawnchair:string/icon_shape_corner without required default value.
+warn: removing resource app.lawnchair:string/icon_shape_corner_cut without required default value.
+warn: removing resource app.lawnchair:string/icon_shape_corner_round without required default value.
+warn: removing resource app.lawnchair:string/icon_shape_corner_squircle without required default value.
+warn: removing resource app.lawnchair:string/icon_shape_top_left without required default value.
+warn: removing resource app.lawnchair:string/icon_shape_top_right without required default value.
+warn: removing resource app.lawnchair:string/icon_style without required default value.
+warn: removing resource app.lawnchair:string/item_added_to_workspace without required default value.
+warn: removing resource app.lawnchair:string/launcher_default_color without required default value.
+warn: removing resource app.lawnchair:string/missing_notification_access_description without required default value.
+warn: removing resource app.lawnchair:string/overview_gesture_spoken_intro_subtitle without required default value.
+warn: removing resource app.lawnchair:string/recents_a11y_hint without required default value.
+warn: removing resource app.lawnchair:string/reset_font without required default value.
+warn: removing resource app.lawnchair:string/restore_backup_action without required default value.
+warn: removing resource app.lawnchair:string/show_dot_pagination_description without required default value.
+warn: removing resource app.lawnchair:string/show_dot_pagination_label without required default value.
+warn: removing resource app.lawnchair:string/show_enable_smart_hide without required default value.
+warn: removing resource app.lawnchair:string/show_home_labels without required default value.
+warn: removing resource app.lawnchair:string/show_material_u_popup_description without required default value.
+warn: removing resource app.lawnchair:string/show_material_u_popup_label without required default value.
+warn: removing resource app.lawnchair:string/show_system_settings_entry without required default value.
+warn: removing resource app.lawnchair:string/skip_tutorial_dialog_subtitle without required default value.
+warn: removing resource app.lawnchair:string/skip_tutorial_dialog_title without required default value.
+warn: removing resource app.lawnchair:string/smartspace_mode_selection without required default value.
+warn: removing resource app.lawnchair:string/task_view_closed without required default value.
+warn: removing resource app.lawnchair:string/taskbar_a11y_hidden_title without required default value.
+warn: removing resource app.lawnchair:string/taskbar_a11y_hidden_with_bubbles_title without required default value.
+warn: removing resource app.lawnchair:string/themed_icon_pack without required default value.
+warn: removing resource app.lawnchair:string/translucent_background without required default value.
+warn: removing resource app.lawnchair:string/transparent_background_icons without required default value.
+warn: removing resource app.lawnchair:string/transparent_background_icons_description without required default value.
+warn: removing resource app.lawnchair:string/warn_files_permission_content without required default value.
+
+> Task :processLawnWithQuickstepGithubReleaseResources
+
+> Task :wmshell:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/common/bubbles/DismissView.kt:123:9 'fun setBackgroundDrawable(background: Drawable!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/animation/PhysicsAnimator.kt:837:29 Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.
+
+The generated 'copy()' will change its visibility in future releases.
+
+To suppress the warning do one of the following:
+- Annotate the data class with the '@ConsistentCopyVisibility' annotation.
+- Use the '-Xconsistent-data-class-copy-visibility' compiler flag.
+- Annotate the data class with the '@ExposedCopyVisibility' annotation 
+  (Discouraged, but can be used to keep binary compatibility).
+
+To learn more, see the documentation of the '@ConsistentCopyVisibility' and '@ExposedCopyVisibility' annotations.
+
+This will become an error in language version 2.5. See https://youtrack.jetbrains.com/issue/KT-11914.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/animation/PhysicsAnimator.kt:868:28 Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.
+
+The generated 'copy()' will change its visibility in future releases.
+
+To suppress the warning do one of the following:
+- Annotate the data class with the '@ConsistentCopyVisibility' annotation.
+- Use the '-Xconsistent-data-class-copy-visibility' compiler flag.
+- Annotate the data class with the '@ExposedCopyVisibility' annotation 
+  (Discouraged, but can be used to keep binary compatibility).
+
+To learn more, see the documentation of the '@ConsistentCopyVisibility' and '@ExposedCopyVisibility' annotations.
+
+This will become an error in language version 2.5. See https://youtrack.jetbrains.com/issue/KT-11914.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/bubbles/BubblePopupDrawable.kt:112:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/bubbles/DismissView.kt:135:9 'fun setBackgroundDrawable(background: Drawable!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/bubbles/ParcelableFlyoutMessage.kt:33:23 'fun <T : Parcelable!> readParcelable(loader: ClassLoader?): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/desktopmode/DesktopConfigImpl.kt:38:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/desktopmode/DesktopStateImpl.kt:118:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/desktopmode/FakeDesktopConfig.kt:24:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/desktopmode/FakeDesktopState.kt:40:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/magnetictarget/MagnetizedObject.kt:151:71 'static field VIBRATOR_SERVICE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/magnetictarget/MagnetizedObject.kt:394:75 Unnecessary non-null assertion (!!) on a non-null receiver of type 'MagnetizedObject.MagneticTarget'.
+w: file:///home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/multiinstance/ManageWindowsViewContainer.kt:173:35 'fun setZOrderOnTop(onTop: Boolean): Unit' is deprecated. Deprecated in Java.
+
+> Task :wmshell:compressReleaseJavaRes
+
+> Task :wmshell:compileReleaseJavaWithJavac
+/home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/handles/RegionSamplingHelper.java:98: warning: [dep-ann] deprecated item is not annotated with @Deprecated
+    public RegionSamplingHelper(View sampledView, SamplingCallback samplingCallback,
+           ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/lawnchair/lawnchair/wmshell/shared/src/com/android/wm/shell/shared/GroupedTaskInfo.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+1 warning
+
+> Task :wmshell:mergeReleaseGeneratedProguardFiles
+> Task :wmshell:exportReleaseConsumerProguardFiles
+> Task :wmshell:bundleLibRuntimeToJarRelease
+> Task :wmshell:bundleLibCompileToJarRelease
+> Task :wmshell:createFullJarRelease
+
+> Task :animation:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/animation/src/com/android/systemui/animation/DialogTransitionAnimator.kt:583:41 'fun jankConfigurationBuilder(): InteractionJankMonitor.Configuration.Builder?' is deprecated. Jank should be measured in the dialog's window, not the origin view's.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/animation/src/com/android/systemui/animation/DialogTransitionAnimator.kt:1088:39 Unnecessary safe call on a non-null receiver of type 'ViewGroup'.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/animation/src/com/android/systemui/animation/GhostedViewTransitionAnimatorController.kt:525:22 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/animation/src/com/android/systemui/animation/GhostedViewTransitionAnimatorController.kt:530:35 'val opacity: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/animation/src/com/android/systemui/animation/ViewDialogTransitionAnimatorController.kt:129:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+
+> Task :animation:compressReleaseJavaRes
+> Task :animation:compileReleaseJavaWithJavac
+> Task :animation:mergeReleaseGeneratedProguardFiles
+> Task :animation:exportReleaseConsumerProguardFiles
+> Task :animation:bundleLibRuntimeToJarRelease
+> Task :animation:bundleLibCompileToJarRelease
+> Task :animation:createFullJarRelease
+
+> Task :plugin:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/plugin/src/com/android/systemui/plugins/TestPlugin.kt:32:30 This class is not recommended for use in Kotlin. Use 'kotlin.Any' instead.
+
+> Task :plugin:compressReleaseJavaRes
+> Task :plugin:compileReleaseJavaWithJavac
+> Task :plugin:bundleLibCompileToJarRelease
+> Task :plugin:bundleLibRuntimeToJarRelease
+> Task :plugin:createFullJarRelease
+> Task :shared:kspReleaseKotlin
+
+> Task :shared:compileReleaseKotlin
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/dagger/qualifiers/DisplaySpecific.kt:24:12 This annotation is deprecated in Kotlin. Use '@kotlin.annotation.MustBeDocumented' instead.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/dagger/qualifiers/DisplaySpecific.kt:24:24 This annotation is deprecated in Kotlin. Use '@kotlin.annotation.Retention' instead.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/animation/UnfoldMoveFromCenterAnimator.kt:63:73 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/animation/UnfoldMoveFromCenterAnimator.kt:64:23 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/animation/UnfoldMoveFromCenterAnimator.kt:64:38 'fun getSize(outSize: Point!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/regionsampling/RegionSampler.kt:258:20 Unnecessary safe call on a non-null receiver of type 'View'.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/regionsampling/RegionSampler.kt:258:40 'fun getSize(outSize: Point!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/shadow/DoubleShadowIconDrawable.kt:118:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/system/ActivityManagerKt.kt:29:60 'fun getRunningTasks(maxNum: Int): (Mutable)List<ActivityManager.RunningTaskInfo!>!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/system/UncaughtExceptionPreHandlerManager.kt:56:43 Java type mismatch: inferred type is 'Thread?', but 'Thread' was expected.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/system/UncaughtExceptionPreHandlerManager.kt:56:51 Java type mismatch: inferred type is 'Throwable?', but 'Throwable' was expected.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/system/UncaughtExceptionPreHandlerManager.kt:67:9 Override 'fun uncaughtException(thread: Thread?, throwable: Throwable?): Unit' has incorrect nullability/mutability in its signature compared to the overridden declaration 'fun uncaughtException(p0: Thread, p1: Throwable): Unit'.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/system/smartspace/SmartspaceState.kt:34:38 'fun <T : Parcelable!> readParcelable(loader: ClassLoader?): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/unfold/system/ActivityManagerActivityTypeProvider.kt:59:20 'fun getRunningTasks(maxNum: Int): (Mutable)List<ActivityManager.RunningTaskInfo!>!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/unfold/util/JankMonitorTransitionProgressListener.kt:31:66 'static field CUJ_UNFOLD_ANIM: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/unfold/util/JankMonitorTransitionProgressListener.kt:35:36 'static field CUJ_UNFOLD_ANIM: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/unfold/util/NaturalRotationUnfoldProgressProvider.kt:42:24 Unnecessary safe call on a non-null receiver of type 'Display'.
+
+> Task :shared:compressReleaseJavaRes
+
+> Task :shared:compileReleaseJavaWithJavac
+/home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/navigationbar/RegionSamplingHelper.java:98: warning: [dep-ann] deprecated item is not annotated with @Deprecated
+    public RegionSamplingHelper(View sampledView, SamplingCallback samplingCallback,
+           ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/lawnchair/lawnchair/systemUI/shared/src/com/android/systemui/shared/plugins/PluginInstance.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+1 warning
+
+> Task :shared:mergeReleaseGeneratedProguardFiles
+> Task :shared:exportReleaseConsumerProguardFiles
+> Task :shared:bundleLibRuntimeToJarRelease
+> Task :shared:bundleLibCompileToJarRelease
+> Task :shared:createFullJarRelease
+> Task :extractIncludeLawnWithQuickstepGithubReleaseProto
+> Task :generateLawnWithQuickstepGithubReleaseProto
+> Task :kspLawnWithQuickstepGithubReleaseKotlin
+
+> Task :compileLawnWithQuickstepGithubReleaseKotlin
+e: file:///home/runner/work/lawnchair/lawnchair/lawnchair/src/app/lawnchair/livewidgets/LiveWidgetProviderBase.kt:186:70 Unresolved reference 'INTENT_ACTION_SHOW_ALARMS'.
+e: file:///home/runner/work/lawnchair/lawnchair/lawnchair/src/app/lawnchair/livewidgets/WidgetDataSources.kt:461:31 Unresolved reference 'downstreamBandwidthKbps' on receiver of type 'NetworkCapabilities'.
+
+> Task :compileLawnWithQuickstepGithubReleaseKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798325590751.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/lawnchair/lawnchair/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileLawnWithQuickstepGithubReleaseKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'INTENT_ACTION_SHOW_ALARMS'.
+         Location: /home/runner/work/lawnchair/lawnchair/lawnchair/src/app/lawnchair/livewidgets/LiveWidgetProviderBase.kt:186
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 3m 10s
+714 actionable tasks: 553 executed, 161 from cache
+
+Publishing Build Scan to Develocity...
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-scans/__run_3-1798325590751.json
+https://gradle.com/s/sak3qh4jtul6u
+
+Configuration cache entry stored.
