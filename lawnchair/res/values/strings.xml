@@ -1151,4 +1151,26 @@
     <string name="glass_wallpaper_access_required_description">This device can\'t blur behind the launcher, so Lawnchair blurs a copy of your wallpaper itself. Glass needs this access to blur. Live wallpapers can\'t be blurred</string>
     <string name="glass_smoother_home_description">Allow wallpaper access so Lawnchair blurs your wallpaper once itself, instead of the system blurring it on every frame. Live wallpapers keep the system blur</string>
     <string name="glass_blur_system_note">The home screen surfaces blur the wallpaper through the system compositor. Where it can\'t blur, Lawnchair blurs a copy of your wallpaper itself. Battery saver turns blur off; the surfaces then use a solid tint.</string>
+    <string name="picture_themes_group">Picture themes &amp; Android 16/17 look</string>
+    <string name="picture_theme_label">Home screen theme</string>
+    <string name="picture_theme_none">None (Material You)</string>
+    <string name="picture_theme_graphite">Graphite Mono</string>
+    <string name="picture_theme_deerflow">DeerFlow</string>
+    <string name="picture_theme_slate">Slate Dashboard</string>
+    <string name="android_style_tweaks_label">Android 16/17 style</string>
+    <string name="android_style_tweaks_description">Pill-shaped dock, rounder widget corners, themed search bar and expressive shapes</string>
+    <string name="weather_unit_fahrenheit_label">Use Fahrenheit in weather widgets</string>
+    <string name="widget_current_location">Current location</string>
+    <string name="widget_graphite_battery_title">Graphite Battery</string>
+    <string name="widget_graphite_battery_description">Live battery percentage in Graphite Mono style. Tap to open battery settings.</string>
+    <string name="widget_graphite_clock_title">Graphite Clock &amp; Weather</string>
+    <string name="widget_graphite_clock_description">Live clock, date and local weather in Graphite Mono style. Tap the card for weather, ↻ to refresh.</string>
+    <string name="widget_deerflow_battery_title">DeerFlow Device Status</string>
+    <string name="widget_deerflow_battery_description">Live battery, charging state and cell temperature in DeerFlow style. Tap to open battery settings.</string>
+    <string name="widget_deerflow_weather_title">DeerFlow Environment</string>
+    <string name="widget_deerflow_weather_description">Live weather for your location in DeerFlow style. Tap the card for weather, ↻ to refresh.</string>
+    <string name="widget_slate_battery_title">Slate Battery</string>
+    <string name="widget_slate_battery_description">Live battery percentage in Slate Dashboard style. Tap to open battery settings.</string>
+    <string name="widget_slate_weather_title">Slate Weather</string>
+    <string name="widget_slate_weather_description">Live weather for your location in Slate Dashboard style. Tap the card for weather, ↻ to refresh.</string>
 </resources>

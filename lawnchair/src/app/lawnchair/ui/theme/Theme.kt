@@ -41,6 +41,7 @@ import app.lawnchair.preferences.observeAsState
 import app.lawnchair.preferences.preferenceManager
 import app.lawnchair.preferences2.asState
 import app.lawnchair.preferences2.preferenceManager2
+import app.lawnchair.theme.PictureTheme
 import app.lawnchair.theme.ThemeProvider
 import app.lawnchair.theme.toComposeColorScheme
 import app.lawnchair.ui.preferences.components.ThemeChoice
@@ -53,11 +54,12 @@ fun LawnchairTheme(
     content: @Composable () -> Unit,
 ) {
     val colorScheme = getColorScheme(darkTheme = darkTheme)
+    val androidStyleTweaks by preferenceManager2().androidStyleTweaks.asState()
     MaterialExpressiveTheme(
         colorScheme = colorScheme,
         typography = Typography,
         content = content,
-        shapes = Shapes,
+        shapes = if (androidStyleTweaks) ShapesAndroid16 else Shapes,
         motionScheme = MotionScheme.expressive(),
     )
 }
@@ -96,12 +98,20 @@ fun getColorScheme(darkTheme: Boolean): ColorScheme {
     val preferenceManager2 = preferenceManager2()
     val accentColor by preferenceManager2.accentColor.asState()
     val colorStyle by preferenceManager2.colorStyle.asState()
+    val pictureTheme by preferenceManager2.pictureTheme.asState()
 
     val colorScheme = remember(accentColor, colorStyle.style) {
         ThemeProvider.INSTANCE.get(context).colorScheme
     }
+    val monetColorScheme = colorScheme.toComposeColorScheme(isDark = darkTheme)
 
-    return colorScheme.toComposeColorScheme(isDark = darkTheme)
+    // A selected picture theme replaces the whole scheme with its own palette;
+    // the three picture themes are never blended with each other or with Monet.
+    return if (pictureTheme != PictureTheme.NONE) {
+        pictureTheme.composeColorScheme(darkTheme = darkTheme)
+    } else {
+        monetColorScheme
+    }
 }
 
 private fun getPreviewColorScheme(darkTheme: Boolean) = if (darkTheme) {
@@ -115,6 +125,8 @@ val isSelectedThemeDark: Boolean
         if (LocalInspectionMode.current) return isAutoThemeDark
 
         val themeChoice by preferenceManager().launcherTheme.observeAsState()
+        val pictureTheme by preferenceManager2().pictureTheme.asState()
+        if (pictureTheme.forceDark) return true
         return when (themeChoice) {
             ThemeChoice.LIGHT -> false
             ThemeChoice.DARK -> true

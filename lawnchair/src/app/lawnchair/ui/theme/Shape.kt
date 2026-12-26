@@ -30,3 +30,15 @@ val Shapes = Shapes(
     extraLargeIncreased = RoundedCornerShape(32.dp),
     extraExtraLarge = RoundedCornerShape(48.dp),
 )
+
+/** Rounder, more expressive shapes used by the Android 16/17 style tweak. */
+val ShapesAndroid16 = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(20.dp),
+    large = RoundedCornerShape(28.dp),
+    largeIncreased = RoundedCornerShape(32.dp),
+    extraLarge = RoundedCornerShape(40.dp),
+    extraLargeIncreased = RoundedCornerShape(48.dp),
+    extraExtraLarge = RoundedCornerShape(56.dp),
+)

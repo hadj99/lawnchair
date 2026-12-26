@@ -46,6 +46,7 @@ import app.lawnchair.search.algorithms.engine.provider.web.WebSearchProvider
 import app.lawnchair.smartspace.model.SmartspaceCalendar
 import app.lawnchair.smartspace.model.SmartspaceMode
 import app.lawnchair.smartspace.model.SmartspaceTimeFormat
+import app.lawnchair.theme.PictureTheme
 import app.lawnchair.theme.color.ColorMode
 import app.lawnchair.theme.color.ColorOption
 import app.lawnchair.theme.color.ColorStyle
@@ -365,6 +366,44 @@ class PreferenceManager2 @Inject constructor(
     val widgetUnlimitedSize = preference(
         key = booleanPreferencesKey(name = "widget_unlimited_size"),
         defaultValue = context.resources.getBoolean(R.bool.config_default_widget_unlimited_size),
+    )
+
+    /**
+     * Active picture-inspired home screen theme (see [PictureTheme]). Each theme is
+     * kept fully separate: selecting one swaps in that picture's entire palette
+     * instead of mixing colors from the others.
+     */
+    val pictureTheme = preference(
+        key = stringPreferencesKey(name = "picture_theme"),
+        defaultValue = PictureTheme.NONE,
+        parse = { PictureTheme.fromString(it) },
+        save = { it.preferenceId },
+        onSet = { reloadHelper.restart() },
+    )
+
+    /**
+     * Android 16/17 launcher look: pill-shaped dock background, rounder widget
+     * corners, themed dock search bar, dark status bar and expressive shapes.
+     */
+    val androidStyleTweaks = preference(
+        key = booleanPreferencesKey(name = "android_style_tweaks"),
+        defaultValue = false,
+        onSet = { enabled ->
+            if (enabled) {
+                roundedWidgets.setBlocking(true)
+                themedHotseatQsb.setBlocking(true)
+                darkStatusBar.setBlocking(true)
+                // 32dp dock corners give the pill-shaped Android 16/17 dock.
+                hotseatBackgroundCornerRadius.setBlocking(32f)
+            }
+            reloadHelper.restart()
+        },
+    )
+
+    /** Weather unit used by the live picture widgets. False = Celsius. */
+    val weatherUnitFahrenheit = preference(
+        key = booleanPreferencesKey(name = "weather_unit_fahrenheit"),
+        defaultValue = false,
     )
 
     val showStatusBar = preference(

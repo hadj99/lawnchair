@@ -52,6 +52,9 @@ class ThemeProvider @Inject constructor(
     @Volatile
     private var colorStyle: ColorStyle = preferenceManager2.colorStyle.firstCached()
 
+    @Volatile
+    private var pictureTheme: PictureTheme = preferenceManager2.pictureTheme.firstCached()
+
     private val colorSchemeMap = ConcurrentHashMap<Pair<Int, Style>, ColorScheme>()
     private val listeners = CopyOnWriteArrayList<ColorSchemeChangeListener>()
     private var overlayChangedReceiver: BroadcastReceiver? = null
@@ -81,6 +84,10 @@ class ThemeProvider @Inject constructor(
             colorStyle = it
             notifyColorSchemeChanged()
         }
+        preferenceManager2.pictureTheme.onEach(launchIn = coroutineScope) {
+            pictureTheme = it
+            notifyColorSchemeChanged()
+        }
         tracker.addCloseable(this)
     }
 
@@ -100,7 +107,10 @@ class ThemeProvider @Inject constructor(
         overlayChangedReceiver = receiver
     }
 
-    val colorScheme get() = when (val accentColor = this.accentColor) {
+    val colorScheme get() = pictureTheme.takeIf { it != PictureTheme.NONE }?.let { theme ->
+        // View-based surfaces follow the active picture theme's own seed/style.
+        getColorScheme(theme.seedColor, theme.monetStyle)
+    } ?: when (val accentColor = this.accentColor) {
         is ColorOption.SystemAccent -> systemColorScheme
 
         is ColorOption.WallpaperPrimary -> {
