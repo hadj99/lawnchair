@@ -350,8 +350,7 @@ abstract class LiveWidgetProviderBase : AppWidgetProvider() {
         )
     }
 
-    private fun refreshPendingIntent(context: Context, appWidgetId: Int): PendingIntent =
-        broadcastActionPendingIntent(context, ACTION_REFRESH, appWidgetId, 3)
+    private fun refreshPendingIntent(context: Context, appWidgetId: Int): PendingIntent = broadcastActionPendingIntent(context, ACTION_REFRESH, appWidgetId, 3)
 
     private fun broadcastActionPendingIntent(
         context: Context,

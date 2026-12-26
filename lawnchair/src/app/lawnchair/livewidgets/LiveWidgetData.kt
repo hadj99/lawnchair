@@ -192,7 +192,9 @@ fun loadWeather(context: Context, forceRefresh: Boolean = false): WeatherInfo {
     val fetched = runCatching { fetchWeather(context, latitude, longitude, city) }.getOrNull()
     return when {
         fetched != null -> fetched.also { saveWeather(context, it) }
+
         cached != null -> cached
+
         else -> WeatherInfo(
             tempC = null,
             conditionCode = -1,

@@ -57,10 +57,9 @@ import kotlin.math.abs
  * invented numbers. All loaders must be called off the main thread.
  */
 
-fun hasPermissions(context: Context, vararg permissions: String): Boolean =
-    permissions.all { permission ->
-        ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
-    }
+fun hasPermissions(context: Context, vararg permissions: String): Boolean = permissions.all { permission ->
+    ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+}
 
 private fun startOfDay(timeMillis: Long): Long {
     val calendar = Calendar.getInstance().apply { timeInMillis = timeMillis }
@@ -143,6 +142,7 @@ private fun foregroundMinutes(
         events.getNextEvent(event)
         when (event.eventType) {
             UsageEvents.Event.MOVE_TO_FOREGROUND -> starts[event.packageName] = event.timeStamp
+
             UsageEvents.Event.MOVE_TO_BACKGROUND -> {
                 val startedAt = starts.remove(event.packageName)
                 if (startedAt != null) totalMillis += (event.timeStamp - startedAt).coerceAtLeast(0)
@@ -214,9 +214,8 @@ private fun activeMediaController(context: Context) = runCatching {
     val controllers = sessionManager
         ?.getActiveSessions(ComponentName(context, NotificationListener::class.java))
         .orEmpty()
-    fun controllerTitle(controller: android.media.session.MediaController): String? =
-        controller.metadata?.getText(MediaMetadata.METADATA_KEY_TITLE)?.toString()
-            ?: controller.metadata?.getText(MediaMetadata.METADATA_KEY_DISPLAY_TITLE)?.toString()
+    fun controllerTitle(controller: android.media.session.MediaController): String? = controller.metadata?.getText(MediaMetadata.METADATA_KEY_TITLE)?.toString()
+        ?: controller.metadata?.getText(MediaMetadata.METADATA_KEY_DISPLAY_TITLE)?.toString()
 
     controllers.firstOrNull { controller ->
         controller.playbackState?.state == PlaybackState.STATE_PLAYING && !controllerTitle(controller).isNullOrBlank()
@@ -440,6 +439,7 @@ fun loadNetworkInfo(context: Context): NetworkInfo {
     }
 
     val wifiManager = context.applicationContext.getSystemService<WifiManager>()
+
     @Suppress("DEPRECATION")
     val wifiInfo = runCatching { wifiManager?.connectionInfo }.getOrNull()
     val rawSsid = wifiInfo?.ssid?.trim('"')
