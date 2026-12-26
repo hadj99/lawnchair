@@ -140,7 +140,7 @@ final def isReleaseBuild = ciBuild
 final def devReleaseName = ciBuild ? "Dev.(#${ciRunNumber})" : "Dev.(${buildCommit})"
 
 final def version = "16"
-final def releaseName = "Beta 2"
+final def releaseName = "Stable 1"
 final def versionDisplayName = "${version}.${isReleaseBuild ? releaseName : devReleaseName}"
 final def majorVersion = versionDisplayName.split("\\.")[0]
 
@@ -151,7 +151,7 @@ android {
     namespace = "com.android.launcher3"
     defaultConfig {
         /*
-         * Lawnchair Launcher 16.0.3 Beta 2
+         * Lawnchair Launcher 16.0.3 Stable 1
          * see https://docs.lawnchair.app/developers/standards/development-workflow#versioning-scheme
          */
         versionCode = 16_00_03_00_00
