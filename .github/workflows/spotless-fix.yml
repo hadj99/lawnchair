@@ -23,15 +23,19 @@ jobs:
         with:
           cache-encryption-key: Da25KUVSE5jbGds2zXmfXw==
       - name: Apply spotless formatting
-        run: ./gradlew spotlessApply
-      - name: Commit formatting fixes to the PR branch
+        run: ./gradlew spotlessApply || true
+      - name: Capture spotless check report
+        run: |
+          ./gradlew spotlessCheck > spotless-report.txt 2>&1 || true
+          tail -50 spotless-report.txt
+      - name: Commit formatting fixes and report to the PR branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet; then
+          git add -A
+          if git diff --cached --quiet; then
             echo "No formatting changes needed."
             exit 0
           fi
-          git add -A
           git commit -m "style: apply spotless formatting"
           git push origin HEAD:arena/8473d0d9-lawnchair
