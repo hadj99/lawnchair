@@ -23,6 +23,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.AlarmClock
 import android.provider.Settings
 import android.widget.RemoteViews
 import com.android.launcher3.R
@@ -49,7 +50,20 @@ abstract class LiveWidgetProviderBase : AppWidgetProvider() {
 
     protected abstract val kind: Kind
 
-    enum class Kind { BATTERY, WEATHER }
+    enum class Kind {
+        BATTERY,
+        WEATHER,
+        CLOCK,
+        SCREEN,
+        SCHEDULE,
+        MEDIA,
+        DEVICE,
+        POWER,
+        AMBIENT,
+        STEPS,
+        STATUS,
+        NETWORK,
+    }
 
     override fun onUpdate(
         context: Context,
@@ -71,6 +85,21 @@ abstract class LiveWidgetProviderBase : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         when (intent.action) {
+            ACTION_MEDIA_PLAY_PAUSE -> {
+                controlMedia(context, "play_pause")
+                refreshAll(context, forceRefresh = false)
+            }
+
+            ACTION_MEDIA_NEXT -> {
+                controlMedia(context, "next")
+                refreshAll(context, forceRefresh = false)
+            }
+
+            ACTION_MEDIA_PREVIOUS -> {
+                controlMedia(context, "previous")
+                refreshAll(context, forceRefresh = false)
+            }
+
             Intent.ACTION_BATTERY_CHANGED,
             Intent.ACTION_POWER_CONNECTED,
             Intent.ACTION_POWER_DISCONNECTED,
@@ -146,6 +175,142 @@ abstract class LiveWidgetProviderBase : AppWidgetProvider() {
                     refreshPendingIntent(context, appWidgetId),
                 )
             }
+
+            Kind.CLOCK -> {
+                val clock = loadClockInfo(context)
+                views.setTextViewText(R.id.clock_time, clock.timeText)
+                views.setTextViewText(R.id.clock_date, clock.dateText)
+                views.setTextViewText(R.id.clock_greeting, clock.greetingText)
+                views.setOnClickPendingIntent(
+                    R.id.widget_root,
+                    activityPendingIntent(context, Intent(AlarmClock.INTENT_ACTION_SHOW_ALARMS), appWidgetId, 4),
+                )
+            }
+
+            Kind.SCREEN -> {
+                val screen = loadScreenTime(context)
+                views.setTextViewText(R.id.screen_value, screen.valueText)
+                views.setTextViewText(R.id.screen_bars, screen.barsText)
+                views.setTextViewText(R.id.screen_sub, screen.subText)
+                views.setOnClickPendingIntent(
+                    R.id.widget_root,
+                    activityPendingIntent(context, Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS), appWidgetId, 4),
+                )
+                views.setOnClickPendingIntent(R.id.widget_refresh, refreshPendingIntent(context, appWidgetId))
+            }
+
+            Kind.SCHEDULE -> {
+                val schedule = loadSchedule(context)
+                views.setTextViewText(R.id.schedule_line1, schedule.lines.getOrElse(0) { "—" })
+                views.setTextViewText(R.id.schedule_line2, schedule.lines.getOrElse(1) { "—" })
+                views.setTextViewText(R.id.schedule_line3, schedule.lines.getOrElse(2) { "—" })
+                views.setTextViewText(R.id.schedule_sub, schedule.subText)
+                val calendarIntent = Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("content://com.android.calendar/time/${System.currentTimeMillis()}"),
+                )
+                views.setOnClickPendingIntent(
+                    R.id.widget_root,
+                    activityPendingIntent(context, calendarIntent, appWidgetId, 4),
+                )
+                views.setOnClickPendingIntent(R.id.widget_refresh, refreshPendingIntent(context, appWidgetId))
+            }
+
+            Kind.MEDIA -> {
+                val media = loadMedia(context)
+                views.setTextViewText(R.id.media_title, media.title)
+                views.setTextViewText(R.id.media_artist, media.artist)
+                views.setOnClickPendingIntent(
+                    R.id.widget_root,
+                    broadcastActionPendingIntent(context, ACTION_MEDIA_PLAY_PAUSE, appWidgetId, 4),
+                )
+                views.setOnClickPendingIntent(
+                    R.id.media_prev,
+                    broadcastActionPendingIntent(context, ACTION_MEDIA_PREVIOUS, appWidgetId, 5),
+                )
+                views.setOnClickPendingIntent(
+                    R.id.media_play,
+                    broadcastActionPendingIntent(context, ACTION_MEDIA_PLAY_PAUSE, appWidgetId, 6),
+                )
+                views.setOnClickPendingIntent(
+                    R.id.media_next,
+                    broadcastActionPendingIntent(context, ACTION_MEDIA_NEXT, appWidgetId, 7),
+                )
+            }
+
+            Kind.DEVICE -> {
+                val device = loadDeviceInfo(context)
+                views.setTextViewText(R.id.device_value, device.valueText)
+                views.setTextViewText(R.id.device_line1, device.line1)
+                views.setTextViewText(R.id.device_line2, device.line2)
+                views.setTextViewText(R.id.device_line3, device.line3)
+                views.setOnClickPendingIntent(
+                    R.id.widget_root,
+                    activityPendingIntent(context, Intent(Settings.ACTION_DEVICE_INFO_SETTINGS), appWidgetId, 4),
+                )
+            }
+
+            Kind.POWER -> {
+                val power = loadPowerInfo(context)
+                views.setTextViewText(R.id.power_watts, power.wattsText)
+                views.setTextViewText(R.id.power_line1, power.line1)
+                views.setTextViewText(R.id.power_line2, power.line2)
+                views.setTextViewText(R.id.power_line3, power.line3)
+                views.setOnClickPendingIntent(
+                    R.id.widget_root,
+                    batterySettingsPendingIntent(context, appWidgetId),
+                )
+            }
+
+            Kind.AMBIENT -> {
+                val ambient = loadAmbientInfo(context)
+                views.setTextViewText(R.id.ambient_lux, ambient.luxText)
+                views.setTextViewText(R.id.ambient_label, ambient.labelText)
+                views.setTextViewText(R.id.ambient_line, ambient.lineText)
+                views.setOnClickPendingIntent(R.id.widget_root, refreshPendingIntent(context, appWidgetId))
+                views.setOnClickPendingIntent(
+                    R.id.widget_refresh,
+                    broadcastActionPendingIntent(context, ACTION_REFRESH, appWidgetId, 8),
+                )
+            }
+
+            Kind.STEPS -> {
+                val steps = loadStepsInfo(context)
+                views.setTextViewText(R.id.steps_value, steps.valueText)
+                views.setTextViewText(R.id.steps_segments_text, steps.segmentsText)
+                views.setTextViewText(R.id.steps_sub, steps.subText)
+                views.setOnClickPendingIntent(R.id.widget_root, refreshPendingIntent(context, appWidgetId))
+                views.setOnClickPendingIntent(
+                    R.id.widget_refresh,
+                    broadcastActionPendingIntent(context, ACTION_REFRESH, appWidgetId, 8),
+                )
+            }
+
+            Kind.STATUS -> {
+                val status = loadSystemStatus(context)
+                views.setTextViewText(R.id.status_title, status.titleText)
+                views.setTextViewText(R.id.status_score, status.scoreText)
+                views.setTextViewText(R.id.status_line1, status.line1)
+                views.setTextViewText(R.id.status_line2, status.line2)
+                views.setTextViewText(R.id.status_line3, status.line3)
+                views.setOnClickPendingIntent(
+                    R.id.widget_root,
+                    activityPendingIntent(context, Intent(Settings.ACTION_DEVICE_INFO_SETTINGS), appWidgetId, 4),
+                )
+                views.setOnClickPendingIntent(R.id.widget_refresh, refreshPendingIntent(context, appWidgetId))
+            }
+
+            Kind.NETWORK -> {
+                val network = loadNetworkInfo(context)
+                views.setTextViewText(R.id.network_type, network.typeText)
+                views.setTextViewText(R.id.network_ssid, network.ssidText)
+                views.setTextViewText(R.id.network_line, network.lineText)
+                views.setOnClickPendingIntent(
+                    R.id.widget_root,
+                    activityPendingIntent(context, Intent(Settings.ACTION_WIFI_SETTINGS), appWidgetId, 4),
+                )
+                views.setOnClickPendingIntent(R.id.widget_refresh, refreshPendingIntent(context, appWidgetId))
+            }
         }
         return views
     }
@@ -185,17 +350,48 @@ abstract class LiveWidgetProviderBase : AppWidgetProvider() {
         )
     }
 
-    private fun refreshPendingIntent(context: Context, appWidgetId: Int): PendingIntent {
-        val intent = Intent(context, javaClass).apply { action = ACTION_REFRESH }
+    private fun refreshPendingIntent(context: Context, appWidgetId: Int): PendingIntent =
+        broadcastActionPendingIntent(context, ACTION_REFRESH, appWidgetId, 3)
+
+    private fun broadcastActionPendingIntent(
+        context: Context,
+        action: String,
+        appWidgetId: Int,
+        slot: Int,
+    ): PendingIntent {
+        val intent = Intent(context, javaClass).apply { this.action = action }
         return PendingIntent.getBroadcast(
             context,
-            appWidgetId * 10 + 3,
+            appWidgetId * 10 + slot,
             intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+    }
+
+    private fun activityPendingIntent(
+        context: Context,
+        intent: Intent,
+        appWidgetId: Int,
+        slot: Int,
+    ): PendingIntent {
+        val resolved = if (intent.resolveActivity(context.packageManager) != null) {
+            intent
+        } else {
+            Intent(Settings.ACTION_SETTINGS)
+        }
+        resolved.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return PendingIntent.getActivity(
+            context,
+            appWidgetId * 10 + slot,
+            resolved,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
     }
 
     companion object {
         const val ACTION_REFRESH = "app.lawnchair.livewidgets.REFRESH"
+        const val ACTION_MEDIA_PLAY_PAUSE = "app.lawnchair.livewidgets.MEDIA_PLAY_PAUSE"
+        const val ACTION_MEDIA_NEXT = "app.lawnchair.livewidgets.MEDIA_NEXT"
+        const val ACTION_MEDIA_PREVIOUS = "app.lawnchair.livewidgets.MEDIA_PREVIOUS"
     }
 }

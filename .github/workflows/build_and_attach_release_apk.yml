@@ -32,8 +32,8 @@ jobs:
           APK=$(find build/outputs -name '*.apk' | head -1)
           echo "Built APK: $APK"
           ls -lh "$APK"
-          cp "$APK" "Lawnchair-16.0.3-Stable.apk"
-          gh release upload "16.0.3-stable" "Lawnchair-16.0.3-Stable.apk" --clobber
+          cp "$APK" "Lawnchair-16.0.4-Stable.apk"
+          gh release upload "16.0.4-stable" "Lawnchair-16.0.4-Stable.apk" --clobber
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:

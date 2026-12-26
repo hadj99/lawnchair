@@ -72,12 +72,39 @@ enum class PictureTheme(
         seedColor = 0xFF506384.toInt(),
         monetStyle = Style.TONAL_SPOT,
         forceDark = false,
+    ),
+
+    // 16.0.4 homescreen designs: inspired by the reference pictures' layout,
+    // sizing and ideas only -- all palettes below are original.
+    DOT_GRID(
+        preferenceId = "dot_grid",
+        nameResourceId = R.string.picture_theme_dotgrid,
+        seedColor = 0xFF8EF0C8.toInt(),
+        monetStyle = Style.TONAL_SPOT,
+        forceDark = true,
+    ),
+    TERMINAL_DASHBOARD(
+        preferenceId = "terminal_dashboard",
+        nameResourceId = R.string.picture_theme_terminal,
+        seedColor = 0xFFFFB03A.toInt(),
+        monetStyle = Style.EXPRESSIVE,
+        forceDark = true,
+    ),
+    MODULAR_BOARD(
+        preferenceId = "modular_board",
+        nameResourceId = R.string.picture_theme_modular,
+        seedColor = 0xFFC99BD9.toInt(),
+        monetStyle = Style.TONAL_SPOT,
+        forceDark = true,
     );
 
     fun composeColorScheme(darkTheme: Boolean): ColorScheme = when (this) {
         GRAPHITE_MONO -> if (darkTheme) graphiteDarkScheme else graphiteLightScheme
         DEERFLOW -> if (darkTheme) deerflowDarkScheme else deerflowLightScheme
         SLATE_DASHBOARD -> if (darkTheme) slateDarkScheme else slateLightScheme
+        DOT_GRID -> dotGridDarkScheme
+        TERMINAL_DASHBOARD -> terminalDarkScheme
+        MODULAR_BOARD -> modularDarkScheme
         NONE -> if (darkTheme) darkColorScheme() else lightColorScheme()
     }
 
@@ -85,7 +112,15 @@ enum class PictureTheme(
         fun fromString(value: String?): PictureTheme = entries.firstOrNull { it.preferenceId == value } ?: NONE
 
         /** Themes shown in the picker (everything except [NONE], which gets its own entry). */
-        fun pickerEntries() = listOf(NONE, GRAPHITE_MONO, DEERFLOW, SLATE_DASHBOARD)
+        fun pickerEntries() = listOf(
+            NONE,
+            GRAPHITE_MONO,
+            DEERFLOW,
+            SLATE_DASHBOARD,
+            DOT_GRID,
+            TERMINAL_DASHBOARD,
+            MODULAR_BOARD,
+        )
     }
 }
 
@@ -300,4 +335,121 @@ private val slateLightScheme = lightColorScheme(
     surfaceContainerLow = Color(0xFFFAF6EC),
     surfaceContainerLowest = Color(0xFFFFFFFF),
     surfaceTint = Color(0xFF506384),
+)
+
+// ---------------------------------------------------------------------------
+// Dot Grid design (16.0.4) -- layout inspired by the dot-matrix homescreen
+// picture (big clock, stacked cards, pill dock) with an original palette:
+// deep plum ink, mint accent, warm-white type, soft coral status dot.
+// ---------------------------------------------------------------------------
+
+private val dotGridDarkScheme = darkColorScheme(
+    primary = Color(0xFF8EF0C8),
+    onPrimary = Color(0xFF0B2E22),
+    primaryContainer = Color(0xFF1E4A3A),
+    onPrimaryContainer = Color(0xFFC8FFE9),
+    inversePrimary = Color(0xFF0E7A5F),
+    secondary = Color(0xFFB9AEE0),
+    onSecondary = Color(0xFF241B33),
+    secondaryContainer = Color(0xFF3A2F56),
+    onSecondaryContainer = Color(0xFFE9E4FF),
+    tertiary = Color(0xFFFF6B6B),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFF6E2A33),
+    onTertiaryContainer = Color(0xFFFFDCDC),
+    background = Color(0xFF151019),
+    onBackground = Color(0xFFF4F0FA),
+    surface = Color(0xFF1D1626),
+    onSurface = Color(0xFFF4F0FA),
+    surfaceVariant = Color(0xFF2C2338),
+    onSurfaceVariant = Color(0xFFAFA3C8),
+    outline = Color(0xFF7A6E96),
+    outlineVariant = Color(0xFF3A3049),
+    scrim = Color(0xFF000000),
+    surfaceBright = Color(0xFF2A2140),
+    surfaceDim = Color(0xFF151019),
+    surfaceContainerHighest = Color(0xFF332845),
+    surfaceContainerHigh = Color(0xFF291F38),
+    surfaceContainer = Color(0xFF20182E),
+    surfaceContainerLow = Color(0xFF1A1424),
+    surfaceContainerLowest = Color(0xFF0E0A13),
+    surfaceTint = Color(0xFF8EF0C8),
+)
+
+// ---------------------------------------------------------------------------
+// Terminal Dashboard design (16.0.4) -- layout inspired by the numbered
+// dashboard-grid picture (status cards, rings, tiny labels) with an original
+// palette: deep green-black terminal, amber signals, sage secondary type.
+// ---------------------------------------------------------------------------
+
+private val terminalDarkScheme = darkColorScheme(
+    primary = Color(0xFFFFB03A),
+    onPrimary = Color(0xFF33200A),
+    primaryContainer = Color(0xFF6E4A17),
+    onPrimaryContainer = Color(0xFFFFECD2),
+    inversePrimary = Color(0xFFC97E1B),
+    secondary = Color(0xFFA8C3A0),
+    onSecondary = Color(0xFF16240F),
+    secondaryContainer = Color(0xFF2E4429),
+    onSecondaryContainer = Color(0xFFDFF2D9),
+    tertiary = Color(0xFF6EE7A0),
+    onTertiary = Color(0xFF0B2E1C),
+    tertiaryContainer = Color(0xFF1E4A33),
+    onTertiaryContainer = Color(0xFFCFFFE3),
+    background = Color(0xFF0B120E),
+    onBackground = Color(0xFFEDF7EE),
+    surface = Color(0xFF101B14),
+    onSurface = Color(0xFFEDF7EE),
+    surfaceVariant = Color(0xFF1E2E23),
+    onSurfaceVariant = Color(0xFF93B096),
+    outline = Color(0xFF67806A),
+    outlineVariant = Color(0xFF2A3B2E),
+    scrim = Color(0xFF000000),
+    surfaceBright = Color(0xFF1A2B1E),
+    surfaceDim = Color(0xFF0B120E),
+    surfaceContainerHighest = Color(0xFF24382A),
+    surfaceContainerHigh = Color(0xFF1B2A20),
+    surfaceContainer = Color(0xFF15211A),
+    surfaceContainerLow = Color(0xFF0F1811),
+    surfaceContainerLowest = Color(0xFF060A07),
+    surfaceTint = Color(0xFFFFB03A),
+)
+
+// ---------------------------------------------------------------------------
+// Modular Board design (16.0.4) -- layout inspired by the modular dashboard
+// picture (mixed-size tiles, big numerals, feature panel, beige strip) with
+// an original palette: plum board, violet feature panel, sand accents.
+// ---------------------------------------------------------------------------
+
+private val modularDarkScheme = darkColorScheme(
+    primary = Color(0xFFD9C29B),
+    onPrimary = Color(0xFF2E2412),
+    primaryContainer = Color(0xFF5C4B2C),
+    onPrimaryContainer = Color(0xFFFFF1D9),
+    inversePrimary = Color(0xFFA98A5C),
+    secondary = Color(0xFFC99BD9),
+    onSecondary = Color(0xFF2A1733),
+    secondaryContainer = Color(0xFF503A63),
+    onSecondaryContainer = Color(0xFFF3E4FF),
+    tertiary = Color(0xFF8EF0C8),
+    onTertiary = Color(0xFF0B2E22),
+    tertiaryContainer = Color(0xFF1E4A3A),
+    onTertiaryContainer = Color(0xFFC8FFE9),
+    background = Color(0xFF171218),
+    onBackground = Color(0xFFF7EEF5),
+    surface = Color(0xFF221826),
+    onSurface = Color(0xFFF7EEF5),
+    surfaceVariant = Color(0xFF332238),
+    onSurfaceVariant = Color(0xFFBE9FB8),
+    outline = Color(0xFF8A718C),
+    outlineVariant = Color(0xFF42304A),
+    scrim = Color(0xFF000000),
+    surfaceBright = Color(0xFF2E2036),
+    surfaceDim = Color(0xFF171218),
+    surfaceContainerHighest = Color(0xFF3B2949),
+    surfaceContainerHigh = Color(0xFF302036),
+    surfaceContainer = Color(0xFF271A2E),
+    surfaceContainerLow = Color(0xFF1E1424),
+    surfaceContainerLowest = Color(0xFF100B14),
+    surfaceTint = Color(0xFFD9C29B),
 )

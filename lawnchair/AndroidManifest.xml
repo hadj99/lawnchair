@@ -22,6 +22,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
@@ -277,6 +279,403 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/slate_weather_appwidget_info" />
+        </receiver>
+
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotClockWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_clock_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_clock_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalClockWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_clock_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_clock_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularClockWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_clock_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_clock_modular_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotBatteryWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_battery_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_battery_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalBatteryWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_battery_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_battery_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularBatteryWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_battery_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_battery_modular_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotWeatherWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_weather_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_weather_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalWeatherWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_weather_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_weather_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularWeatherWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_weather_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_weather_modular_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotScreenTimeWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_screen_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_screen_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalScreenTimeWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_screen_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_screen_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularScreenTimeWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_screen_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_screen_modular_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotScheduleWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_schedule_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_schedule_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalScheduleWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_schedule_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_schedule_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularScheduleWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_schedule_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_schedule_modular_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotMediaWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_media_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_media_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalMediaWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_media_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_media_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularMediaWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_media_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_media_modular_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotDeviceWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_device_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_device_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalDeviceWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_device_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_device_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularDeviceWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_device_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_device_modular_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotPowerWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_power_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_power_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalPowerWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_power_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_power_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularPowerWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_power_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_power_modular_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotAmbientWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_ambient_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_ambient_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalAmbientWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_ambient_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_ambient_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularAmbientWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_ambient_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_ambient_modular_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotStepsWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_steps_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_steps_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalStepsWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_steps_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_steps_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularStepsWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_steps_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_steps_modular_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotStatusWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_status_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_status_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalStatusWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_status_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_status_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularStatusWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_status_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_status_modular_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.DotNetworkWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_network_dot_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_network_dot_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.TerminalNetworkWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_network_terminal_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_network_terminal_appwidget_info" />
+        </receiver>
+        <receiver
+            android:name="app.lawnchair.livewidgets.ModularNetworkWidgetProvider"
+            android:exported="false"
+            android:label="@string/widget2_network_modular_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget2_network_modular_appwidget_info" />
         </receiver>
 
         <meta-data

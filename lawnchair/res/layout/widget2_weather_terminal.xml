@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- terminal preset of the live Weather widget (16.0.4). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget2_card_terminal" android:orientation="vertical" android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/header_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="monospace" android:text="WEATHER" android:textColor="#93B096" android:textSize="11sp" android:textStyle="bold" />
+        <TextView android:id="@+id/widget_refresh" android:layout_width="28dp" android:layout_height="28dp" android:background="@android:color/transparent" android:fontFamily="monospace" android:gravity="center" android:text="↻" android:textColor="#FFB03A" android:textSize="16sp" />
+    </LinearLayout>
+        <TextView android:id="@+id/weather_temp_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="--°" android:textColor="#EDF7EE" android:textSize="38sp" android:textStyle="bold" android:layout_marginTop="10dp" />
+        <TextView android:id="@+id/weather_condition_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="WEATHER" android:textColor="#FFB03A" android:textSize="12sp" android:layout_marginTop="2dp" />
+        <TextView android:id="@+id/weather_city_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="CURRENT LOCATION" android:textColor="#EDF7EE" android:textSize="12sp" android:layout_marginTop="4dp" />
+        <TextView android:id="@+id/weather_highlow_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:text="" android:textColor="#93B096" android:textSize="11sp" android:layout_marginTop="2dp" />
+</LinearLayout>

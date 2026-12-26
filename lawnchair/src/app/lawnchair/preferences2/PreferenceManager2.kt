@@ -378,7 +378,41 @@ class PreferenceManager2 @Inject constructor(
         defaultValue = PictureTheme.NONE,
         parse = { PictureTheme.fromString(it) },
         save = { it.preferenceId },
-        onSet = { reloadHelper.restart() },
+        onSet = { theme ->
+            // Homescreen design presets (16.0.4) also apply their layout bundle:
+            // icon/folder shapes, dock corner radius and related look toggles.
+            when (theme) {
+                PictureTheme.DOT_GRID -> {
+                    iconShape.setBlocking(IconShape.Circle)
+                    folderShape.setBlocking(IconShape.Circle)
+                    hotseatBackgroundCornerRadius.setBlocking(32f)
+                    roundedWidgets.setBlocking(true)
+                    themedHotseatQsb.setBlocking(true)
+                    darkStatusBar.setBlocking(true)
+                }
+
+                PictureTheme.TERMINAL_DASHBOARD -> {
+                    iconShape.setBlocking(IconShape.RoundedSquare)
+                    folderShape.setBlocking(IconShape.RoundedSquare)
+                    hotseatBackgroundCornerRadius.setBlocking(20f)
+                    roundedWidgets.setBlocking(true)
+                    themedHotseatQsb.setBlocking(true)
+                    darkStatusBar.setBlocking(true)
+                }
+
+                PictureTheme.MODULAR_BOARD -> {
+                    iconShape.setBlocking(IconShape.Square)
+                    folderShape.setBlocking(IconShape.Square)
+                    hotseatBackgroundCornerRadius.setBlocking(12f)
+                    roundedWidgets.setBlocking(false)
+                    themedHotseatQsb.setBlocking(false)
+                    darkStatusBar.setBlocking(true)
+                }
+
+                else -> Unit
+            }
+            reloadHelper.restart()
+        },
     )
 
     /**
