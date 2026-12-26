@@ -18,12 +18,10 @@ package app.lawnchair.livewidgets
 
 import com.android.launcher3.R
 
-/**
- * The 12 live widget concepts from the 16.0.4 release, each in three
- * theme presets (Dot Grid / Terminal / Modular) with original palettes
- * inspired by the reference designs' layout and ideas. All data is read
- * live from the device; see WidgetDataSources.kt.
- */
+// The 12 live widget concepts from the 16.0.4 release, each in three
+// theme presets (Dot Grid / Terminal / Modular) with original palettes
+// inspired by the reference designs' layout and ideas. All data is read
+// live from the device; see WidgetDataSources.kt.
 
 /** Dot Grid preset of the live Clock widget. */
 class DotClockWidgetProvider : LiveWidgetProviderBase() {
