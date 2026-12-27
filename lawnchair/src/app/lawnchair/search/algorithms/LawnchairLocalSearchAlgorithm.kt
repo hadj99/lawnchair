@@ -1,6 +1,8 @@
 package app.lawnchair.search.algorithms
 
 import android.content.Context
+import app.lawnchair.features.ActionSearchProvider
+import app.lawnchair.features.ClipboardSearchProvider
 import app.lawnchair.preferences.PreferenceManager
 import app.lawnchair.preferences2.PreferenceManager2
 import app.lawnchair.preferences2.firstCached
@@ -14,6 +16,7 @@ import app.lawnchair.search.algorithms.engine.ContactsSectionBuilder
 import app.lawnchair.search.algorithms.engine.EmptyStateSectionBuilder
 import app.lawnchair.search.algorithms.engine.FilesSectionBuilder
 import app.lawnchair.search.algorithms.engine.HistorySectionBuilder
+import app.lawnchair.search.algorithms.engine.QuickActionsSectionBuilder
 import app.lawnchair.search.algorithms.engine.SearchProvider
 import app.lawnchair.search.algorithms.engine.SearchResult
 import app.lawnchair.search.algorithms.engine.SearchSettingsSectionBuilder
@@ -59,6 +62,8 @@ class LawnchairLocalSearchAlgorithm(context: Context) : LawnchairSearchAlgorithm
         SettingsSearchProvider,
         FileSearchProvider,
         ContactsSearchProvider,
+        ActionSearchProvider,
+        ClipboardSearchProvider,
         WebSuggestionProvider,
     )
 
@@ -181,6 +186,7 @@ class LawnchairLocalSearchAlgorithm(context: Context) : LawnchairSearchAlgorithm
     private val sectionBuilders: List<SectionBuilder> = listOf(
         AppsAndShortcutsSectionBuilder,
         CalculationSectionBuilder,
+        QuickActionsSectionBuilder,
         WebSuggestionsSectionBuilder,
         ContactsSectionBuilder,
         FilesSectionBuilder,

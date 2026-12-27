@@ -7,5 +7,7 @@ object SmartspaceScores {
     const val SCORE_CALENDAR = 3f
     const val SCORE_LOW_BATTERY = 10f
     const val SCORE_FLASHLIGHT = 11f
+    const val SCORE_NEXT_EVENT_SOON = 0.5f
+    const val SCORE_USAGE_DIGEST = 4f
     const val SCORE_ONBOARDING = 1000f
 }

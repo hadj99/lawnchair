@@ -257,6 +257,10 @@ fun CustomizeFolderDialog(
     onTitleChange: (String) -> Unit,
     onCoverModeChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    locked: Boolean = false,
+    onLockedChange: ((Boolean) -> Unit)? = null,
+    living: Boolean = false,
+    onLivingChange: ((Boolean) -> Unit)? = null,
 ) {
     CustomizeDialog(
         icon = icon,
@@ -285,6 +289,22 @@ fun CustomizeFolderDialog(
                     description = stringResource(id = R.string.enable_cover_mode_description),
                     onCheckedChange = onCoverModeChange,
                 )
+                if (onLockedChange != null) {
+                    SwitchPreference(
+                        checked = locked,
+                        label = stringResource(id = R.string.locked_folder_label),
+                        description = stringResource(id = R.string.locked_folder_description),
+                        onCheckedChange = onLockedChange,
+                    )
+                }
+                if (onLivingChange != null) {
+                    SwitchPreference(
+                        checked = living,
+                        label = stringResource(id = R.string.living_folder_label),
+                        description = stringResource(id = R.string.living_folder_description),
+                        onCheckedChange = onLivingChange,
+                    )
+                }
             }
         },
     )

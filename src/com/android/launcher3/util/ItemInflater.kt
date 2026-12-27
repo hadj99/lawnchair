@@ -139,6 +139,18 @@ class ItemInflater<T>(
                     PendingAppWidgetHostView(context, widgetHolder, item, widgetInfo)
                 else widgetHolder.createView(item.appWidgetId, widgetInfo)
             prepareAppWidget(view, item)
+            // Lawnchair (#2): widget stacks wrap the primary widget and layer
+            // headless secondary widgets into the same cell.
+            if (item.hasOptionFlag(LauncherAppWidgetInfo.OPTION_WIDGET_STACK) &&
+                app.lawnchair.features.WidgetStacksManager.isEnabled(context)
+            ) {
+                val stack = app.lawnchair.features.WidgetStackContainer(context)
+                stack.tag = item
+                stack.onFocusChangeListener = focusListener
+                stack.addWidgetView(view)
+                app.lawnchair.features.WidgetStacksManager.populate(context, stack, item)
+                return stack
+            }
             return view
         } finally {
             TraceHelper.INSTANCE.endSection()

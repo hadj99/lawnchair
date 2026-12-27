@@ -141,6 +141,18 @@ public class ItemClickHandler {
      */
     private static void onClickFolderIcon(View v) {
         Folder folder = ((FolderIcon) v).getFolder();
+        // Lawnchair: locked folders ask for the device credential first.
+        if (folder.mInfo.hasOption(com.android.launcher3.model.data.FolderInfo.FLAG_LOCKED)
+                && app.lawnchair.features.FolderLock.INSTANCE.isEnabled(v.getContext())
+                && !app.lawnchair.features.FolderLock.INSTANCE.isSessionUnlocked()) {
+            android.app.Activity activity = (android.app.Activity) v.getContext();
+            app.lawnchair.features.FolderLock.INSTANCE.requestUnlock(activity, () -> {
+                if (!folder.isOpen() && !folder.isDestroyed()) {
+                    folder.animateOpen();
+                }
+            });
+            return;
+        }
         if (!folder.isOpen() && !folder.isDestroyed()) {
             // Lawnchair: a tap on a cover-mode folder launches its cover app directly instead of
             // opening the folder; swiping up opens it (see FolderCoverModeGestureListener).

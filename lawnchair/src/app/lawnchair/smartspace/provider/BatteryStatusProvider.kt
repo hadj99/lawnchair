@@ -21,8 +21,8 @@ import kotlinx.coroutines.flow.map
 class BatteryStatusProvider(context: Context) :
     SmartspaceDataSource(
         context,
-        R.string.smartspace_battery_status,
-        { smartspaceBatteryStatus },
+        R.string.smartspace_native_battery,
+        { smartspaceNativeBattery },
     ) {
     /** Feature Flag:
      *

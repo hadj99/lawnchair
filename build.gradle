@@ -151,7 +151,7 @@ android {
     namespace = "com.android.launcher3"
     defaultConfig {
         /*
-         * Lawnchair Launcher 16.0.3 Stable 1
+         * Lawnchair Launcher 16.0.5 Stable 3
          * see https://docs.lawnchair.app/developers/standards/development-workflow#versioning-scheme
          */
         versionCode = 16_00_03_00_00

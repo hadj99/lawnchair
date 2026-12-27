@@ -72,7 +72,8 @@ enum class PictureTheme(
         seedColor = 0xFF506384.toInt(),
         monetStyle = Style.TONAL_SPOT,
         forceDark = false,
-    );
+    ),
+    ;
 
     fun composeColorScheme(darkTheme: Boolean): ColorScheme = when (this) {
         GRAPHITE_MONO -> if (darkTheme) graphiteDarkScheme else graphiteLightScheme

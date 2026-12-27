@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PatternMatcher
 import androidx.core.graphics.ColorUtils
+import app.lawnchair.features.SunMoonTheme
 import app.lawnchair.preferences2.PreferenceManager2
 import app.lawnchair.preferences2.firstCached
 import app.lawnchair.theme.color.AndroidColor
@@ -55,6 +56,20 @@ class ThemeProvider @Inject constructor(
     @Volatile
     private var pictureTheme: PictureTheme = preferenceManager2.pictureTheme.firstCached()
 
+    @Volatile
+    private var sunMoonAutoThemeEnabled: Boolean =
+        preferenceManager2.sunMoonAutoThemeEnabled.firstCached()
+
+    @Volatile
+    private var sunMoonDayTheme: String =
+        preferenceManager2.sunMoonDayTheme.firstCached()
+
+    @Volatile
+    private var sunMoonNightTheme: String =
+        preferenceManager2.sunMoonNightTheme.firstCached()
+
+    private var timeTickReceiver: BroadcastReceiver? = null
+
     private val colorSchemeMap = ConcurrentHashMap<Pair<Int, Style>, ColorScheme>()
     private val listeners = CopyOnWriteArrayList<ColorSchemeChangeListener>()
     private var overlayChangedReceiver: BroadcastReceiver? = null
@@ -88,6 +103,20 @@ class ThemeProvider @Inject constructor(
             pictureTheme = it
             notifyColorSchemeChanged()
         }
+        preferenceManager2.sunMoonAutoThemeEnabled.onEach(launchIn = coroutineScope) {
+            sunMoonAutoThemeEnabled = it
+            SunMoonTheme.invalidate()
+            notifyColorSchemeChanged()
+        }
+        preferenceManager2.sunMoonDayTheme.onEach(launchIn = coroutineScope) {
+            sunMoonDayTheme = it
+            notifyColorSchemeChanged()
+        }
+        preferenceManager2.sunMoonNightTheme.onEach(launchIn = coroutineScope) {
+            sunMoonNightTheme = it
+            notifyColorSchemeChanged()
+        }
+        registerTimeTickListener()
         tracker.addCloseable(this)
     }
 
@@ -107,7 +136,45 @@ class ThemeProvider @Inject constructor(
         overlayChangedReceiver = receiver
     }
 
-    val colorScheme get() = pictureTheme.takeIf { it != PictureTheme.NONE }?.let { theme ->
+    /**
+     * The picture theme actually in effect: the manually selected one, or —
+     * while Sun & Moon auto-switch (#7) is on — the day/night theme matching
+     * the sun's position at this location.
+     */
+    val effectivePictureTheme: PictureTheme
+        get() = SunMoonTheme.resolve(
+            context,
+            pictureTheme,
+            sunMoonAutoThemeEnabled,
+            sunMoonDayTheme,
+            sunMoonNightTheme,
+        )
+
+    /** Re-evaluates the sun position (call on resume / minute tick). */
+    fun refreshSunMoon() {
+        if (!sunMoonAutoThemeEnabled) return
+        SunMoonTheme.invalidate()
+        notifyColorSchemeChanged()
+    }
+
+    private fun registerTimeTickListener() {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                refreshSunMoon()
+            }
+        }
+        runCatching {
+            context.registerReceiver(
+                receiver,
+                IntentFilter(Intent.ACTION_TIME_TICK),
+                null,
+                Handler(Looper.getMainLooper()),
+            )
+            timeTickReceiver = receiver
+        }
+    }
+
+    val colorScheme get() = effectivePictureTheme.takeIf { it != PictureTheme.NONE }?.let { theme ->
         // View-based surfaces follow the active picture theme's own seed/style.
         getColorScheme(theme.seedColor, theme.monetStyle)
     } ?: when (val accentColor = this.accentColor) {
@@ -158,6 +225,10 @@ class ThemeProvider @Inject constructor(
         overlayChangedReceiver?.let {
             context.unregisterReceiver(it)
             overlayChangedReceiver = null
+        }
+        timeTickReceiver?.let {
+            runCatching { context.unregisterReceiver(it) }
+            timeTickReceiver = null
         }
         listeners.clear()
     }

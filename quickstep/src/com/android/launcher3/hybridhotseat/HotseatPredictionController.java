@@ -230,6 +230,15 @@ public class HotseatPredictionController implements DragController.DragListener,
         if (mPauseFlags != 0) {
             return;
         }
+        // Lawnchair (#5): row mode — predictions are shown above the dock
+        // instead of filling hotseat gaps.
+        if (app.lawnchair.features.PredictedAppsRowManager.INSTANCE.isEnabled(mLauncher)) {
+            removeAllPredictedIconsFromHotseat();
+            return;
+        }
+        // Row disabled (e.g. just turned off in Settings): make sure a stale
+        // row from when it was enabled is not left floating above the dock.
+        app.lawnchair.features.PredictedAppsRowManager.INSTANCE.hide(mLauncher);
 
         int predictionIndex = 0;
         int numViewsAnimated = 0;
@@ -332,7 +341,32 @@ public class HotseatPredictionController implements DragController.DragListener,
         if (mPredictedItems.isEmpty()) {
             HotseatRestoreHelper.restoreBackup(mLauncher);
         }
+        // Lawnchair (#5): Predicted Apps Row above the dock. When enabled,
+        // predictions live in their own strip instead of filling dock gaps.
+        if (app.lawnchair.features.PredictedAppsRowManager.INSTANCE.isEnabled(mLauncher)) {
+            app.lawnchair.features.PredictedAppsRowManager.INSTANCE.bind(
+                    mLauncher, mPredictedItems);
+            removeAllPredictedIconsFromHotseat();
+            return;
+        }
+        app.lawnchair.features.PredictedAppsRowManager.INSTANCE.hide(mLauncher);
         fillGapsWithPrediction();
+    }
+
+    /** Lawnchair (#5): clears gap-filled predicted icons (row mode replaces them). */
+    private void removeAllPredictedIconsFromHotseat() {
+        for (CellLayout page : mHotseat.getPageLayouts()) {
+            java.util.ArrayList<PredictedAppIcon> predicted = new java.util.ArrayList<>();
+            for (int i = 0; i < page.getShortcutsAndWidgets().getChildCount(); i++) {
+                View child = page.getShortcutsAndWidgets().getChildAt(i);
+                if (child instanceof PredictedAppIcon) {
+                    predicted.add((PredictedAppIcon) child);
+                }
+            }
+            for (PredictedAppIcon icon : predicted) {
+                removeIconWithoutNotify(icon);
+            }
+        }
     }
 
     /**
