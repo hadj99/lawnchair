@@ -25,6 +25,7 @@ import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.util.Pair
 import android.view.Display
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewTreeObserver
 import android.window.SplashScreen
@@ -272,6 +273,13 @@ class LawnchairLauncher : QuickstepLauncher() {
         preferenceManager2.backPressGestureHandler.onEach(launchIn = lifecycleScope) { handler ->
             hasBackGesture = handler !is GestureHandlerConfig.NoOp
         }
+        // Predicted Apps Row (#5): rebind from the model whenever the row is
+        // toggled, so enabling/disabling applies without waiting for the
+        // next prediction update. Count/contextual changes rebind on resume
+        // via PredictedAppsRowManager.refresh below.
+        preferenceManager2.predictedAppsRowEnabled.get().distinctUntilChanged().onEach {
+            refreshPredictionContainersFromModel()
+        }.launchIn(lifecycleScope)
 
         lifecycleScope.launch {
             LauncherOptionsPopup.restoreMissingPopupOptions(launcher)
@@ -514,6 +522,23 @@ class LawnchairLauncher : QuickstepLauncher() {
         super.onResume()
         restartIfPending()
         refreshPredictionContainersFromModel()
+        // Rebind the predicted row from cache so count/contextual setting
+        // changes apply immediately; the async model refresh above confirms.
+        app.lawnchair.features.PredictedAppsRowManager.refresh(this)
+        // Smart Features: time-of-day driven work (#1 profiles, #3 decks,
+        // #7 sun/moon theme, #12 wallpaper, #14 one-handed, #23 living
+        // folders). Each manager is a cheap no-op while its feature is off.
+        app.lawnchair.features.ContextualProfiles.maybeApply(this, this)
+        app.lawnchair.features.LivingFoldersManager.maybeRefresh(this)
+        app.lawnchair.features.SmartDecksManager.maybeWeeklyRefresh(this)
+        app.lawnchair.theme.ThemeProvider.INSTANCE.get(this).refreshSunMoon()
+        gestureController.startGestureLab()
+        dragLayer.post { app.lawnchair.features.OneHandedManager.apply(this) }
+        if (app.lawnchair.features.WallpaperRotationManager.isEnabled(this)) {
+            Thread {
+                app.lawnchair.features.WallpaperRotationManager.maybeRotate(this)
+            }.start()
+        }
         // Wallpaper access may have been granted in settings since.
         homeBackdrop?.onResume()
         recheckGlassBlur()
@@ -544,8 +569,17 @@ class LawnchairLauncher : QuickstepLauncher() {
     }
 
     override fun onPause() {
+        gestureController.stopGestureLab()
         super.onPause()
         homeBackdrop?.onPause()
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        // Gesture Lab (#9): consume only completed physical edge swipes.
+        if (gestureController.handleEdgeGesture(ev)) {
+            return true
+        }
+        return super.dispatchTouchEvent(ev)
     }
 
     /**

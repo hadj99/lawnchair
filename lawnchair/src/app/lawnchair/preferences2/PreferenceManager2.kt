@@ -406,6 +406,271 @@ class PreferenceManager2 @Inject constructor(
         defaultValue = false,
     )
 
+    // ---------------------------------------------------------------------
+    // Smart Features (contextual profiles, predicted row, focus, etc.)
+    // ---------------------------------------------------------------------
+
+    val contextualProfilesEnabled = preference(
+        key = booleanPreferencesKey(name = "contextual_profiles_enabled"),
+        defaultValue = false,
+    )
+
+    /** "auto", "morning", "work", "night" or "weekend". */
+    val contextualProfileMode = preference(
+        key = stringPreferencesKey(name = "contextual_profile_mode"),
+        defaultValue = "auto",
+    )
+
+    val profileMorningPage = preference(
+        key = intPreferencesKey(name = "profile_morning_page"),
+        defaultValue = 0,
+    )
+
+    val profileWorkPage = preference(
+        key = intPreferencesKey(name = "profile_work_page"),
+        defaultValue = 0,
+    )
+
+    val profileNightPage = preference(
+        key = intPreferencesKey(name = "profile_night_page"),
+        defaultValue = 0,
+    )
+
+    val profileWeekendPage = preference(
+        key = intPreferencesKey(name = "profile_weekend_page"),
+        defaultValue = 0,
+    )
+
+    val widgetStacksEnabled = preference(
+        key = booleanPreferencesKey(name = "widget_stacks_enabled"),
+        defaultValue = false,
+        onSet = { reloadHelper.reloadGrid() },
+    )
+
+    val widgetStackAutoRotate = preference(
+        key = booleanPreferencesKey(name = "widget_stack_auto_rotate"),
+        defaultValue = false,
+    )
+
+    /** "category", "usage", "install_date" or "name" (Smart Decks 2.0). */
+    val smartDeckSortMode = preference(
+        key = stringPreferencesKey(name = "smart_deck_sort_mode"),
+        defaultValue = "category",
+    )
+
+    val smartDecksWeeklyRefresh = preference(
+        key = booleanPreferencesKey(name = "smart_decks_weekly_refresh"),
+        defaultValue = false,
+    )
+
+    val smartDecksShowNewFolder = preference(
+        key = booleanPreferencesKey(name = "smart_decks_show_new_folder"),
+        defaultValue = true,
+    )
+
+    val smartspaceNativeWeather = preference(
+        key = booleanPreferencesKey(name = "smartspace_native_weather"),
+        defaultValue = false,
+        onSet = { reloadHelper.recreate() },
+    )
+
+    val smartspaceNativeCalendar = preference(
+        key = booleanPreferencesKey(name = "smartspace_native_calendar"),
+        defaultValue = false,
+        onSet = { reloadHelper.recreate() },
+    )
+
+    val smartspaceNativeBattery = preference(
+        key = booleanPreferencesKey(name = "smartspace_native_battery"),
+        defaultValue = false,
+        onSet = { reloadHelper.recreate() },
+    )
+
+    val predictedAppsRowEnabled = preference(
+        key = booleanPreferencesKey(name = "predicted_apps_row_enabled"),
+        defaultValue = false,
+    )
+
+    val predictedAppsRowCount = preference(
+        key = intPreferencesKey(name = "predicted_apps_row_count"),
+        defaultValue = 4,
+    )
+
+    val predictedAppsRowContextual = preference(
+        key = booleanPreferencesKey(name = "predicted_apps_row_contextual"),
+        defaultValue = true,
+    )
+
+    val dockAppPairsEnabled = preference(
+        key = booleanPreferencesKey(name = "dock_app_pairs_enabled"),
+        defaultValue = false,
+    )
+
+    val sunMoonAutoThemeEnabled = preference(
+        key = booleanPreferencesKey(name = "sun_moon_auto_theme_enabled"),
+        defaultValue = false,
+        onSet = { reloadHelper.recreate() },
+    )
+
+    /** [app.lawnchair.theme.PictureTheme.preferenceId] used during the day. */
+    val sunMoonDayTheme = preference(
+        key = stringPreferencesKey(name = "sun_moon_day_theme"),
+        defaultValue = "none",
+        onSet = { reloadHelper.recreate() },
+    )
+
+    /** [app.lawnchair.theme.PictureTheme.preferenceId] used at night. */
+    val sunMoonNightTheme = preference(
+        key = stringPreferencesKey(name = "sun_moon_night_theme"),
+        defaultValue = "none",
+        onSet = { reloadHelper.recreate() },
+    )
+
+    val actionSearchEnabled = preference(
+        key = booleanPreferencesKey(name = "action_search_enabled"),
+        defaultValue = false,
+    )
+
+    val clipboardSearchEnabled = preference(
+        key = booleanPreferencesKey(name = "clipboard_search_enabled"),
+        defaultValue = false,
+    )
+
+    val clipboardPinnedSnippets = preference(
+        key = stringSetPreferencesKey(name = "clipboard_pinned_snippets"),
+        defaultValue = setOf(),
+    )
+
+    val shakeGestureEnabled = preference(
+        key = booleanPreferencesKey(name = "shake_gesture_enabled"),
+        defaultValue = false,
+    )
+
+    val shakeGestureHandler = serializablePreference<GestureHandlerConfig>(
+        key = stringPreferencesKey("shake_gesture_handler"),
+        defaultValue = GestureHandlerConfig.ToggleTorch,
+    )
+
+    val edgeGesturesEnabled = preference(
+        key = booleanPreferencesKey(name = "edge_gestures_enabled"),
+        defaultValue = false,
+    )
+
+    val edgeLeftGestureHandler = serializablePreference<GestureHandlerConfig>(
+        key = stringPreferencesKey("edge_left_gesture_handler"),
+        defaultValue = GestureHandlerConfig.NoOp,
+    )
+
+    val edgeRightGestureHandler = serializablePreference<GestureHandlerConfig>(
+        key = stringPreferencesKey("edge_right_gesture_handler"),
+        defaultValue = GestureHandlerConfig.NoOp,
+    )
+
+    val iconMixerEnabled = preference(
+        key = booleanPreferencesKey(name = "icon_mixer_enabled"),
+        defaultValue = false,
+        onSet = { reloadHelper.reloadIcons() },
+    )
+
+    val iconMixerDefaultPack = preference(
+        key = stringPreferencesKey(name = "icon_mixer_default_pack"),
+        defaultValue = "",
+        onSet = { reloadHelper.reloadIcons() },
+    )
+
+    val iconMixerTintEnabled = preference(
+        key = booleanPreferencesKey(name = "icon_mixer_tint_enabled"),
+        defaultValue = false,
+        onSet = { reloadHelper.reloadIcons() },
+    )
+
+    /** ARGB tint applied to per-app overridden icons by the Icon Pack Mixer. 0 = none. */
+    val iconMixerTintColor = preference(
+        key = intPreferencesKey(name = "icon_mixer_tint_color"),
+        defaultValue = 0,
+        onSet = { reloadHelper.reloadIcons() },
+    )
+
+    val lockedFoldersEnabled = preference(
+        key = booleanPreferencesKey(name = "locked_folders_enabled"),
+        defaultValue = false,
+    )
+
+    val dailyWallpaperEnabled = preference(
+        key = booleanPreferencesKey(name = "daily_wallpaper_enabled"),
+        defaultValue = false,
+    )
+
+    val dailyWallpaperIntervalHours = preference(
+        key = intPreferencesKey(name = "daily_wallpaper_interval_hours"),
+        defaultValue = 24,
+    )
+
+    val dailyWallpaperAutoBlur = preference(
+        key = booleanPreferencesKey(name = "daily_wallpaper_auto_blur"),
+        defaultValue = false,
+    )
+
+    val dailyWallpaperPerProfile = preference(
+        key = booleanPreferencesKey(name = "daily_wallpaper_per_profile"),
+        defaultValue = false,
+    )
+
+    val focusModeEnabled = preference(
+        key = booleanPreferencesKey(name = "focus_mode_enabled"),
+        defaultValue = false,
+        onSet = { reloadHelper.reloadIcons() },
+    )
+
+    /** Comma-separated package names treated as distractors by Focus Mode. */
+    val focusDistractorPackages = preference(
+        key = stringPreferencesKey(name = "focus_distractor_packages"),
+        defaultValue = "",
+    )
+
+    val focusDailyBudgetMinutes = preference(
+        key = intPreferencesKey(name = "focus_daily_budget_minutes"),
+        defaultValue = 30,
+    )
+
+    val focusHideDistractors = preference(
+        key = booleanPreferencesKey(name = "focus_hide_distractors"),
+        defaultValue = false,
+        onSet = { reloadHelper.reloadIcons() },
+    )
+
+    val oneHandedEnabled = preference(
+        key = booleanPreferencesKey(name = "one_handed_enabled"),
+        defaultValue = false,
+    )
+
+    val oneHandedScale = preference(
+        key = floatPreferencesKey(name = "one_handed_scale"),
+        defaultValue = 0.85f,
+    )
+
+    /** "right" (default) or "left" thumb side for one-handed mode. */
+    val oneHandedSide = preference(
+        key = stringPreferencesKey(name = "one_handed_side"),
+        defaultValue = "right",
+    )
+
+    val usageBadgesEnabled = preference(
+        key = booleanPreferencesKey(name = "usage_badges_enabled"),
+        defaultValue = false,
+        onSet = { reloadHelper.reloadIcons() },
+    )
+
+    val usageBadgesWeeklyDigest = preference(
+        key = booleanPreferencesKey(name = "usage_badges_weekly_digest"),
+        defaultValue = false,
+    )
+
+    val livingFoldersEnabled = preference(
+        key = booleanPreferencesKey(name = "living_folders_enabled"),
+        defaultValue = false,
+    )
+
     val showStatusBar = preference(
         key = booleanPreferencesKey(name = "show_status_bar"),
         defaultValue = context.resources.getBoolean(R.bool.config_default_show_status_bar),

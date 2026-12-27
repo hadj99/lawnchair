@@ -25,6 +25,8 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import android.widget.RemoteViews
+import app.lawnchair.features.AstroCore
+import app.lawnchair.features.SignalData
 import com.android.launcher3.R
 import java.util.Locale
 
@@ -49,7 +51,7 @@ abstract class LiveWidgetProviderBase : AppWidgetProvider() {
 
     protected abstract val kind: Kind
 
-    enum class Kind { BATTERY, WEATHER }
+    enum class Kind { BATTERY, WEATHER, SUNMOON, DATA_SIGNAL }
 
     override fun onUpdate(
         context: Context,
@@ -146,6 +148,39 @@ abstract class LiveWidgetProviderBase : AppWidgetProvider() {
                     refreshPendingIntent(context, appWidgetId),
                 )
             }
+
+            Kind.SUNMOON -> {
+                val info = AstroCore.sunMoonInfo(context)
+                views.setTextViewText(R.id.sunmoon_glyph_text, if (info.isDay) "☀" else info.phaseGlyph)
+                views.setTextViewText(
+                    R.id.sunmoon_phase_text,
+                    if (info.isDay) "SUN & MOON" else info.phaseName.uppercase(Locale.getDefault()),
+                )
+                views.setTextViewText(
+                    R.id.sunmoon_illumination_text,
+                    "MOON ${(info.illumination * 100).toInt()}% ILLUMINATED",
+                )
+                views.setTextViewText(R.id.sunmoon_sunrise_text, info.sunriseText())
+                views.setTextViewText(R.id.sunmoon_sunset_text, info.sunsetText())
+                views.setTextViewText(R.id.sunmoon_daylength_text, info.dayLengthText())
+                views.setOnClickPendingIntent(
+                    R.id.widget_root,
+                    sunMoonPendingIntent(context, appWidgetId),
+                )
+            }
+
+            Kind.DATA_SIGNAL -> {
+                val signal = SignalData.readSignalInfo(context)
+                views.setTextViewText(R.id.data_today_text, signal.dataTodayText)
+                views.setTextViewText(R.id.data_month_text, signal.dataMonthText)
+                views.setTextViewText(R.id.wifi_text, signal.wifiText)
+                views.setTextViewText(R.id.wifi_detail_text, signal.wifiDetailText)
+                views.setTextViewText(R.id.battery_health_text, signal.batteryHealthText)
+                views.setOnClickPendingIntent(
+                    R.id.widget_root,
+                    dataUsagePendingIntent(context, appWidgetId),
+                )
+            }
         }
         return views
     }
@@ -180,6 +215,39 @@ abstract class LiveWidgetProviderBase : AppWidgetProvider() {
         return PendingIntent.getActivity(
             context,
             appWidgetId * 10 + 2,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+    }
+
+    private fun sunMoonPendingIntent(context: Context, appWidgetId: Int): PendingIntent {
+        val candidates = listOf(
+            Intent(Settings.ACTION_DATE_SETTINGS),
+            Intent(Settings.ACTION_SETTINGS),
+        )
+        val intent = candidates.firstOrNull { it.resolveActivity(context.packageManager) != null }
+            ?: candidates.last()
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return PendingIntent.getActivity(
+            context,
+            appWidgetId * 10 + 4,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+    }
+
+    private fun dataUsagePendingIntent(context: Context, appWidgetId: Int): PendingIntent {
+        val candidates = listOf(
+            Intent(Settings.ACTION_DATA_USAGE_SETTINGS),
+            Intent(Settings.ACTION_WIRELESS_SETTINGS),
+            Intent(Settings.ACTION_SETTINGS),
+        )
+        val intent = candidates.firstOrNull { it.resolveActivity(context.packageManager) != null }
+            ?: candidates.last()
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        return PendingIntent.getActivity(
+            context,
+            appWidgetId * 10 + 5,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )

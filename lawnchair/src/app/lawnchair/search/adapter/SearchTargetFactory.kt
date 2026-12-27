@@ -20,6 +20,7 @@ import androidx.core.net.toUri
 import androidx.core.os.bundleOf
 import androidx.exifinterface.media.ExifInterface
 import app.lawnchair.allapps.views.SearchResultView
+import app.lawnchair.features.ActionSearchProvider
 import app.lawnchair.search.algorithms.data.Calculation
 import app.lawnchair.search.algorithms.data.ContactInfo
 import app.lawnchair.search.algorithms.data.FileInfo
@@ -260,6 +261,107 @@ class SearchTargetFactory(
 
         // Assuming START_PAGE is a generic package key for this type
         return createSearchLinksTarget(id, action, START_PAGE, extras)
+    }
+
+    /** Action Search (#8): dial a contact. */
+    fun createCallActionTarget(name: String, number: String): SearchTargetCompat {
+        val id = "action_call:$number"
+        val bitmap = createSmallSearchResultBitmap(context, R.drawable.ic_call)
+        val action = SearchActionCompat.Builder(id, name)
+            .setIcon(Icon.createWithAdaptiveBitmap(bitmap))
+            .setSubtitle(context.getString(R.string.search_action_call, number))
+            .setIntent(Intent(Intent.ACTION_DIAL, ActionSearchProvider.dialUri(number)))
+            .build()
+        return createSearchTarget(
+            id,
+            action,
+            LayoutType.HORIZONTAL_MEDIUM_TEXT,
+            SearchTargetCompat.RESULT_TYPE_SUGGESTIONS,
+            ACTION,
+        )
+    }
+
+    /** Action Search (#8): message a contact. */
+    fun createMessageActionTarget(name: String, number: String): SearchTargetCompat {
+        val id = "action_message:$number"
+        val bitmap = createSmallSearchResultBitmap(context, R.drawable.ic_message)
+        val action = SearchActionCompat.Builder(id, name)
+            .setIcon(Icon.createWithAdaptiveBitmap(bitmap))
+            .setSubtitle(context.getString(R.string.search_action_message, number))
+            .setIntent(Intent(Intent.ACTION_SENDTO, ActionSearchProvider.smsUri(number)))
+            .build()
+        return createSearchTarget(
+            id,
+            action,
+            LayoutType.HORIZONTAL_MEDIUM_TEXT,
+            SearchTargetCompat.RESULT_TYPE_SUGGESTIONS,
+            ACTION,
+        )
+    }
+
+    /** Action Search (#8) / Clipboard (#21): copy text on tap. */
+    fun createCopyActionTarget(title: String, text: String, subtitle: String?): SearchTargetCompat {
+        val id = "action_copy:${text.hashCode()}"
+        val bitmap = createSmallSearchResultBitmap(context, R.drawable.ic_copy)
+        val action = SearchActionCompat.Builder(id, title)
+            .setIcon(Icon.createWithAdaptiveBitmap(bitmap))
+            .setSubtitle(subtitle ?: text)
+            .setIntent(Intent())
+            .build()
+        return createSearchTarget(
+            id,
+            action,
+            LayoutType.HORIZONTAL_MEDIUM_TEXT,
+            SearchTargetCompat.RESULT_TYPE_SUGGESTIONS,
+            "action",
+            bundleOf("copy_text" to text),
+        )
+    }
+
+    /** Action Search (#8): set an alarm from typed text. */
+    fun createAlarmActionTarget(hour: Int, minute: Int, label: String): SearchTargetCompat {
+        val id = "action_alarm:$hour:$minute"
+        val intent = if (hour < 0) {
+            Intent(android.provider.AlarmClock.ACTION_SHOW_ALARMS)
+        } else {
+            Intent(android.provider.AlarmClock.ACTION_SET_ALARM).apply {
+                putExtra(android.provider.AlarmClock.EXTRA_HOUR, hour)
+                putExtra(android.provider.AlarmClock.EXTRA_MINUTES, minute)
+                putExtra(android.provider.AlarmClock.EXTRA_SKIP_UI, true)
+                putExtra(android.provider.AlarmClock.EXTRA_MESSAGE, label)
+            }
+        }
+        val bitmap = createSmallSearchResultBitmap(context, R.drawable.ic_alarm)
+        val action = SearchActionCompat.Builder(id, label)
+            .setIcon(Icon.createWithAdaptiveBitmap(bitmap))
+            .setSubtitle(context.getString(R.string.search_action_set_alarm, label))
+            .setIntent(intent)
+            .build()
+        return createSearchTarget(
+            id,
+            action,
+            LayoutType.HORIZONTAL_MEDIUM_TEXT,
+            SearchTargetCompat.RESULT_TYPE_SUGGESTIONS,
+            ACTION,
+        )
+    }
+
+    /** Action Search (#8): curated settings deep link. */
+    fun createSettingDeepLinkTarget(title: String, actionString: String): SearchTargetCompat {
+        val id = "action_setting:$actionString"
+        val bitmap = createSmallSearchResultBitmap(context, R.drawable.ic_settings)
+        val action = SearchActionCompat.Builder(id, title)
+            .setIcon(Icon.createWithAdaptiveBitmap(bitmap))
+            .setSubtitle(context.getString(R.string.search_action_open_settings, title))
+            .setIntent(Intent(actionString))
+            .build()
+        return createSearchTarget(
+            id,
+            action,
+            LayoutType.HORIZONTAL_MEDIUM_TEXT,
+            SearchTargetCompat.RESULT_TYPE_SUGGESTIONS,
+            ACTION,
+        )
     }
 
     fun createContactsTarget(info: ContactInfo): SearchTargetCompat {
@@ -560,6 +662,7 @@ const val ERROR = "error"
 const val SETTINGS = "setting"
 const val SHORTCUT = "shortcut"
 const val HISTORY = "recent_keyword"
+const val ACTION = "action"
 const val CALCULATOR = "calculator"
 const val EMPTY_STATE = "empty_state"
 const val SEARCH_SETTINGS = "search_settings"

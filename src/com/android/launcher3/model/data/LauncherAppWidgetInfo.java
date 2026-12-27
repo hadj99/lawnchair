@@ -46,6 +46,12 @@ public class LauncherAppWidgetInfo extends ItemInfo {
 
     public static final int OPTION_SEARCH_WIDGET = 1;
 
+    /**
+     * Lawnchair: this widget hosts a swipeable stack of widgets in one cell.
+     * Secondary providers are stored in prefs by {@code WidgetStacksManager}.
+     */
+    public static final int OPTION_WIDGET_STACK = 2;
+
 
     public static final int RESTORE_COMPLETED = 0;
 

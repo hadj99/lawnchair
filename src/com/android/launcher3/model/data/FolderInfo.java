@@ -65,6 +65,18 @@ public class FolderInfo extends CollectionInfo {
     public static final int FLAG_COVER_MODE = 0x00000010;
 
     /**
+     * Lawnchair: folder contents are protected behind the device credential
+     * (screen lock / biometric). See {@code app.lawnchair.features.FolderLock}.
+     */
+    public static final int FLAG_LOCKED = 0x00000020;
+
+    /**
+     * Lawnchair: folder continuously rotates its contents toward the user's
+     * current contextual top apps. See {@code app.lawnchair.features.LivingFoldersManager}.
+     */
+    public static final int FLAG_LIVING = 0x00000040;
+
+    /**
      * Different states of folder label.
      */
     public enum LabelState {

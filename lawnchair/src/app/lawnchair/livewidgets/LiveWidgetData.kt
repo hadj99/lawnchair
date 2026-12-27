@@ -128,6 +128,9 @@ data class WeatherInfo(
     val lowC: Double?,
     val latitude: Double,
     val longitude: Double,
+    /** Epoch seconds; 0 when the forecast did not include them. */
+    val sunriseEpochSec: Long = 0,
+    val sunsetEpochSec: Long = 0,
 ) {
     fun displayTemp(fahrenheit: Boolean): String {
         val value = tempC ?: return "--°"
@@ -192,7 +195,9 @@ fun loadWeather(context: Context, forceRefresh: Boolean = false): WeatherInfo {
     val fetched = runCatching { fetchWeather(context, latitude, longitude, city) }.getOrNull()
     return when {
         fetched != null -> fetched.also { saveWeather(context, it) }
+
         cached != null -> cached
+
         else -> WeatherInfo(
             tempC = null,
             conditionCode = -1,
@@ -210,7 +215,7 @@ private fun fetchWeather(context: Context, latitude: Double, longitude: Double, 
         "https://api.open-meteo.com/v1/forecast" +
             "?latitude=$latitude&longitude=$longitude" +
             "&current=temperature_2m,weather_code" +
-            "&daily=temperature_2m_max,temperature_2m_min&timezone=auto",
+            "&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto",
     )
     val connection = (url.openConnection() as HttpURLConnection).apply {
         connectTimeout = 8_000
@@ -230,6 +235,23 @@ private fun fetchWeather(context: Context, latitude: Double, longitude: Double, 
         ?.optDouble(0)
         ?.takeIf { !it.isNaN() }
 
+    fun dailyLong(key: String): Long = daily
+        ?.optJSONArray(key)
+        ?.takeIf { it.length() > 0 }
+        ?.optString(0)
+        ?.let { value ->
+            // Open-Meteo returns ISO local times ("2026-09-01T06:12"); the
+            // epoch-seconds form is only used with an explicit forecast_days
+            // epoch API, so parse the local wall time in the response zone.
+            runCatching {
+                val format = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.US)
+                format.timeZone = java.util.TimeZone.getTimeZone(
+                    json.optString("timezone", java.util.TimeZone.getDefault().id),
+                )
+                (format.parse(value)?.time ?: 0L) / 1000L
+            }.getOrDefault(0L)
+        } ?: 0L
+
     return WeatherInfo(
         tempC = current.optDouble("temperature_2m").takeIf { !it.isNaN() },
         conditionCode = current.optInt("weather_code", -1),
@@ -238,6 +260,8 @@ private fun fetchWeather(context: Context, latitude: Double, longitude: Double, 
         lowC = dailyDouble("temperature_2m_min"),
         latitude = latitude,
         longitude = longitude,
+        sunriseEpochSec = dailyLong("sunrise"),
+        sunsetEpochSec = dailyLong("sunset"),
     )
 }
 
@@ -298,6 +322,8 @@ private fun readCachedWeather(context: Context): WeatherInfo? {
         lowC = if (pref.contains("weather_low")) pref.getFloat("weather_low", Float.NaN).toDouble() else null,
         latitude = pref.getFloat("weather_lat", FALLBACK_LATITUDE.toFloat()).toDouble(),
         longitude = pref.getFloat("weather_lon", FALLBACK_LONGITUDE.toFloat()).toDouble(),
+        sunriseEpochSec = pref.getLong("weather_sunrise", 0L),
+        sunsetEpochSec = pref.getLong("weather_sunset", 0L),
     ).let { weather ->
         // Guard against NaN sentinel values leaking into the UI.
         weather.copy(
@@ -316,6 +342,8 @@ private fun saveWeather(context: Context, weather: WeatherInfo) {
         .putFloat("weather_lat", weather.latitude.toFloat())
         .putFloat("weather_lon", weather.longitude.toFloat())
         .putLong("weather_ts", System.currentTimeMillis())
+        .putLong("weather_sunrise", weather.sunriseEpochSec)
+        .putLong("weather_sunset", weather.sunsetEpochSec)
     weather.tempC?.let { editor.putFloat("weather_temp", it.toFloat()) }
     weather.highC?.let { editor.putFloat("weather_high", it.toFloat()) }
     weather.lowC?.let { editor.putFloat("weather_low", it.toFloat()) }

@@ -215,6 +215,16 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
     private DotRenderer mDotRenderer;
     @ViewDebug.ExportedProperty(category = "launcher", deepExport = true)
     protected DotRenderer.DrawParams mDotParams;
+
+    /**
+     * Lawnchair (#20): today-usage badge text (e.g. "42m") drawn over the icon,
+     * or null when usage badges are off / no usage recorded.
+     */
+    private String mUsageBadgeText;
+    private final Paint mUsageBadgeBackgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mUsageBadgeTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF mUsageBadgeRect = new RectF();
+    private final Rect mUsageBadgeIconBounds = new Rect();
     private Animator mDotScaleAnim;
     private boolean mForceHideDot;
 
@@ -508,6 +518,97 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
         mGestureListener = shouldSupportIconSwipeGestures()
                 ? new IconGestureListener(this, pref2, itemInfo.getComponentKey())
                 : null;
+        // Lawnchair (#13 Focus Mode / #20 Usage Badges)
+        applyUsageState(itemInfo);
+    }
+
+    /**
+     * Lawnchair (#13/#20): recomputes this icon's focus-mode dimming and usage
+     * badge from the cached usage stats. Runs at bind time; the underlying
+     * UsageCore maps are cached for a minute so this stays cheap.
+     */
+    private void applyUsageState(ItemInfoWithIcon itemInfo) {
+        mUsageBadgeText = null;
+        setAlpha(1f);
+        applyIconGrayscale(false);
+        String pkg = itemInfo.getTargetPackage();
+        if (pkg == null) {
+            return;
+        }
+        android.content.Context ctx = getContext();
+        boolean overBudget =
+                app.lawnchair.features.FocusModeManager.INSTANCE.isOverBudget(ctx, pkg);
+        if (overBudget) {
+            boolean hideStrongly =
+                    app.lawnchair.features.FocusModeManager.INSTANCE.hideStrongly(ctx);
+            setAlpha(hideStrongly ? 0.25f : 0.55f);
+            applyIconGrayscale(true);
+        }
+        boolean badgesEnabled =
+                PreferenceCacheExtensionsKt.firstCached(pref2.getUsageBadgesEnabled());
+        if (badgesEnabled) {
+            long minutes = app.lawnchair.features.UsageCore.INSTANCE.minutesToday(ctx, pkg);
+            if (minutes > 0) {
+                mUsageBadgeText =
+                        app.lawnchair.features.UsageCore.INSTANCE.formatMinutes(minutes);
+            }
+        }
+    }
+
+    /** Lawnchair (#13): desaturates the compound icon drawable in Focus Mode. */
+    private void applyIconGrayscale(boolean enable) {
+        Drawable[] drawables = getCompoundDrawables();
+        Drawable icon = drawables != null && drawables.length > 1 ? drawables[1] : null;
+        if (icon == null) {
+            Drawable[] relative = getCompoundDrawablesRelative();
+            if (relative != null && relative.length > 1) {
+                icon = relative[1];
+            }
+        }
+        if (icon == null) {
+            return;
+        }
+        if (enable) {
+            android.graphics.ColorMatrix cm = new android.graphics.ColorMatrix();
+            cm.setSaturation(0f);
+            icon.setColorFilter(new android.graphics.ColorMatrixColorFilter(cm));
+        } else {
+            icon.setColorFilter(null);
+        }
+    }
+
+    /** Lawnchair (#20): draws the today-usage pill at the bottom of the icon. */
+    private void drawUsageBadgeIfNecessary(Canvas canvas) {
+        if (mUsageBadgeText == null) {
+            return;
+        }
+        Rect iconBounds = mUsageBadgeIconBounds;
+        getIconBounds(iconBounds);
+        if (iconBounds.isEmpty()) {
+            return;
+        }
+        float textSize = 10f * getResources().getDisplayMetrics().scaledDensity;
+        mUsageBadgeTextPaint.setTextSize(textSize);
+        mUsageBadgeTextPaint.setColor(Color.WHITE);
+        mUsageBadgeTextPaint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        mUsageBadgeBackgroundPaint.setColor(0xBE000000);
+        float textWidth = mUsageBadgeTextPaint.measureText(mUsageBadgeText);
+        float padX = textSize * 0.7f;
+        float padY = textSize * 0.35f;
+        float pillWidth = textWidth + padX * 2;
+        float pillHeight = textSize + padY * 2;
+        float cx = iconBounds.centerX();
+        float top = iconBounds.bottom - pillHeight * 0.4f;
+        mUsageBadgeRect.set(cx - pillWidth / 2, top, cx + pillWidth / 2, top + pillHeight);
+        final int scrollX = getScrollX();
+        final int scrollY = getScrollY();
+        canvas.translate(scrollX, scrollY);
+        canvas.drawRoundRect(mUsageBadgeRect, pillHeight / 2, pillHeight / 2,
+                mUsageBadgeBackgroundPaint);
+        float textY = mUsageBadgeRect.centerY()
+                - (mUsageBadgeTextPaint.descent() + mUsageBadgeTextPaint.ascent()) / 2;
+        canvas.drawText(mUsageBadgeText, cx - textWidth / 2, textY, mUsageBadgeTextPaint);
+        canvas.translate(-scrollX, -scrollY);
     }
 
     @VisibleForTesting
@@ -927,6 +1028,8 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
     public void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         drawDotIfNecessary(canvas);
+        // Lawnchair (#20): today-usage badge under the icon.
+        drawUsageBadgeIfNecessary(canvas);
         drawRunningAppIndicatorIfNecessary(canvas);
     }
 

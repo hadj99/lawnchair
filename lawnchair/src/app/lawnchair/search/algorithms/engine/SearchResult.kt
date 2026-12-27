@@ -36,5 +36,20 @@ sealed interface SearchResult {
             @StringRes val subtitleRes: Int,
         ) : Action
         data object SearchSettings : Action
+
+        /** Action Search (#8): dial a contact without opening the dialer app itself. */
+        data class CallContact(val name: String, val number: String) : Action
+
+        /** Action Search (#8): message a contact directly. */
+        data class MessageContact(val name: String, val number: String) : Action
+
+        /** Action Search (#8): copies [text] when tapped (calc/conversion/clipboard). */
+        data class CopyText(val title: String, val text: String, val subtitle: String? = null) : Action
+
+        /** Action Search (#8): alarm typed in the search box; hour -1 opens the alarm list. */
+        data class SetAlarm(val hour: Int, val minute: Int, val label: String) : Action
+
+        /** Action Search (#8): curated settings deep link. */
+        data class OpenSetting(val title: String, val action: String) : Action
     }
 }

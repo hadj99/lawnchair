@@ -87,3 +87,15 @@ class SlateWeatherWidgetProvider : LiveWidgetProviderBase() {
     override val layoutRes = R.layout.widget_slate_weather
     override val kind = Kind.WEATHER
 }
+
+/** Sun & Moon card: offline sunrise/sunset and moon phase for this location. */
+class SunMoonWidgetProvider : LiveWidgetProviderBase() {
+    override val layoutRes = R.layout.widget_sun_moon
+    override val kind = Kind.SUNMOON
+}
+
+/** Data & Signal card: mobile data, Wi-Fi quality and battery health, all on-device. */
+class DataSignalWidgetProvider : LiveWidgetProviderBase() {
+    override val layoutRes = R.layout.widget_data_signal
+    override val kind = Kind.DATA_SIGNAL
+}
