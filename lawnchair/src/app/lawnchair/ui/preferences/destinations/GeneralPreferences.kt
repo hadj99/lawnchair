@@ -35,6 +35,7 @@ import app.lawnchair.ui.preferences.LocalPreferenceInteractor
 import app.lawnchair.ui.preferences.components.FontPreference
 import app.lawnchair.ui.preferences.components.NavigationActionPreference
 import app.lawnchair.ui.preferences.components.NotificationDotsPreference
+import app.lawnchair.ui.preferences.components.PictureThemePreference
 import app.lawnchair.ui.preferences.components.ThemePreference
 import app.lawnchair.ui.preferences.components.colorpreference.ColorContrastWarning
 import app.lawnchair.ui.preferences.components.colorpreference.ColorPreference
@@ -170,6 +171,19 @@ fun GeneralPreferences(modifier: Modifier = Modifier) {
             ExpandAndShrink(visible = showColorStyle) {
                 ColorStylePreference(prefs2.colorStyle.getAdapter())
             }
+        }
+
+        PreferenceGroup(heading = stringResource(id = R.string.picture_themes_group)) {
+            PictureThemePreference(adapter = prefs2.pictureTheme.getAdapter())
+            SwitchPreference(
+                adapter = prefs2.androidStyleTweaks.getAdapter(),
+                label = stringResource(id = R.string.android_style_tweaks_label),
+                description = stringResource(id = R.string.android_style_tweaks_description),
+            )
+            SwitchPreference(
+                adapter = prefs2.weatherUnitFahrenheit.getAdapter(),
+                label = stringResource(id = R.string.weather_unit_fahrenheit_label),
+            )
         }
 
         val notificationEnabled by remember { notificationDotsEnabled(context) }.collectAsStateWithLifecycle(initialValue = false)

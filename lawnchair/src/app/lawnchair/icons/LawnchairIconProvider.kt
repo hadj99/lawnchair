@@ -18,6 +18,7 @@ import android.content.pm.ComponentInfo
 import android.content.pm.LauncherApps
 import android.content.pm.PackageItemInfo
 import android.content.res.Resources
+import android.graphics.PorterDuff
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.os.Handler
@@ -27,6 +28,7 @@ import android.util.ArrayMap
 import android.util.Log
 import androidx.core.content.getSystemService
 import app.lawnchair.data.iconoverride.IconOverrideRepository
+import app.lawnchair.features.IconMixerManager
 import app.lawnchair.icons.iconpack.IconPack
 import app.lawnchair.icons.iconpack.IconPackProvider
 import app.lawnchair.icons.picker.IconEntry
@@ -100,6 +102,22 @@ class LawnchairIconProvider @Inject constructor(
             return overrideItem.toIconEntry()
         }
 
+        // Lawnchair (#10 Icon Pack Mixer): per-app pack assignment, then the
+        // mixer default pack, layered between overrides and the global pack.
+        if (IconMixerManager.isEnabled(context)) {
+            val mixerPackName = IconMixerManager.packFor(context, componentKey)
+                ?: IconMixerManager.defaultPack(context).takeIf { it.isNotBlank() }
+            if (mixerPackName != null) {
+                val mixerPack = iconPackProvider.getIconPack(mixerPackName)
+                    ?.apply { loadBlocking() }
+                val mixerEntry = mixerPack?.getCalendar(componentName)
+                    ?: mixerPack?.getIcon(componentName)
+                if (mixerEntry != null) {
+                    return mixerEntry
+                }
+            }
+        }
+
         val iconPack = iconPack ?: return null
         // then look for dynamic calendar
         val calendarEntry = iconPack.getCalendar(componentName)
@@ -156,6 +174,13 @@ class LawnchairIconProvider @Inject constructor(
         }
 
         val iconPackIcon = iconPackEntry?.let { iconPackProvider.getDrawable(it, iconDpi, user) }
+        // Lawnchair (#10): optional recolor tint for pack/override icons.
+        if (iconPackIcon != null && iconEntry != null && IconMixerManager.tintEnabled(context)) {
+            val tint = IconMixerManager.tintColor(context)
+            if (tint != 0) {
+                iconPackIcon.mutate().setColorFilter(tint, PorterDuff.Mode.SRC_ATOP)
+            }
+        }
         val systemIcon = super.getIcon(info, appInfo, iconDpi)
         val baseIcon = iconPackIcon ?: systemIcon
 

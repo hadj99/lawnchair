@@ -57,6 +57,16 @@
             android:id="@+id/hotseat"
             layout="@layout/hotseat" />
 
+        <!-- Predicted Apps Row (#5): contextual predictions above the dock.
+             Bound from CONTAINER_HOTSEAT_PREDICTION; bottom margin is set in
+             code from DeviceProfile.hotseatBarSizePx. -->
+        <app.lawnchair.features.PredictedAppsRowView
+            android:id="@+id/predicted_apps_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:visibility="gone" />
+
         <!-- Keep these behind the workspace so that they are not visible when
          we go into AllApps -->
         <com.android.launcher3.pageindicators.PageIndicatorDots

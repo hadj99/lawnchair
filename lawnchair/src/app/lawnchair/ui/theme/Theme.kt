@@ -37,10 +37,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
+import app.lawnchair.features.SunMoonTheme
 import app.lawnchair.preferences.observeAsState
 import app.lawnchair.preferences.preferenceManager
 import app.lawnchair.preferences2.asState
 import app.lawnchair.preferences2.preferenceManager2
+import app.lawnchair.theme.PictureTheme
 import app.lawnchair.theme.ThemeProvider
 import app.lawnchair.theme.toComposeColorScheme
 import app.lawnchair.ui.preferences.components.ThemeChoice
@@ -53,11 +55,12 @@ fun LawnchairTheme(
     content: @Composable () -> Unit,
 ) {
     val colorScheme = getColorScheme(darkTheme = darkTheme)
+    val androidStyleTweaks by preferenceManager2().androidStyleTweaks.asState()
     MaterialExpressiveTheme(
         colorScheme = colorScheme,
         typography = Typography,
         content = content,
-        shapes = Shapes,
+        shapes = if (androidStyleTweaks) ShapesAndroid16 else Shapes,
         motionScheme = MotionScheme.expressive(),
     )
 }
@@ -96,12 +99,32 @@ fun getColorScheme(darkTheme: Boolean): ColorScheme {
     val preferenceManager2 = preferenceManager2()
     val accentColor by preferenceManager2.accentColor.asState()
     val colorStyle by preferenceManager2.colorStyle.asState()
-
-    val colorScheme = remember(accentColor, colorStyle.style) {
-        ThemeProvider.INSTANCE.get(context).colorScheme
+    val pictureTheme by preferenceManager2.pictureTheme.asState()
+    val sunMoonEnabled by preferenceManager2.sunMoonAutoThemeEnabled.asState()
+    val sunMoonDayTheme by preferenceManager2.sunMoonDayTheme.asState()
+    val sunMoonNightTheme by preferenceManager2.sunMoonNightTheme.asState()
+    // Sun & Moon (#7): resolve the day/night picture theme against the sun.
+    val effectivePictureTheme = remember(
+        pictureTheme,
+        sunMoonEnabled,
+        sunMoonDayTheme,
+        sunMoonNightTheme,
+    ) {
+        SunMoonTheme.resolve(context, pictureTheme, sunMoonEnabled, sunMoonDayTheme, sunMoonNightTheme)
     }
 
-    return colorScheme.toComposeColorScheme(isDark = darkTheme)
+    val colorScheme = remember(accentColor, colorStyle.style, effectivePictureTheme) {
+        ThemeProvider.INSTANCE.get(context).colorScheme
+    }
+    val monetColorScheme = colorScheme.toComposeColorScheme(isDark = darkTheme)
+
+    // A selected picture theme replaces the whole scheme with its own palette;
+    // the three picture themes are never blended with each other or with Monet.
+    return if (effectivePictureTheme != PictureTheme.NONE) {
+        effectivePictureTheme.composeColorScheme(darkTheme = darkTheme)
+    } else {
+        monetColorScheme
+    }
 }
 
 private fun getPreviewColorScheme(darkTheme: Boolean) = if (darkTheme) {
@@ -115,6 +138,26 @@ val isSelectedThemeDark: Boolean
         if (LocalInspectionMode.current) return isAutoThemeDark
 
         val themeChoice by preferenceManager().launcherTheme.observeAsState()
+        val pictureTheme by preferenceManager2().pictureTheme.asState()
+        val sunMoonEnabled by preferenceManager2().sunMoonAutoThemeEnabled.asState()
+        val sunMoonDayTheme by preferenceManager2().sunMoonDayTheme.asState()
+        val sunMoonNightTheme by preferenceManager2().sunMoonNightTheme.asState()
+        val context = LocalContext.current
+        val effectivePictureTheme = remember(
+            pictureTheme,
+            sunMoonEnabled,
+            sunMoonDayTheme,
+            sunMoonNightTheme,
+        ) {
+            SunMoonTheme.resolve(
+                context,
+                pictureTheme,
+                sunMoonEnabled,
+                sunMoonDayTheme,
+                sunMoonNightTheme,
+            )
+        }
+        if (effectivePictureTheme.forceDark) return true
         return when (themeChoice) {
             ThemeChoice.LIGHT -> false
             ThemeChoice.DARK -> true

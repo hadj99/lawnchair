@@ -7,6 +7,7 @@ import android.graphics.drawable.Icon
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.createBitmap
+import app.lawnchair.gestures.handlers.CycleProfileGestureHandler
 import app.lawnchair.gestures.handlers.GestureHandler
 import app.lawnchair.gestures.handlers.NoOpGestureHandler
 import app.lawnchair.gestures.handlers.OpenAppDrawerGestureHandler
@@ -14,11 +15,15 @@ import app.lawnchair.gestures.handlers.OpenAppGestureHandler
 import app.lawnchair.gestures.handlers.OpenAppSearchGestureHandler
 import app.lawnchair.gestures.handlers.OpenAppTarget
 import app.lawnchair.gestures.handlers.OpenAssistantHandler
+import app.lawnchair.gestures.handlers.OpenClipboardSearchHandler
 import app.lawnchair.gestures.handlers.OpenNotificationsHandler
 import app.lawnchair.gestures.handlers.OpenQuickSettingsHandler
 import app.lawnchair.gestures.handlers.OpenSearchGestureHandler
 import app.lawnchair.gestures.handlers.RecentsGestureHandler
 import app.lawnchair.gestures.handlers.SleepGestureHandler
+import app.lawnchair.gestures.handlers.ToggleFocusGestureHandler
+import app.lawnchair.gestures.handlers.ToggleOneHandedGestureHandler
+import app.lawnchair.gestures.handlers.ToggleTorchGestureHandler
 import app.lawnchair.theme.color.tokens.ColorTokens
 import app.lawnchair.util.kotlinxJson
 import com.android.launcher3.AppFilter
@@ -127,6 +132,36 @@ sealed class GestureHandlerConfig {
     data object OpenAssistant :
         Simple(R.string.gesture_handler_open_assistant, ::OpenAssistantHandler) {
         override val iconRes = R.drawable.ic_mic_flat
+    }
+
+    @Serializable
+    @SerialName("toggleTorch")
+    data object ToggleTorch : Simple(R.string.gesture_handler_toggle_torch, ::ToggleTorchGestureHandler) {
+        override val iconRes = R.drawable.ic_flashlight_off
+    }
+
+    @Serializable
+    @SerialName("cycleProfile")
+    data object CycleProfile : Simple(R.string.gesture_handler_cycle_profile, ::CycleProfileGestureHandler) {
+        override val iconRes = R.drawable.ic_launcher_home
+    }
+
+    @Serializable
+    @SerialName("toggleOneHanded")
+    data object ToggleOneHanded : Simple(R.string.gesture_handler_toggle_one_handed, ::ToggleOneHandedGestureHandler) {
+        override val iconRes = R.drawable.ic_phone
+    }
+
+    @Serializable
+    @SerialName("toggleFocus")
+    data object ToggleFocus : Simple(R.string.gesture_handler_toggle_focus, ::ToggleFocusGestureHandler) {
+        override val iconRes = R.drawable.ic_launcher_home
+    }
+
+    @Serializable
+    @SerialName("openClipboardSearch")
+    data object OpenClipboardSearch : Simple(R.string.gesture_handler_open_clipboard_search, ::OpenClipboardSearchHandler) {
+        override val iconRes = R.drawable.ic_copy
     }
 
     @Serializable

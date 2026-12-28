@@ -31,6 +31,11 @@ sealed class GestureHandlerOption(
     data object OpenAppSearch : Simple(GestureHandlerConfig.OpenAppSearch)
     data object OpenSearch : Simple(GestureHandlerConfig.OpenSearch)
     data object OpenAssistant : Simple(GestureHandlerConfig.OpenAssistant)
+    data object ToggleTorch : Simple(GestureHandlerConfig.ToggleTorch)
+    data object CycleProfile : Simple(GestureHandlerConfig.CycleProfile)
+    data object ToggleOneHanded : Simple(GestureHandlerConfig.ToggleOneHanded)
+    data object ToggleFocus : Simple(GestureHandlerConfig.ToggleFocus)
+    data object OpenClipboardSearch : Simple(GestureHandlerConfig.OpenClipboardSearch)
 
     data object OpenApp : GestureHandlerOption(
         R.string.gesture_handler_open_app_option,

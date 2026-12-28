@@ -251,3 +251,49 @@ data object SearchSettingsSectionBuilder : SectionBuilder {
         return targets
     }
 }
+
+data object QuickActionsSectionBuilder : SectionBuilder {
+    override fun build(
+        context: Context,
+        factory: SearchTargetFactory,
+        results: List<SearchResult>,
+    ): List<SearchTargetCompat> {
+        val actions = results.filterIsInstance<SearchResult.Action>().filter {
+            it is SearchResult.Action.CallContact ||
+                it is SearchResult.Action.MessageContact ||
+                it is SearchResult.Action.CopyText ||
+                it is SearchResult.Action.SetAlarm ||
+                it is SearchResult.Action.OpenSetting
+        }
+        if (actions.isEmpty()) return emptyList()
+
+        val targets = mutableListOf<SearchTargetCompat>()
+        targets.add(factory.createHeaderTarget(context.getString(R.string.search_actions_header)))
+        actions.forEach { action ->
+            val target = when (action) {
+                is SearchResult.Action.CallContact ->
+                    factory.createCallActionTarget(action.name, action.number)
+
+                is SearchResult.Action.MessageContact ->
+                    factory.createMessageActionTarget(action.name, action.number)
+
+                is SearchResult.Action.CopyText ->
+                    factory.createCopyActionTarget(action.title, action.text, action.subtitle)
+
+                is SearchResult.Action.SetAlarm ->
+                    factory.createAlarmActionTarget(action.hour, action.minute, action.label)
+
+                is SearchResult.Action.OpenSetting ->
+                    factory.createSettingDeepLinkTarget(action.title, action.action)
+
+                else -> null
+            }
+            target?.let { targets.add(it) }
+        }
+        if (targets.size > 1) {
+            targets.add(factory.createHeaderTarget(SPACE))
+            return targets
+        }
+        return emptyList()
+    }
+}

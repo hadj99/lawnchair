@@ -7,6 +7,8 @@ import android.graphics.drawable.Icon
 import android.os.BatteryManager
 import android.util.Log
 import androidx.core.content.getSystemService
+import app.lawnchair.preferences2.PreferenceManager2
+import app.lawnchair.preferences2.firstCached
 import app.lawnchair.smartspace.model.SmartspaceAction
 import app.lawnchair.smartspace.model.SmartspaceScores
 import app.lawnchair.smartspace.model.SmartspaceTarget
@@ -21,8 +23,8 @@ import kotlinx.coroutines.flow.map
 class BatteryStatusProvider(context: Context) :
     SmartspaceDataSource(
         context,
-        R.string.smartspace_battery_status,
-        { smartspaceBatteryStatus },
+        R.string.smartspace_native_battery,
+        { smartspaceNativeBattery },
     ) {
     /** Feature Flag:
      *
@@ -46,22 +48,30 @@ class BatteryStatusProvider(context: Context) :
             listOfNotNull(getSmartspaceTarget(charging, full, level, wattage))
         }
 
+    private val prefs2: PreferenceManager2
+        get() = PreferenceManager2.getInstance(context)
+
     private fun getSmartspaceTarget(charging: Boolean, full: Boolean, level: Int, wattage: Float): SmartspaceTarget? {
+        val threshold = prefs2.smartspaceBatteryThresholdPercent.firstCached()
+        val chargingOnly = prefs2.smartspaceBatteryChargingOnly.firstCached()
+        if (full || level == 100) return null
+        if (chargingOnly && !charging) return null
         val title = when {
-            full || level == 100 -> return null
             showBatteryChargingSpeedsFlag && charging && (wattage >= ChargingPower.FAST) -> context.getString(R.string.smartspace_battery_fast_charging)
             showBatteryChargingSpeedsFlag && charging && (wattage > 0f && wattage <= ChargingPower.SLOW) -> context.getString(R.string.smartspace_battery_slow_charging)
             charging -> context.getString(R.string.smartspace_battery_charging)
-            level <= 15 -> context.getString(R.string.smartspace_battery_low)
+            level <= threshold -> context.getString(R.string.smartspace_battery_low)
             else -> return null
         }
-        val score = if (level <= 15) {
-            SmartspaceScores.SCORE_LOW_BATTERY
-        } else {
-            SmartspaceScores.SCORE_BATTERY
-        }
+        val score = (
+            if (level <= threshold) {
+                SmartspaceScores.SCORE_LOW_BATTERY
+            } else {
+                SmartspaceScores.SCORE_BATTERY
+            }
+            ) + prefs2.smartspaceBatteryPriority.firstCached()
         val chargingTimeRemaining = computeChargeTimeRemaining()
-        val subtitle = if (charging && chargingTimeRemaining > 0) {
+        val subtitle = if (charging && prefs2.smartspaceBatteryShowEta.firstCached() && chargingTimeRemaining > 0) {
             val chargingTime = formatShortElapsedTimeRoundingUpToMinutes(context, chargingTimeRemaining)
             context.getString(
                 R.string.battery_charging_percentage_charging_time,

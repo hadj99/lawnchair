@@ -3,6 +3,7 @@ package app.lawnchair.data.iconoverride
 import android.content.Context
 import android.os.UserHandle
 import app.lawnchair.data.AppDatabase
+import app.lawnchair.features.IconMixerManager
 import app.lawnchair.icons.picker.IconPickerItem
 import com.android.launcher3.LauncherAppState
 import com.android.launcher3.dagger.ApplicationContext
@@ -52,6 +53,11 @@ class IconOverrideRepository @Inject constructor(
     }
 
     suspend fun setOverride(target: ComponentKey, item: IconPickerItem) {
+        // Lawnchair (#10 Icon Pack Mixer): remember which pack the user picked
+        // per app so the mixer can resolve the same pack in future sessions.
+        runCatching {
+            IconMixerManager.setAssignment(context, target, item.packPackageName)
+        }
         dao.insert(IconOverride(target, item))
         // Keep the in-memory map in sync before any icon reload. The Room Flow update is
         // async and can race with onAppIconChanged / forceReload, leaving stale icons cached.
@@ -60,6 +66,7 @@ class IconOverrideRepository @Inject constructor(
     }
 
     suspend fun deleteOverride(target: ComponentKey) {
+        runCatching { IconMixerManager.clearAssignment(context, target) }
         dao.delete(target)
         _overridesMap = _overridesMap - target
         updatePackageQueue.offer(target)

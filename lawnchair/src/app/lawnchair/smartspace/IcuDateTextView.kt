@@ -16,6 +16,7 @@ import app.lawnchair.util.repeatOnAttached
 import app.lawnchair.util.subscribeBlocking
 import com.android.launcher3.R
 import java.util.Locale
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -92,6 +93,8 @@ class IcuDateTextView @JvmOverloads constructor(
         return formatter
     }
 
+    private fun withSeconds(format: String): String = if (dateTimeOptions.showSeconds && !format.contains("ss")) "$format:ss" else format
+
     private fun createLunarFormatter(): FormatterFunction {
         var format: String
         if (dateTimeOptions.showTime) {
@@ -108,6 +111,7 @@ class IcuDateTextView @JvmOverloads constructor(
             format = context.getString(R.string.smartspace_icu_date_pattern_gregorian_wday_month_day_no_year)
         }
 
+        format = withSeconds(format)
         val chineseLocale = Locale.Builder()
             .setLocale(Locale.CHINESE)
             .setUnicodeLocaleKeyword("ca", "chinese")
@@ -133,6 +137,7 @@ class IcuDateTextView @JvmOverloads constructor(
         } else {
             format = context.getString(R.string.smartspace_icu_date_pattern_gregorian_wday_month_day_no_year)
         }
+        format = withSeconds(format)
         val persianLocale = Locale.Builder()
             .setLanguage("fa") // Mimic old Solar Hijri behaviour using Farsi script
             .setExtension('u', "ca-persian")
@@ -144,6 +149,19 @@ class IcuDateTextView @JvmOverloads constructor(
 
     private fun createGregorianFormatter(): FormatterFunction {
         var format: String
+        val datePart = when (dateTimeOptions.dateStyle) {
+            "full" -> " EEEE, MMMM d, yyyy"
+
+            "compact" -> " EEE, MMM d"
+
+            "weekday" -> " EEEE"
+
+            "custom" -> dateTimeOptions.customDatePattern.takeIf { it.isNotBlank() }
+                ?.let { " $it" }
+                ?: context.getString(R.string.smartspace_icu_date_pattern_gregorian_date)
+
+            else -> context.getString(R.string.smartspace_icu_date_pattern_gregorian_date)
+        }
         if (dateTimeOptions.showTime) {
             format = context.getString(
                 when {
@@ -153,9 +171,14 @@ class IcuDateTextView @JvmOverloads constructor(
                     else -> R.string.smartspace_icu_date_pattern_gregorian_time_12h
                 },
             )
-            if (dateTimeOptions.showDate) format += context.getString(R.string.smartspace_icu_date_pattern_gregorian_date)
+            format = withSeconds(format)
+            if (dateTimeOptions.showDate) format += datePart
         } else {
-            format = context.getString(R.string.smartspace_icu_date_pattern_gregorian_wday_month_day_no_year)
+            format = if (dateTimeOptions.dateStyle == "system") {
+                context.getString(R.string.smartspace_icu_date_pattern_gregorian_wday_month_day_no_year)
+            } else {
+                datePart.trim()
+            }
         }
         val formatter = DateFormat.getInstanceForSkeleton(format, Locale.getDefault())
         formatter.setContext(DisplayContext.CAPITALIZATION_FOR_STANDALONE)
@@ -181,14 +204,29 @@ data class DateTimeOptions(
     val showDate: Boolean,
     val showTime: Boolean,
     val timeFormat: SmartspaceTimeFormat,
+    val showSeconds: Boolean = false,
+    val dateStyle: String = "system",
+    val customDatePattern: String = "",
 ) {
     companion object {
         fun fromPrefs(prefs: PreferenceManager2) = combine(
-            prefs.smartspaceShowDate.get(),
-            prefs.smartspaceShowTime.get(),
-            prefs.smartspaceTimeFormat.get(),
-        ) { showDate, showTime, timeFormat ->
-            DateTimeOptions(showDate, showTime, timeFormat)
+            listOf<Flow<Any>>(
+                prefs.smartspaceShowDate.get(),
+                prefs.smartspaceShowTime.get(),
+                prefs.smartspaceTimeFormat.get(),
+                prefs.smartspaceShowSeconds.get(),
+                prefs.smartspaceDateStyle.get(),
+                prefs.smartspaceCustomDatePattern.get(),
+            ),
+        ) { values ->
+            DateTimeOptions(
+                showDate = values[0] as Boolean,
+                showTime = values[1] as Boolean,
+                timeFormat = values[2] as SmartspaceTimeFormat,
+                showSeconds = values[3] as Boolean,
+                dateStyle = values[4] as String,
+                customDatePattern = values[5] as String,
+            )
         }
     }
 }

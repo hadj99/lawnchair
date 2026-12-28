@@ -98,6 +98,11 @@ data object Smartspace : PreferenceRootRoute, PreferenceDeepLink {
 }
 
 @Serializable
+data object SmartFeatures : PreferenceRootRoute, PreferenceDeepLink {
+    override val deepLink = "$URI/smart-features"
+}
+
+@Serializable
 data object About : PreferenceRootRoute, PreferenceDeepLink {
     override val deepLink = "$URI/about"
 }

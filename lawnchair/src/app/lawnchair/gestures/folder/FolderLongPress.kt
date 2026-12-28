@@ -15,6 +15,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import app.lawnchair.features.FolderLock
+import app.lawnchair.features.LivingFoldersManager
 import app.lawnchair.override.CustomizeFolderDialog
 import app.lawnchair.views.ComposeBottomSheet
 import com.android.launcher3.AbstractFloatingView
@@ -57,6 +59,10 @@ object FolderLongPress {
                     ) {
                         var title by remember { mutableStateOf(folderInfo.title?.toString() ?: "") }
                         var coverMode by remember { mutableStateOf(FolderCoverMode.isEnabled(folderInfo)) }
+                        var locked by remember { mutableStateOf(folderInfo.hasOption(FolderInfo.FLAG_LOCKED)) }
+                        var living by remember { mutableStateOf(folderInfo.hasOption(FolderInfo.FLAG_LIVING)) }
+                        val showLockedToggle = FolderLock.isEnabled(launcher)
+                        val showLivingToggle = LivingFoldersManager.isEnabled(launcher)
                         val icon = remember(coverMode) {
                             val folderSize = launcher.deviceProfile.folderIconSizePx
                             val outObj = Array<Any?>(1) { null }
@@ -111,6 +117,25 @@ object FolderLongPress {
                                 coverMode = it
                                 folderInfo.setOption(FolderInfo.FLAG_COVER_MODE, it, launcher.modelWriter)
                                 folderIcon.updateCoverMode()
+                            },
+                            locked = locked,
+                            onLockedChange = if (showLockedToggle) {
+                                { value: Boolean ->
+                                    locked = value
+                                    folderInfo.setOption(FolderInfo.FLAG_LOCKED, value, launcher.modelWriter)
+                                }
+                            } else {
+                                null
+                            },
+                            living = living,
+                            onLivingChange = if (showLivingToggle) {
+                                { value: Boolean ->
+                                    living = value
+                                    folderInfo.setOption(FolderInfo.FLAG_LIVING, value, launcher.modelWriter)
+                                    if (value) LivingFoldersManager.refreshNow(launcher)
+                                }
+                            } else {
+                                null
                             },
                         )
                     }

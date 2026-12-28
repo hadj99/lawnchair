@@ -16,6 +16,8 @@ import android.widget.TextView
 import androidx.core.view.descendants
 import app.lawnchair.BlankActivity
 import app.lawnchair.HeadlessWidgetsManager
+import app.lawnchair.preferences2.PreferenceManager2
+import app.lawnchair.preferences2.firstCached
 import app.lawnchair.smartspace.model.SmartspaceAction
 import app.lawnchair.smartspace.model.SmartspaceScores
 import app.lawnchair.smartspace.model.SmartspaceTarget
@@ -42,7 +44,12 @@ class SmartspaceWidgetReader(context: Context) :
         val appWidgetManager = AppWidgetManager.getInstance(context)
         val provider = appWidgetManager.getInstalledProvidersForPackage(GSA_PACKAGE, null)
             .firstOrNull { it.provider.className == WIDGET_CLASS_NAME }
-        isAvailable = provider != null
+        val nativeWeatherEnabled = runCatching {
+            PreferenceManager2.getInstance(context).smartspaceNativeWeather.firstCached()
+        }.getOrDefault(false)
+        // Native weather (#4) replaces GSA scraping when enabled; toggling
+        // the preference recreates the launcher so this re-evaluates.
+        isAvailable = provider != null && !nativeWeatherEnabled
         widget = provider?.let {
             val widgetsManager = HeadlessWidgetsManager.INSTANCE.get(context)
             widgetsManager.getWidget(provider, "smartspaceWidgetId")

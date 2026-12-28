@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import app.lawnchair.allapps.views.SearchResultView.Companion.FLAG_HIDE_SUBTITLE
 import app.lawnchair.font.FontManager
+import app.lawnchair.search.adapter.ACTION
 import app.lawnchair.search.adapter.CALCULATOR
 import app.lawnchair.search.adapter.HISTORY
 import app.lawnchair.search.adapter.SETTINGS
@@ -130,6 +131,21 @@ class SearchResultIconRow(context: Context, attrs: AttributeSet?) :
                     text = target.extras.getString("result").toString(),
                     toastMessage = context.getString(R.string.calculator_search_result_copied_toast),
                 )
+            }
+        }
+        // Action Search / Clipboard (#8/#21): copyable rows carry copy_text.
+        val copyText = target.extras.getString("copy_text")
+        if (copyText != null) {
+            setOnClickListener {
+                copyToClipboard(
+                    context = context,
+                    text = copyText,
+                    toastMessage = context.getString(R.string.search_action_copied),
+                )
+            }
+        } else if (target.packageName == ACTION) {
+            setOnClickListener {
+                target.searchAction?.intent?.let { intent -> handleSearchTargetClick(context, intent) }
             }
         }
     }
