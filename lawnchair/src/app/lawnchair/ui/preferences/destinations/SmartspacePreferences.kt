@@ -16,7 +16,13 @@
 
 package app.lawnchair.ui.preferences.destinations
 
+import android.Manifest
 import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.Settings
 import android.view.ContextThemeWrapper
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -36,6 +42,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
+import app.lawnchair.features.UsageCore
 import app.lawnchair.preferences.PreferenceAdapter
 import app.lawnchair.preferences.getAdapter
 import app.lawnchair.preferences2.preferenceManager2
@@ -53,6 +61,7 @@ import app.lawnchair.ui.preferences.components.controls.ListPreferenceEntry
 import app.lawnchair.ui.preferences.components.controls.MainSwitchPreference
 import app.lawnchair.ui.preferences.components.controls.SliderPreference
 import app.lawnchair.ui.preferences.components.controls.SwitchPreference
+import app.lawnchair.ui.preferences.components.controls.TextPreference
 import app.lawnchair.ui.preferences.components.layout.ExpandAndShrink
 import app.lawnchair.ui.preferences.components.layout.PreferenceGroup
 import app.lawnchair.ui.preferences.components.layout.PreferenceLayout
@@ -142,6 +151,7 @@ private fun LawnchairSmartspaceSettings(
                 }
         }
         SmartspaceDateAndTimePreferences()
+        SmartspaceGlanceOptionsPreferences()
     }
 }
 
@@ -248,6 +258,45 @@ fun SmartspaceDateAndTimePreferences(
         ExpandAndShrink(visible = supportCustomizationFormat && showTimeAdapter.state.value) {
             SmartspaceTimeFormatPreference()
         }
+        ExpandAndShrink(visible = supportCustomizationFormat) {
+            SwitchPreference(
+                adapter = preferenceManager2.smartspaceShowSeconds.getAdapter(),
+                label = stringResource(id = R.string.smartspace_show_seconds),
+            )
+        }
+        ExpandAndShrink(visible = supportCustomizationFormat && showDateAdapter.state.value) {
+            SmartspaceDateStylePreference()
+        }
+    }
+}
+
+@Composable
+fun SmartspaceDateStylePreference(
+    modifier: Modifier = Modifier,
+) {
+    val prefs = preferenceManager2()
+    val hint = stringResource(id = R.string.smartspace_custom_date_pattern_hint)
+    val entries = remember {
+        listOf(
+            ListPreferenceEntry("system") { stringResource(id = R.string.smartspace_date_style_system) },
+            ListPreferenceEntry("full") { stringResource(id = R.string.smartspace_date_style_full) },
+            ListPreferenceEntry("compact") { stringResource(id = R.string.smartspace_date_style_compact) },
+            ListPreferenceEntry("weekday") { stringResource(id = R.string.smartspace_date_style_weekday) },
+            ListPreferenceEntry("custom") { stringResource(id = R.string.smartspace_date_style_custom) },
+        )
+    }
+
+    Column(modifier) {
+        ListPreference(
+            adapter = prefs.smartspaceDateStyle.getAdapter(),
+            entries = entries,
+            label = stringResource(id = R.string.smartspace_date_style),
+        )
+        TextPreference(
+            adapter = prefs.smartspaceCustomDatePattern.getAdapter(),
+            label = stringResource(id = R.string.smartspace_custom_date_pattern),
+            description = { hint },
+        )
     }
 }
 
@@ -314,6 +363,274 @@ fun SmartspacerSettings(
                 )
                 context.startActivity(intent)
             }
+        }
+    }
+}
+
+private fun openAppSettings(context: Context) {
+    val intent = Intent(
+        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+        Uri.parse("package:${context.packageName}"),
+    )
+    context.startActivity(intent)
+}
+
+@Composable
+private fun SmartspaceGlanceOptionsPreferences(
+    modifier: Modifier = Modifier,
+) {
+    val prefs = preferenceManager2()
+    val context = LocalContext.current
+
+    val calendarGranted = remember {
+        ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALENDAR) ==
+            PackageManager.PERMISSION_GRANTED
+    }
+    val usageGranted = remember { UsageCore.hasUsageAccess(context) }
+    val stepsGranted = remember {
+        ContextCompat.checkSelfPermission(context, Manifest.permission.ACTIVITY_RECOGNITION) ==
+            PackageManager.PERMISSION_GRANTED
+    }
+
+    val weatherDetailEntries = remember {
+        listOf(
+            ListPreferenceEntry("compact") { stringResource(id = R.string.smartspace_weather_detail_compact) },
+            ListPreferenceEntry("detailed") { stringResource(id = R.string.smartspace_weather_detail_detailed) },
+        )
+    }
+    val weatherTapEntries = remember {
+        listOf(
+            ListPreferenceEntry("browser") { stringResource(id = R.string.smartspace_weather_tap_browser) },
+            ListPreferenceEntry("app") { stringResource(id = R.string.smartspace_weather_tap_app) },
+        )
+    }
+    val rotateEntries = remember {
+        listOf(
+            ListPreferenceEntry("0") { stringResource(id = R.string.smartspace_auto_rotate_off) },
+            ListPreferenceEntry("10") { stringResource(id = R.string.smartspace_auto_rotate_seconds, 10) },
+            ListPreferenceEntry("20") { stringResource(id = R.string.smartspace_auto_rotate_seconds, 20) },
+            ListPreferenceEntry("30") { stringResource(id = R.string.smartspace_auto_rotate_seconds, 30) },
+            ListPreferenceEntry("60") { stringResource(id = R.string.smartspace_auto_rotate_seconds, 60) },
+        )
+    }
+    val alignmentEntries = remember {
+        listOf(
+            ListPreferenceEntry("start") { stringResource(id = R.string.smartspace_alignment_start) },
+            ListPreferenceEntry("center") { stringResource(id = R.string.smartspace_alignment_center) },
+        )
+    }
+
+    Column(modifier) {
+        PreferenceGroup(
+            heading = stringResource(id = R.string.smartspace_native_heading),
+            modifier = Modifier.padding(top = 8.dp),
+        ) {
+            ClickablePreference(
+                label = stringResource(id = R.string.smartspace_native_calendar),
+                subtitle = stringResource(
+                    id = if (calendarGranted) {
+                        R.string.smartspace_permission_granted
+                    } else {
+                        R.string.smartspace_permission_missing
+                    },
+                ),
+            ) { openAppSettings(context) }
+            ClickablePreference(
+                label = stringResource(id = R.string.smartspace_usage_access_status),
+                subtitle = stringResource(
+                    id = if (usageGranted) {
+                        R.string.smartspace_permission_granted
+                    } else {
+                        R.string.smartspace_permission_missing
+                    },
+                ),
+            ) { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
+            ClickablePreference(
+                label = stringResource(id = R.string.smartspace_native_steps),
+                subtitle = stringResource(
+                    id = if (stepsGranted) {
+                        R.string.smartspace_permission_granted
+                    } else {
+                        R.string.smartspace_permission_missing
+                    },
+                ),
+            ) { openAppSettings(context) }
+            SwitchPreference(
+                adapter = prefs.smartspaceRealIcons.getAdapter(),
+                label = stringResource(id = R.string.smartspace_real_icons),
+            )
+        }
+
+        PreferenceGroup(
+            heading = stringResource(id = R.string.smartspace_conditions_heading),
+            modifier = Modifier.padding(top = 8.dp),
+        ) {
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_calendar_lead_time),
+                adapter = prefs.smartspaceCalendarLeadMinutes.getAdapter(),
+                valueRange = 0..1440,
+                step = 15,
+                showUnit = " min",
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_battery_threshold),
+                adapter = prefs.smartspaceBatteryThresholdPercent.getAdapter(),
+                valueRange = 5..50,
+                step = 5,
+                showUnit = "%",
+            )
+            SwitchPreference(
+                adapter = prefs.smartspaceBatteryChargingOnly.getAdapter(),
+                label = stringResource(id = R.string.smartspace_battery_charging_only),
+            )
+            SwitchPreference(
+                adapter = prefs.smartspaceBatteryShowEta.getAdapter(),
+                label = stringResource(id = R.string.smartspace_battery_show_eta),
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_steps_goal),
+                adapter = prefs.smartspaceStepsGoal.getAdapter(),
+                valueRange = 1000..30000,
+                step = 500,
+            )
+            ListPreference(
+                adapter = prefs.smartspaceWeatherDetail.getAdapter(),
+                entries = weatherDetailEntries,
+                label = stringResource(id = R.string.smartspace_weather_detail),
+            )
+            ListPreference(
+                adapter = prefs.smartspaceWeatherTapTarget.getAdapter(),
+                entries = weatherTapEntries,
+                label = stringResource(id = R.string.smartspace_weather_tap_target),
+            )
+        }
+
+        PreferenceGroup(
+            heading = stringResource(id = R.string.smartspace_priority_heading),
+            modifier = Modifier.padding(top = 8.dp),
+        ) {
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_priority_weather),
+                adapter = prefs.smartspaceWeatherPriority.getAdapter(),
+                valueRange = -10..10,
+                step = 1,
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_priority_calendar),
+                adapter = prefs.smartspaceCalendarPriority.getAdapter(),
+                valueRange = -10..10,
+                step = 1,
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_priority_battery),
+                adapter = prefs.smartspaceBatteryPriority.getAdapter(),
+                valueRange = -10..10,
+                step = 1,
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_priority_usage),
+                adapter = prefs.smartspaceUsagePriority.getAdapter(),
+                valueRange = -10..10,
+                step = 1,
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_priority_sunset),
+                adapter = prefs.smartspaceSunsetPriority.getAdapter(),
+                valueRange = -10..10,
+                step = 1,
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_priority_alarm),
+                adapter = prefs.smartspaceAlarmPriority.getAdapter(),
+                valueRange = -10..10,
+                step = 1,
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_priority_focus),
+                adapter = prefs.smartspaceFocusPriority.getAdapter(),
+                valueRange = -10..10,
+                step = 1,
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_priority_steps),
+                adapter = prefs.smartspaceStepsPriority.getAdapter(),
+                valueRange = -10..10,
+                step = 1,
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_priority_rain),
+                adapter = prefs.smartspaceRainPriority.getAdapter(),
+                valueRange = -10..10,
+                step = 1,
+            )
+        }
+
+        PreferenceGroup(
+            heading = stringResource(id = R.string.smartspace_cards_heading),
+            modifier = Modifier.padding(top = 8.dp),
+        ) {
+            ListPreference(
+                adapter = prefs.smartspaceAutoRotateSeconds.getAdapter(),
+                entries = rotateEntries,
+                label = stringResource(id = R.string.smartspace_auto_rotate),
+            )
+            SwitchPreference(
+                adapter = prefs.smartspaceDismissEnabled.getAdapter(),
+                label = stringResource(id = R.string.smartspace_dismiss_cards),
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_font_size),
+                adapter = prefs.smartspaceFontSizePercent.getAdapter(),
+                valueRange = 75..150,
+                step = 5,
+                showUnit = "%",
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_opacity),
+                adapter = prefs.smartspaceOpacityPercent.getAdapter(),
+                valueRange = 30..100,
+                step = 5,
+                showUnit = "%",
+            )
+            ListPreference(
+                adapter = prefs.smartspaceAlignment.getAdapter(),
+                entries = alignmentEntries,
+                label = stringResource(id = R.string.smartspace_alignment),
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_shadow_strength),
+                adapter = prefs.smartspaceShadowPercent.getAdapter(),
+                valueRange = 0..100,
+                step = 10,
+                showUnit = "%",
+            )
+        }
+
+        PreferenceGroup(
+            heading = stringResource(id = R.string.smartspace_quiet_hours),
+            modifier = Modifier.padding(top = 8.dp),
+        ) {
+            val quietEnabledAdapter = prefs.smartspaceQuietHoursEnabled.getAdapter()
+            val quietEnabled = quietEnabledAdapter.state.value
+            SwitchPreference(
+                adapter = quietEnabledAdapter,
+                label = stringResource(id = R.string.smartspace_quiet_hours),
+                description = stringResource(id = R.string.smartspace_quiet_hours_desc),
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_quiet_start),
+                adapter = prefs.smartspaceQuietStartHour.getAdapter(),
+                valueRange = 0..23,
+                step = 1,
+                enabled = quietEnabled,
+            )
+            SliderPreference(
+                label = stringResource(id = R.string.smartspace_quiet_end),
+                adapter = prefs.smartspaceQuietEndHour.getAdapter(),
+                valueRange = 0..23,
+                step = 1,
+                enabled = quietEnabled,
+            )
         }
     }
 }

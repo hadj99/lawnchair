@@ -5,6 +5,8 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.util.AttributeSet
 import android.view.View
 import android.view.View.MeasureSpec.EXACTLY
@@ -12,6 +14,8 @@ import android.view.View.MeasureSpec.makeMeasureSpec
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.viewpager.widget.ViewPager
+import app.lawnchair.preferences2.PreferenceManager2
+import app.lawnchair.preferences2.firstCached
 import app.lawnchair.smartspace.model.SmartspaceTarget
 import app.lawnchair.smartspace.provider.SmartspaceProvider
 import app.lawnchair.util.repeatOnAttached
@@ -34,6 +38,35 @@ class BcSmartspaceView @JvmOverloads constructor(
     private var scrollState = ViewPager.SCROLL_STATE_IDLE
     private var pendingTargets: List<SmartspaceTarget>? = null
     private var runningAnimation: Animator? = null
+    private val rotateHandler = Handler(Looper.getMainLooper())
+    private val rotateRunnable = Runnable {
+        if (adapter.count > 1 && scrollState == ViewPager.SCROLL_STATE_IDLE) {
+            val nextItem = (viewPager.currentItem + 1) % adapter.count
+            viewPager.setCurrentItem(nextItem, true)
+        }
+        scheduleRotation()
+    }
+
+    private fun scheduleRotation() {
+        rotateHandler.removeCallbacks(rotateRunnable)
+        if (!isAttachedToWindow) return
+        val seconds = runCatching {
+            PreferenceManager2.getInstance(context).smartspaceAutoRotateSeconds.firstCached()
+        }.getOrDefault("0").toIntOrNull() ?: 0
+        if (seconds > 0) {
+            rotateHandler.postDelayed(rotateRunnable, seconds * 1000L)
+        }
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        scheduleRotation()
+    }
+
+    override fun onDetachedFromWindow() {
+        rotateHandler.removeCallbacks(rotateRunnable)
+        super.onDetachedFromWindow()
+    }
 
     override fun onFinishInflate() {
         super.onFinishInflate()
@@ -51,6 +84,7 @@ class BcSmartspaceView @JvmOverloads constructor(
             }
 
             override fun onPageSelected(position: Int) {
+                scheduleRotation()
             }
 
             override fun onPageScrollStateChanged(state: Int) {
@@ -70,6 +104,10 @@ class BcSmartspaceView @JvmOverloads constructor(
             targets
                 .onEach(::onSmartspaceTargetsUpdate)
                 .launchIn(this)
+            PreferenceManager2.getInstance(context).smartspaceOpacityPercent.get()
+                .onEach { alpha = it / 100f }
+                .launchIn(this)
+            scheduleRotation()
         }
     }
 

@@ -2,6 +2,8 @@ package app.lawnchair.smartspace.provider
 
 import android.app.Activity
 import android.content.Context
+import app.lawnchair.preferences2.PreferenceManager2
+import app.lawnchair.preferences2.firstCached
 import app.lawnchair.smartspace.model.SmartspaceAction
 import app.lawnchair.smartspace.model.SmartspaceTarget
 import app.lawnchair.ui.preferences.PreferenceActivity
@@ -13,6 +15,7 @@ import com.android.launcher3.dagger.LauncherAppComponent
 import com.android.launcher3.dagger.LauncherAppSingleton
 import com.android.launcher3.util.DaggerSingletonObject
 import com.android.launcher3.util.SafeCloseable
+import java.util.Calendar
 import javax.inject.Inject
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,6 +36,11 @@ class SmartspaceProvider @Inject constructor(
         TorchProvider(context),
         NowPlayingProvider(context),
         UsageDigestProvider(context),
+        SunsetSunriseProvider(context),
+        NextAlarmProvider(context),
+        FocusBudgetProvider(context),
+        StepsProvider(context),
+        RainSoonProvider(context),
         OnboardingProvider(context),
     )
 
@@ -45,13 +53,52 @@ class SmartspaceProvider @Inject constructor(
             replay = 1,
         )
     val targets = state
-        .map {
-            if (it.requiresSetup.isNotEmpty()) {
-                listOf(setupTarget) + it.targets
+        .map { state ->
+            val targets = if (state.requiresSetup.isNotEmpty()) {
+                listOf(setupTarget) + state.targets
             } else {
-                it.targets
+                state.targets
+            }
+            filterGlanceTargets(targets)
+        }
+
+    fun restartAll() {
+        dataSources.forEach { it.restart() }
+    }
+
+    private fun filterGlanceTargets(targets: List<SmartspaceTarget>): List<SmartspaceTarget> {
+        var filtered = targets
+        val snoozed = SmartspaceSnooze.snoozedIds(context)
+        if (snoozed.isNotEmpty()) {
+            filtered = filtered.filterNot { it.id in snoozed }
+        }
+        if (isQuietHours()) {
+            filtered = filtered.filterNot {
+                it.id.startsWith("usageDigest") || it.id.startsWith("focusBudget")
             }
         }
+        // Native providers replace the equivalent Google widget cards so the
+        // same information is never shown twice.
+        val ids = filtered.map { it.id }.toSet()
+        val hasNativeEvent = ids.any { it.startsWith("nextEvent-") }
+        val hasNativeWeather = "nativeWeather" in ids
+        if (hasNativeEvent || hasNativeWeather) {
+            filtered = filtered.filterNot { target ->
+                (hasNativeEvent && target.id == "smartspaceWidgetCard") ||
+                    (hasNativeWeather && target.id == "smartspaceWidgetWeather")
+            }
+        }
+        return filtered
+    }
+
+    private fun isQuietHours(): Boolean {
+        val prefs = PreferenceManager2.getInstance(context)
+        if (!prefs.smartspaceQuietHoursEnabled.firstCached()) return false
+        val start = prefs.smartspaceQuietStartHour.firstCached()
+        val end = prefs.smartspaceQuietEndHour.firstCached()
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        return if (start <= end) hour in start until end else hour >= start || hour < end
+    }
     val previewTargets = state
         .map { it.targets }
 

@@ -486,6 +486,186 @@ class PreferenceManager2 @Inject constructor(
         onSet = { reloadHelper.recreate() },
     )
 
+    // Native At a Glance additions: extra providers, conditions, priority
+    // offsets, card interaction, display options and quiet hours. All
+    // default to the previous behaviour until the user opts in.
+
+    val smartspaceNativeSunset = preference(
+        key = booleanPreferencesKey(name = "smartspace_native_sunset"),
+        defaultValue = false,
+        onSet = { reloadHelper.recreate() },
+    )
+
+    val smartspaceNativeAlarm = preference(
+        key = booleanPreferencesKey(name = "smartspace_native_alarm"),
+        defaultValue = false,
+        onSet = { reloadHelper.recreate() },
+    )
+
+    val smartspaceNativeFocus = preference(
+        key = booleanPreferencesKey(name = "smartspace_native_focus"),
+        defaultValue = false,
+        onSet = { reloadHelper.recreate() },
+    )
+
+    val smartspaceNativeSteps = preference(
+        key = booleanPreferencesKey(name = "smartspace_native_steps"),
+        defaultValue = false,
+        onSet = { reloadHelper.recreate() },
+    )
+
+    val smartspaceNativeRainSoon = preference(
+        key = booleanPreferencesKey(name = "smartspace_native_rain_soon"),
+        defaultValue = false,
+        onSet = { reloadHelper.recreate() },
+    )
+
+    val smartspaceWeatherDetail = preference(
+        key = stringPreferencesKey(name = "smartspace_weather_detail"),
+        defaultValue = "compact",
+    )
+
+    val smartspaceWeatherTapTarget = preference(
+        key = stringPreferencesKey(name = "smartspace_weather_tap_target"),
+        defaultValue = "browser",
+    )
+
+    val smartspaceCalendarLeadMinutes = preference(
+        key = intPreferencesKey(name = "smartspace_calendar_lead_minutes"),
+        defaultValue = 0,
+    )
+
+    val smartspaceBatteryThresholdPercent = preference(
+        key = intPreferencesKey(name = "smartspace_battery_threshold_percent"),
+        defaultValue = 15,
+    )
+
+    val smartspaceBatteryChargingOnly = preference(
+        key = booleanPreferencesKey(name = "smartspace_battery_charging_only"),
+        defaultValue = false,
+    )
+
+    val smartspaceBatteryShowEta = preference(
+        key = booleanPreferencesKey(name = "smartspace_battery_show_eta"),
+        defaultValue = true,
+    )
+
+    val smartspaceStepsGoal = preference(
+        key = intPreferencesKey(name = "smartspace_steps_goal"),
+        defaultValue = 8000,
+    )
+
+    val smartspaceWeatherPriority = preference(
+        key = intPreferencesKey(name = "smartspace_weather_priority"),
+        defaultValue = 0,
+    )
+
+    val smartspaceCalendarPriority = preference(
+        key = intPreferencesKey(name = "smartspace_calendar_priority"),
+        defaultValue = 0,
+    )
+
+    val smartspaceBatteryPriority = preference(
+        key = intPreferencesKey(name = "smartspace_battery_priority"),
+        defaultValue = 0,
+    )
+
+    val smartspaceUsagePriority = preference(
+        key = intPreferencesKey(name = "smartspace_usage_priority"),
+        defaultValue = 0,
+    )
+
+    val smartspaceSunsetPriority = preference(
+        key = intPreferencesKey(name = "smartspace_sunset_priority"),
+        defaultValue = 0,
+    )
+
+    val smartspaceAlarmPriority = preference(
+        key = intPreferencesKey(name = "smartspace_alarm_priority"),
+        defaultValue = 0,
+    )
+
+    val smartspaceFocusPriority = preference(
+        key = intPreferencesKey(name = "smartspace_focus_priority"),
+        defaultValue = 0,
+    )
+
+    val smartspaceStepsPriority = preference(
+        key = intPreferencesKey(name = "smartspace_steps_priority"),
+        defaultValue = 0,
+    )
+
+    val smartspaceRainPriority = preference(
+        key = intPreferencesKey(name = "smartspace_rain_priority"),
+        defaultValue = 0,
+    )
+
+    val smartspaceAutoRotateSeconds = preference(
+        key = stringPreferencesKey(name = "smartspace_auto_rotate_seconds"),
+        defaultValue = "0",
+    )
+
+    val smartspaceDismissEnabled = preference(
+        key = booleanPreferencesKey(name = "smartspace_dismiss_enabled"),
+        defaultValue = false,
+    )
+
+    val smartspaceFontSizePercent = preference(
+        key = intPreferencesKey(name = "smartspace_font_size_percent"),
+        defaultValue = 100,
+    )
+
+    val smartspaceOpacityPercent = preference(
+        key = intPreferencesKey(name = "smartspace_opacity_percent"),
+        defaultValue = 100,
+    )
+
+    val smartspaceShadowPercent = preference(
+        key = intPreferencesKey(name = "smartspace_shadow_percent"),
+        defaultValue = 100,
+        onSet = { reloadHelper.recreate() },
+    )
+
+    val smartspaceAlignment = preference(
+        key = stringPreferencesKey(name = "smartspace_alignment"),
+        defaultValue = "start",
+    )
+
+    val smartspaceShowSeconds = preference(
+        key = booleanPreferencesKey(name = "smartspace_show_seconds"),
+        defaultValue = false,
+    )
+
+    val smartspaceDateStyle = preference(
+        key = stringPreferencesKey(name = "smartspace_date_style"),
+        defaultValue = "system",
+    )
+
+    val smartspaceCustomDatePattern = preference(
+        key = stringPreferencesKey(name = "smartspace_custom_date_pattern"),
+        defaultValue = "",
+    )
+
+    val smartspaceRealIcons = preference(
+        key = booleanPreferencesKey(name = "smartspace_real_icons"),
+        defaultValue = false,
+    )
+
+    val smartspaceQuietHoursEnabled = preference(
+        key = booleanPreferencesKey(name = "smartspace_quiet_hours_enabled"),
+        defaultValue = false,
+    )
+
+    val smartspaceQuietStartHour = preference(
+        key = intPreferencesKey(name = "smartspace_quiet_start_hour"),
+        defaultValue = 23,
+    )
+
+    val smartspaceQuietEndHour = preference(
+        key = intPreferencesKey(name = "smartspace_quiet_end_hour"),
+        defaultValue = 7,
+    )
+
     val predictedAppsRowEnabled = preference(
         key = booleanPreferencesKey(name = "predicted_apps_row_enabled"),
         defaultValue = false,

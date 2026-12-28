@@ -3,17 +3,24 @@ package app.lawnchair.smartspace
 import android.content.Context
 import android.text.TextUtils
 import android.util.AttributeSet
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.text.layoutDirection
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import app.lawnchair.preferences2.PreferenceManager2
+import app.lawnchair.preferences2.firstCached
 import app.lawnchair.smartspace.model.SmartspaceAction
 import app.lawnchair.smartspace.model.SmartspaceTarget
 import app.lawnchair.smartspace.model.hasIntent
+import app.lawnchair.smartspace.provider.SmartspaceProvider
+import app.lawnchair.smartspace.provider.SmartspaceSnooze
 import com.android.launcher3.R
 import java.util.Locale
 import java.util.UUID
@@ -35,6 +42,12 @@ class BcSmartspaceCard @JvmOverloads constructor(
     private lateinit var target: SmartspaceTarget
     private var titleTextView: TextView? = null
     private var topPadding = 0
+    private var baseTitleTextSizePx = 0f
+    private var baseSubtitleTextSizePx = 0f
+    private var baseDateTextSizePx = 0f
+
+    private val prefs2: PreferenceManager2
+        get() = PreferenceManager2.getInstance(context)
     private var usePageIndicatorUi = false
 
     override fun onFinishInflate() {
@@ -45,6 +58,9 @@ class BcSmartspaceCard @JvmOverloads constructor(
         baseActionIconSubtitleView = findViewById(R.id.base_action_icon_subtitle)
         extrasGroup = findViewById(R.id.smartspace_extras_group)
         topPadding = paddingTop
+        baseTitleTextSizePx = titleTextView?.textSize ?: 0f
+        baseSubtitleTextSizePx = subtitleTextView?.textSize ?: 0f
+        baseDateTextSizePx = dateView?.textSize ?: 0f
         extrasGroup?.let {
             dndImageView = it.findViewById(R.id.dnd_icon)
             nextAlarmImageView = it.findViewById(R.id.alarm_icon)
@@ -119,6 +135,35 @@ class BcSmartspaceCard @JvmOverloads constructor(
                 BcSmartSpaceUtil.setOnClickListener(this, headerAction, null, "BcSmartspaceCard")
             }
         }
+        applyDisplayOptions()
+        setOnLongClickListener {
+            if (!prefs2.smartspaceDismissEnabled.firstCached()) {
+                return@setOnLongClickListener false
+            }
+            SmartspaceSnooze.snooze(context, target.id)
+            SmartspaceProvider.INSTANCE.get(context).restartAll()
+            Toast.makeText(context, R.string.smartspace_snoozed_toast, Toast.LENGTH_SHORT).show()
+            true
+        }
+    }
+
+    private fun applyDisplayOptions() {
+        val prefs = prefs2
+        val scale = prefs.smartspaceFontSizePercent.firstCached() / 100f
+        if (baseTitleTextSizePx > 0f) {
+            titleTextView?.setTextSize(TypedValue.COMPLEX_UNIT_PX, baseTitleTextSizePx * scale)
+        }
+        if (baseSubtitleTextSizePx > 0f) {
+            subtitleTextView?.setTextSize(TypedValue.COMPLEX_UNIT_PX, baseSubtitleTextSizePx * scale)
+        }
+        if (baseDateTextSizePx > 0f) {
+            dateView?.setTextSize(TypedValue.COMPLEX_UNIT_PX, baseDateTextSizePx * scale)
+        }
+        val centered = prefs.smartspaceAlignment.firstCached() == "center"
+        gravity = if (centered) Gravity.CENTER_HORIZONTAL else Gravity.START
+        val alignment = if (centered) TEXT_ALIGNMENT_CENTER else TEXT_ALIGNMENT_TEXT_START
+        titleTextView?.textAlignment = alignment
+        subtitleTextView?.textAlignment = alignment
     }
 
     fun setPrimaryTextColor(textColor: Int) {

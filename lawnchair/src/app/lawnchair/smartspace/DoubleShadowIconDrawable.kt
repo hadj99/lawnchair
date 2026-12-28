@@ -9,6 +9,8 @@ import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.LayerDrawable
 import androidx.core.graphics.ColorUtils
+import app.lawnchair.preferences2.PreferenceManager2
+import app.lawnchair.preferences2.firstCached
 import com.android.launcher3.R
 
 class DoubleShadowIconDrawable(icon: Drawable, context: Context) : LayerDrawable(emptyArray()) {
@@ -36,19 +38,22 @@ class DoubleShadowIconDrawable(icon: Drawable, context: Context) : LayerDrawable
         val keyShadowRadius = res.getDimensionPixelSize(R.dimen.key_text_shadow_radius).toFloat()
         val keyShadowDx = res.getDimensionPixelSize(R.dimen.key_text_shadow_dx).toFloat()
         val keyShadowDy = res.getDimensionPixelSize(R.dimen.key_text_shadow_dy).toFloat()
+        val shadowScale = runCatching {
+            PreferenceManager2.getInstance(context).smartspaceShadowPercent.firstCached()
+        }.getOrDefault(100) / 100f
         val alphaOffset = IntArray(2)
         val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         val alphaPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         if (ambientShadowRadius != 0f) {
             shadowPaint.maskFilter = BlurMaskFilter(ambientShadowRadius, BlurMaskFilter.Blur.NORMAL)
             val alphaBitmap = iconBitmap.extractAlpha(shadowPaint, alphaOffset)
-            alphaPaint.alpha = 64
+            alphaPaint.alpha = (64 * shadowScale).toInt()
             canvas.drawBitmap(alphaBitmap, alphaOffset[0].toFloat(), alphaOffset[1].toFloat(), alphaPaint)
         }
         if (keyShadowRadius != 0f) {
             shadowPaint.maskFilter = BlurMaskFilter(keyShadowRadius, BlurMaskFilter.Blur.NORMAL)
             val alphaBitmap = iconBitmap.extractAlpha(shadowPaint, alphaOffset)
-            alphaPaint.alpha = 72
+            alphaPaint.alpha = (72 * shadowScale).toInt()
             canvas.drawBitmap(alphaBitmap, alphaOffset[0].toFloat() + keyShadowDx, alphaOffset[1].toFloat() + keyShadowDy, alphaPaint)
         }
         return BitmapDrawable(context.resources, shadowBitmap)

@@ -131,6 +131,9 @@ data class WeatherInfo(
     /** Epoch seconds; 0 when the forecast did not include them. */
     val sunriseEpochSec: Long = 0,
     val sunsetEpochSec: Long = 0,
+    val feelsLikeC: Double? = null,
+    val humidityPercent: Int = -1,
+    val windKmh: Double? = null,
 ) {
     fun displayTemp(fahrenheit: Boolean): String {
         val value = tempC ?: return "--°"
@@ -214,7 +217,7 @@ private fun fetchWeather(context: Context, latitude: Double, longitude: Double, 
     val url = URL(
         "https://api.open-meteo.com/v1/forecast" +
             "?latitude=$latitude&longitude=$longitude" +
-            "&current=temperature_2m,weather_code" +
+            "&current=temperature_2m,weather_code,apparent_temperature,relative_humidity_2m,wind_speed_10m" +
             "&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto",
     )
     val connection = (url.openConnection() as HttpURLConnection).apply {
@@ -262,6 +265,9 @@ private fun fetchWeather(context: Context, latitude: Double, longitude: Double, 
         longitude = longitude,
         sunriseEpochSec = dailyLong("sunrise"),
         sunsetEpochSec = dailyLong("sunset"),
+        feelsLikeC = current.optDouble("apparent_temperature").takeIf { !it.isNaN() },
+        humidityPercent = current.optInt("relative_humidity_2m", -1),
+        windKmh = current.optDouble("wind_speed_10m").takeIf { !it.isNaN() },
     )
 }
 
@@ -324,12 +330,17 @@ private fun readCachedWeather(context: Context): WeatherInfo? {
         longitude = pref.getFloat("weather_lon", FALLBACK_LONGITUDE.toFloat()).toDouble(),
         sunriseEpochSec = pref.getLong("weather_sunrise", 0L),
         sunsetEpochSec = pref.getLong("weather_sunset", 0L),
+        feelsLikeC = if (pref.contains("weather_feels")) pref.getFloat("weather_feels", Float.NaN).toDouble() else null,
+        humidityPercent = pref.getInt("weather_humidity", -1),
+        windKmh = if (pref.contains("weather_wind")) pref.getFloat("weather_wind", Float.NaN).toDouble() else null,
     ).let { weather ->
         // Guard against NaN sentinel values leaking into the UI.
         weather.copy(
             tempC = weather.tempC?.takeIf { !it.isNaN() },
             highC = weather.highC?.takeIf { !it.isNaN() },
             lowC = weather.lowC?.takeIf { !it.isNaN() },
+            feelsLikeC = weather.feelsLikeC?.takeIf { !it.isNaN() },
+            windKmh = weather.windKmh?.takeIf { !it.isNaN() },
         )
     }
 }
@@ -344,8 +355,78 @@ private fun saveWeather(context: Context, weather: WeatherInfo) {
         .putLong("weather_ts", System.currentTimeMillis())
         .putLong("weather_sunrise", weather.sunriseEpochSec)
         .putLong("weather_sunset", weather.sunsetEpochSec)
+    editor.putInt("weather_humidity", weather.humidityPercent)
+    weather.feelsLikeC?.let { editor.putFloat("weather_feels", it.toFloat()) }
+    weather.windKmh?.let { editor.putFloat("weather_wind", it.toFloat()) }
     weather.tempC?.let { editor.putFloat("weather_temp", it.toFloat()) }
     weather.highC?.let { editor.putFloat("weather_high", it.toFloat()) }
     weather.lowC?.let { editor.putFloat("weather_low", it.toFloat()) }
     editor.apply()
+}
+
+private const val RAIN_PROBABILITY_THRESHOLD = 60
+private const val RAIN_WINDOW_MS = 3 * 60 * 60 * 1000L
+
+/**
+ * Returns a short "Rain likely at 15:00 (80%)" text when the precipitation
+ * probability reaches [RAIN_PROBABILITY_THRESHOLD] within the next three
+ * hours, otherwise null. Cached for 30 minutes like the weather itself.
+ * Must be called off the main thread.
+ */
+fun nextRainText(context: Context): String? {
+    val pref = context.getSharedPreferences(CACHE_NAME, Context.MODE_PRIVATE)
+    val now = System.currentTimeMillis()
+    if (pref.getBoolean("rain_has", false) && now - pref.getLong("rain_ts", 0L) < WEATHER_TTL_MS) {
+        return pref.getString("rain_text", null)?.takeIf { it.isNotBlank() }
+    }
+    val text = runCatching { fetchRainSoonText(context) }.getOrNull()
+    pref.edit()
+        .putBoolean("rain_has", true)
+        .putLong("rain_ts", now)
+        .putString("rain_text", text ?: "")
+        .apply()
+    return text
+}
+
+private fun fetchRainSoonText(context: Context): String? {
+    val (latitude, longitude) = resolveLocation(context)
+    val url = URL(
+        "https://api.open-meteo.com/v1/forecast" +
+            "?latitude=$latitude&longitude=$longitude" +
+            "&hourly=precipitation_probability&forecast_days=2&timezone=auto",
+    )
+    val connection = (url.openConnection() as HttpURLConnection).apply {
+        connectTimeout = 8_000
+        readTimeout = 8_000
+        requestMethod = "GET"
+        setRequestProperty("Accept", "application/json")
+        setRequestProperty("User-Agent", "LawnchairLiveWidgets/1.0")
+    }
+    val body = connection.inputStream.bufferedReader().use { it.readText() }
+    val json = JSONObject(body)
+    val hourly = json.optJSONObject("hourly") ?: return null
+    val times = hourly.optJSONArray("time") ?: return null
+    val probabilities = hourly.optJSONArray("precipitation_probability") ?: return null
+    val timeZone = java.util.TimeZone.getTimeZone(
+        json.optString("timezone", java.util.TimeZone.getDefault().id),
+    )
+    val parseFormat = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.US)
+        .apply { this.timeZone = timeZone }
+    val displayFormat = java.text.SimpleDateFormat("HH:mm", Locale.getDefault())
+        .apply { this.timeZone = timeZone }
+    val now = System.currentTimeMillis()
+    val until = now + RAIN_WINDOW_MS
+    for (index in 0 until minOf(times.length(), probabilities.length())) {
+        val time = parseFormat.parse(times.optString(index))?.time ?: continue
+        if (time !in (now - 30 * 60 * 1000L)..until) continue
+        val probability = probabilities.optInt(index, 0)
+        if (probability >= RAIN_PROBABILITY_THRESHOLD) {
+            return context.getString(
+                com.android.launcher3.R.string.smartspace_rain_at,
+                displayFormat.format(java.util.Date(time)),
+                probability,
+            )
+        }
+    }
+    return null
 }

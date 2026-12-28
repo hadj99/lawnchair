@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.util.AttributeSet
+import app.lawnchair.preferences2.PreferenceManager2
+import app.lawnchair.preferences2.firstCached
 import app.lawnchair.views.CustomTextView
 import com.android.launcher3.views.ShadowInfo.Companion.fromContext
 
@@ -13,9 +15,19 @@ open class DoubleShadowTextView @JvmOverloads constructor(
 ) : CustomTextView(context, attrs) {
 
     private val shadowInfo = fromContext(context, attrs, 0)
+    private val shadowScale = runCatching {
+        PreferenceManager2.getInstance(context).smartspaceShadowPercent.firstCached()
+    }.getOrDefault(100) / 100f
+    private val keyShadowColor = scaledAlpha(shadowInfo.keyShadowColor, shadowScale)
+    private val ambientShadowColor = scaledAlpha(shadowInfo.ambientShadowColor, shadowScale)
 
     init {
-        setShadowLayer(shadowInfo.ambientShadowBlur, 0f, 0f, shadowInfo.ambientShadowColor)
+        setShadowLayer(shadowInfo.ambientShadowBlur, 0f, 0f, ambientShadowColor)
+    }
+
+    private fun scaledAlpha(color: Int, scale: Float): Int {
+        val alpha = (Color.alpha(color) * scale).toInt().coerceIn(0, 255)
+        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color))
     }
 
     /**
@@ -26,8 +38,8 @@ open class DoubleShadowTextView @JvmOverloads constructor(
      **/
     private fun skipDoubleShadow(): Boolean {
         val textAlpha = Color.alpha(currentTextColor)
-        val keyShadowAlpha = Color.alpha(shadowInfo.keyShadowColor)
-        val ambientShadowAlpha = Color.alpha(shadowInfo.ambientShadowColor)
+        val keyShadowAlpha = Color.alpha(keyShadowColor)
+        val ambientShadowAlpha = Color.alpha(ambientShadowColor)
 
         when {
             textAlpha == 0 || (keyShadowAlpha == 0 && ambientShadowAlpha == 0) -> {
@@ -36,7 +48,7 @@ open class DoubleShadowTextView @JvmOverloads constructor(
             }
 
             ambientShadowAlpha > 0 && keyShadowAlpha == 0 -> {
-                paint.setShadowLayer(shadowInfo.ambientShadowBlur, 0f, 0f, shadowInfo.ambientShadowColor)
+                paint.setShadowLayer(shadowInfo.ambientShadowBlur, 0f, 0f, ambientShadowColor)
                 return true
             }
 
@@ -45,7 +57,7 @@ open class DoubleShadowTextView @JvmOverloads constructor(
                     shadowInfo.keyShadowBlur,
                     shadowInfo.keyShadowOffsetX,
                     shadowInfo.keyShadowOffsetY,
-                    shadowInfo.keyShadowColor,
+                    keyShadowColor,
                 )
                 return true
             }
@@ -64,7 +76,7 @@ open class DoubleShadowTextView @JvmOverloads constructor(
         }
 
         // We enhance the shadow by drawing the shadow twice
-        paint.setShadowLayer(shadowInfo.ambientShadowBlur, 0f, 0f, shadowInfo.ambientShadowColor)
+        paint.setShadowLayer(shadowInfo.ambientShadowBlur, 0f, 0f, ambientShadowColor)
 
         super.onDraw(canvas)
         canvas.save()
@@ -79,7 +91,7 @@ open class DoubleShadowTextView @JvmOverloads constructor(
             shadowInfo.keyShadowBlur,
             shadowInfo.keyShadowOffsetX,
             shadowInfo.keyShadowOffsetY,
-            shadowInfo.keyShadowColor,
+            keyShadowColor,
         )
         super.onDraw(canvas)
         canvas.restore()
